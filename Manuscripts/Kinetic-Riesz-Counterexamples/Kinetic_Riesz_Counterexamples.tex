@@ -1,0 +1,3929 @@
+\documentclass[11pt,letterpaper,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,needspace}
+\usepackage[expansion=false]{microtype}
+\usepackage[top=.975in,bottom=.975in,left=1in,right=1in,headsep=13pt,footskip=12pt]{geometry}
+\usepackage{xcolor}
+\definecolor{citeink}{rgb}{1,0,1}
+\usepackage[colorlinks=true,linktoc=page,linkcolor=blue,citecolor=citeink,urlcolor=blue,
+ pdftitle={On the failure of propagation of chaos for kinetic Riesz systems},
+ pdfauthor={Matthew Rosenzweig}]{hyperref}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\renewcommand{\eqref}[1]{\hyperref[#1]{\textup{(\ref*{#1})}}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathsf{d}}
+\newcommand{\ssm}{\mathsf{s}}
+\newcommand{\g}{\mathsf{g}_{\ssm}}
+\newcommand{\K}{\mathsf{K}_{\ssm}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathbb D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\bl}{d_{\mathrm{BL}}}
+\newcommand{\wk}{\overset{*}{\rightharpoonup}}
+\newcommand{\probto}{\xrightarrow{\PP}}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\piv}{\mathsf P}
+\newcommand{\er}{\mathsf e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\sgn}{sgn}
+\allowdisplaybreaks[1]
+\title[Failure of chaos for kinetic Riesz systems]{On the failure of propagation of chaos\\ for kinetic Riesz systems}
+\author[M. Rosenzweig]{Matthew Rosenzweig}
+\thanks{I am an ``author'' in the armchair sense: I directed the work, but OpenAI's Astra-6.3 wrote the paper.}
+\thanks{M.R. was supported by NSF grants DMS-2441170, DMS-2345533, and DMS-2342349, and by OpenAI through their academic researcher initiative.}
+\address{Matthew Rosenzweig, Carnegie Mellon University, Department of Mathematical Sciences, Pittsburgh, PA}
+\email{mrosenz2@andrew.cmu.edu}
+\begin{document}
+\begin{abstract}
+We study the mean-field limit of Newtonian particles on the torus with
+repulsive Riesz interactions of order $\dd-1\leq\ssm<\dd$ in dimension
+$\dd\geq2$. We construct i.i.d.\ initial data for which there is failure
+of propagation of chaos at every positive time. More precisely, given
+$\eps>0$, we exhibit a one-particle density and a trigonometric
+polynomial $\varphi$, bounded by one, for which the covariance of
+$\varphi(x_1(t))$ and $\varphi(x_2(t))$ is greater than $1-\eps$, locally
+uniformly in $t>0$, for all sufficiently large $N$ in a set of upper density
+one. We may also require that the law of the two positions be at distance
+greater than $1-\eps$ in total variation from any convex combination of a
+prescribed number of products. The initial density is strictly positive
+and entire, has infinite kinetic energy and gives rise to a global
+classical solution of the Vlasov equation, unique among probability
+solutions with locally integrable spatial Lipschitz norm of the force.
+The proof consists in using a vanishing fraction of the particles to impose
+an order on the projections of the others in three directions. As a consequence,
+in two coordinates the particles undergo asymptotically the same random
+translation, the law of which we identify.
+\end{abstract}
+\maketitle
+{\hypersetup{linkcolor=red}\tableofcontents}
+
+\section{Introduction}
+
+\subsection{The problem}
+Consider a system of $N$ particles moving on the flat torus
+$\T^\dd$, where $\T\coloneqq\R/\Z$ and $\dd\geq2$, according to Newton's second law
+\begin{equation}\label{newton}
+ \begin{cases}
+ \displaystyle\dot x_i=v_i,\\[2pt]
+ \displaystyle\dot v_i=-\frac1N\sum_{1\leq j\leq N:j\ne i}
+                  \nabla\g(x_i-x_j),\\[4pt]
+ (x_i,v_i)|_{t=0}=(x_i^0,v_i^0),
+ \end{cases}
+ \qquad 1\leq i\leq N.
+\end{equation}
+Here $x_i\in\T^\dd$ and $v_i\in\R^\dd$ denote the position and velocity,
+respectively, of the $i$th particle, and $\g$ is the periodic Riesz
+potential of order $0<\ssm<\dd$. More precisely, we take
+\begin{equation}\label{kernel}
+ \g(x)\coloneqq\frac1{\ssm\Gamma(\ssm/2)}\int_0^\infty
+ \left(\sum_{n\in\Z^\dd}e^{-u|x+n|^2}-\left(\frac{\pi}{u}\right)^{\dd/2}\right)
+ u^{\ssm/2-1}\,du,
+\end{equation}
+which has zero mean and, up to a multiplicative constant, is the kernel of
+$(-\Delta)^{-(\dd-\ssm)/2}$ on mean-zero functions. The normalization
+in \eqref{kernel} is such that, in a neighborhood of the origin,
+\begin{equation}\label{localform}
+ \g(x)=\frac1{\ssm}|x|^{-\ssm}+\mathsf h(x),\qquad
+ \K(x)\coloneqq-\nabla\g(x)=\frac{x}{|x|^{\ssm+2}}-\nabla\mathsf h(x),
+ \qquad \mathsf h\in C^\infty .
+\end{equation}
+In particular, the interaction is repulsive at short distances. The factor
+$1/N$ in the second equation of \eqref{newton} corresponds to the
+mean-field scaling. We emphasize that there is no cutoff of the interaction
+at the microscopic level.
+
+We are interested in the correlations created by \eqref{newton} between
+particles which are initially independent. More precisely, let $f_0$ be
+a probability density on $\D\coloneqq\T^\dd\times\R^\dd$. We sample
+the $(x_i^0,v_i^0)$ independently with common law $f_0$. Thus, denoting
+by $Q_N(t)$ the law of
+$((x_i(t),v_i(t)))_{i=1}^N$ and by $Q_{N,k}(t)$ its $k$-particle marginal, we have
+\begin{equation}\label{product-in}
+ Q_N(0)=f_0^{\otimes N},\qquad
+ Q_{N,k}(0)=f_0^{\otimes k}\qquad(1\leq k\leq N).
+\end{equation}
+The expected limiting equation for the one-particle density is the
+Vlasov--Riesz equation
+\begin{equation}\label{vlasov}
+ \begin{cases}
+ \partial_t f+v\cdot\nabla_x f+F\cdot\nabla_v f=0,\\
+ \displaystyle F=-\g*\nabla\rho,\qquad \rho(t,x)=\int_{\R^\dd} f(t,x,v)\,dv,\\
+ f|_{t=0}=f_0 .
+ \end{cases}
+\end{equation}
+In the sequel, unless otherwise stated, we assume that
+\begin{equation}\label{range}
+                         \dd-1\leq\ssm<\dd .
+\end{equation}
+In this range of exponents, $\g\in L^1(\T^\dd)$ and
+$\nabla\g\notin L^1(\T^\dd)$. Indeed, by \eqref{localform},
+for $0<\eta<c\ll1$,
+\begin{equation}
+ \int_{\eta<|x|<c}|\K(x)|\,dx
+ \asymp\int_\eta^c r^{\dd-\ssm-2}\,dr
+ =\begin{cases}
+ \log(c/\eta)&\ssm=\dd-1,\\[2pt]
+ \displaystyle\frac{\eta^{\dd-1-\ssm}-c^{\dd-1-\ssm}}{\ssm+1-\dd}
+       &\dd-1<\ssm<\dd .
+ \end{cases}
+\end{equation}
+It is for this reason that we have put the derivative on $\rho$ in
+\eqref{vlasov}. For instance, if $\rho$ is Lipschitz, then by oddness
+of $\K$ we may equivalently write
+\begin{equation}\label{odd}
+ F(t,x)=\lim_{\eta\to0^+}\int_{|y|_{\T^\dd}>\eta}
+       \K(y)\rho(t,x-y)\,dy
+ =\int_{\T^\dd}\K(y)\big(\rho(t,x-y)-\rho(t,x)\big)\,dy,
+\end{equation}
+where the last integral is absolutely convergent. We verify the first
+equality in \eqref{excl} below. In applying such an argument to
+\eqref{newton}, one would have to replace $\rho$ by a sum of Dirac
+masses.
+
+\subsection{Propagation of chaos}
+Let $f$ be a classical solution of \eqref{vlasov} on $[0,T]$.
+Propagation of chaos for the initial data \eqref{product-in} means that
+for every fixed $k\geq1$ and $t\in[0,T]$,
+\begin{equation}\label{poc}
+                     Q_{N,k}(t)\wk f_t^{\otimes k}
+                     \qquad\text{as }N\to\infty
+\end{equation}
+in the weak topology of probability measures on $\D^k$. We identify
+absolutely continuous measures with their densities. By symmetry,
+\eqref{poc} is equivalent to the convergence in probability of the
+empirical measure
+\begin{equation}
+                    \frac1N\sum_{i=1}^N\delta_{(x_i(t),v_i(t))}
+                    \wk f_t
+\end{equation}
+and it suffices to have \eqref{poc} for $k=2$ (see, e.g.,
+\cite[Proposition~2.2]{Szn}). To recall the point, writing
+$Z_i(t)=(x_i(t),v_i(t))$ and suppressing the time dependence, we have
+for any real-valued $\phi\in C_b(\D)$,
+\begin{multline}\label{second}
+ \E\left[\left(\frac1N\sum_{i=1}^N\phi(Z_i)-\int_\D\phi f\right)^2\right]\\
+ =\frac1N\int_\D\phi^2\,dQ_{N,1}
+  +\frac{N-1}{N}\int_{\D^2}\phi^{\otimes2}\,dQ_{N,2}
+  -2\int_\D\phi\,dQ_{N,1}\int_\D\phi f+\left(\int_\D\phi f\right)^2.
+\end{multline}
+For the converse, write $\mu_N^Z=N^{-1}\sum_i\delta_{Z_i}$. Separating
+the terms with distinct indices and using symmetry, we obtain for
+$\Phi\in C_b(\D^k)$,
+\begin{multline}
+ \left|\E\int_{\D^k}\Phi\,d(\mu_N^Z)^{\otimes k}-\int_{\D^k}\Phi\,dQ_{N,k}\right|
+ =\left|\frac1{N^k}\sum_{i_1,\ldots,i_k=1}^N
+ \E\big[\Phi(Z_{i_1},\ldots,Z_{i_k})-\Phi(Z_1,\ldots,Z_k)\big]\right|\\
+ \leq 2\|\Phi\|_\infty\left(1-\prod_{j=0}^{k-1}\left(1-\frac jN\right)\right)
+ \leq\frac{k(k-1)}N\|\Phi\|_\infty .
+\end{multline}
+The first term inside the absolute value on the left converges to
+$\int\Phi f^{\otimes k}$ by boundedness and continuity of
+$\mu\mapsto\int\Phi\,d\mu^{\otimes k}$ for weak convergence.
+
+There are two a priori different ways in which \eqref{poc} may fail.
+One may have convergence of all the marginals to the tensor powers of
+a probability measure different from $f_t$. This would be the case, for
+instance, if the correct limiting equation contained a collision operator
+absent from \eqref{vlasov} and the solutions of the two equations differed.
+A stronger form of failure is that the particles do not become asymptotically
+independent. In order to show the latter, it suffices to exhibit a continuous
+function $\varphi$ of position alone for which
+\begin{equation}\label{cov-intro}
+ \Cov\big(\varphi(x_1(t)),\varphi(x_2(t))\big)
+ =\frac N{N-1}\operatorname{Var}\left(\frac1N\sum_{i=1}^N\varphi(x_i(t))\right)
+  -\frac1{N-1}\operatorname{Var}(\varphi(x_1(t)))
+\end{equation}
+does not go to zero. The identity follows as in \eqref{second}. In
+particular, one need not make any reference to the well-posedness of
+\eqref{vlasov} to formulate this second assertion.
+
+Our main result is that throughout the range \eqref{range}, the covariance
+in \eqref{cov-intro} can be made arbitrarily close to its maximum value
+of one for $|\varphi|\leq1$, at \emph{every} positive time along the
+same sequence of particle numbers. We can take $f_0$ strictly positive
+and entire in $(x,v)$ and such that \eqref{vlasov} has a unique global
+classical solution in the sense specified below. There is an important
+qualification concerning the decay of $f_0$ in velocity. None of our
+examples has a finite first velocity moment.
+
+\subsection{Statement of the main results}
+We distinguish three questions: whether the joint law separates from products, what motion the particles share in the limit, and whether the first marginal alone converges. The first two theorems concern the same initial density. The third concerns the first marginal alone and allows better velocity moments.
+We only need to observe the first two coordinates of the positions.
+Denote by $\piv$ the projection onto these coordinates, both on $\T^\dd$
+and on $\R^\dd$, and set
+\begin{equation}
+ Y_i(t)\coloneqq\piv x_i(t),\qquad
+ P_{N,k}(t)\coloneqq\Law\big((Y_i(t))_{i=1}^k\big).
+\end{equation}
+Given a metric space $E$, denote by $\cP(E)$ the space of Borel probability
+measures on $E$, and for $r\in\N$ let
+\begin{equation}\label{products}
+ \cP_{2,r}(E)\coloneqq\left\{\sum_{j=1}^r a_j\mu_j\otimes\nu_j\,\colon\
+ a_j\geq0,\ \sum_{j=1}^r a_j=1,\ \mu_j,\nu_j\in\cP(E)\right\}.
+\end{equation}
+For two probabilities $P,Q$ on the same space, our convention is that
+\begin{equation}
+ \tv(P,Q)\coloneqq\frac12\|P-Q\|_{\mathrm{TV}}
+ =\frac12\sup_{\|\phi\|_\infty\leq1}\left|\int\phi\,d(P-Q)\right|
+ =\sup_A |P(A)-Q(A)|,
+\end{equation}
+where $A$ ranges over Borel sets. Finally, set
+\begin{equation}\label{exponents}
+ m=\dd-1,\qquad \sigma=\ssm-m,\qquad
+ p_2=\frac{\sigma}{\sigma+3m},\qquad p_1=\frac{2\sigma}{\sigma+4m}.
+\end{equation}
+
+\paragraph{Failure of chaos.}
+\begin{theorem}\label{main}
+Let $\dd\geq2$ and $\dd-1\leq\ssm<\dd$. Given an integer $r\geq1$ and $0<\eps<1$, there exist a probability density $f_0$
+on $\D$, a real trigonometric polynomial $\varphi$ on $\T^2$, $|\varphi|\leq1$,
+and a set $\cH\subset\N$ satisfying
+\begin{equation}\label{upper}
+ \limsup_{M\to\infty}\frac{\#(\cH\cap[1,M])}{M}=1
+\end{equation}
+with the following properties.
+\begin{enumerate}
+\item $f_0$ is strictly positive, extends to an entire function of $(x,v)$ and is
+bounded with all its derivatives on every strip of bounded imaginary parts.
+Its spatial density is nonconstant and
+\begin{equation}\label{mom}
+ \int_\D f_0|\log f_0|\,dx\,dv<\infty,\qquad
+ \int_\D |v|^p f_0\,dx\,dv<\infty\quad\Longleftrightarrow\quad p<p_2
+ \quad (p>0).
+\end{equation}
+There is a global classical solution of \eqref{vlasov}, smooth in the phase
+variables, with $\rho,F\in C^1([0,\infty);C^\infty(\T^\dd))$ and $F$ real
+analytic in $x$. It is unique among narrowly continuous probability solutions
+with $F\in L^1_{\mathrm{loc}}([0,\infty);C^{0,1}(\T^\dd))$.
+\item For every compact interval $I\subset(0,\infty)$,
+\begin{align}
+ \liminf_{\substack{N\to\infty\\N\in\cH}}\ \inf_{t\in I}
+ \Cov(\varphi(Y_1(t)),\varphi(Y_2(t)))&>1-\eps,\label{near-cov}\\
+ \liminf_{\substack{N\to\infty\\N\in\cH}}\ \inf_{t\in I}\
+ \inf_{Q\in\cP_{2,r}(\T^2)}\tv(P_{N,2}(t),Q)&>1-\eps.\label{near-tv}
+\end{align}
+For every $t>0$, $P_{N,1}(t)$ has no limit along the full sequence.
+\item Set $U_i(a,b)=Y_i(b)-Y_i(a)\in\T^2$. For every $T>\delta>0$ and
+every integer $l\geq1$,
+\begin{equation}\label{exact}
+ \lim_{\substack{N\to\infty\\N\in\cH}}\ 
+ \inf_{\substack{0\leq a<b\leq T\\ b-a\geq\delta}}\ 
+ \inf_{Q\in\cP_{2,l}(\T^2)}
+ \tv\big(\Law(U_1(a,b),U_2(a,b)),Q\big)=1.
+\end{equation}
+For $\psi(y)=\sgn(\cos(2\pi y^1))$ the covariance of $\psi(U_1(a,b))$ and
+$\psi(U_2(a,b))$ tends to one with the same uniformity.
+\end{enumerate}
+\end{theorem}
+
+Here and below all the assertions on the particles are for the same $f_0$ for
+every $N$. In particular, in \eqref{near-tv} the choice of $f_0$ can depend on
+$r,\eps$, whereas the weights and both factors in each product can depend on $N,t$.
+Moreover, \eqref{near-tv} gives the same lower bound for the law
+of the particles in phase space. Indeed, writing $\pi(x,v)=\piv x$,
+we have for $Q\in\cP_{2,r}(\D)$,
+\begin{multline}
+ \tv(Q_{N,2}(t),Q)
+ \geq\tv\big((\pi,\pi)_\#Q_{N,2}(t),(\pi,\pi)_\#Q\big)\\
+ =\tv\big(P_{N,2}(t),(\pi,\pi)_\#Q\big)
+ \geq\inf_{R\in\cP_{2,r}(\T^2)}\tv(P_{N,2}(t),R),
+\end{multline}
+since $(\pi,\pi)_\#(\mu\otimes\nu)=(\pi_\#\mu)\otimes(\pi_\#\nu)$.
+Likewise, applying the map $(x,x')\mapsto\piv(x'-x)$ to the two
+observations of each particle, we see that \eqref{exact} applies to
+the joint law of $(x_i(a),x_i(b))$, $i=1,2$, with products taken
+between particles. The distinction between observing
+one and two times is important. At one time the distance also tends to one
+if we allow the number of observed particles to tend to infinity, however
+slowly, by Corollary~\ref{more}.
+
+Here is a more precise description of the examples. Use continuous lifts to set
+\begin{equation}\label{lift}
+ D_i(t)=\int_0^t\piv v_i(u)\,du\in\R^2,\qquad
+ \mu_N(t)=\frac1N\sum_{i=1}^N\delta_{Y_i(t)}.
+\end{equation}
+We denote translation by $z$ by $\tau_z$, also acting on measures by pushforward.
+We equip spaces of continuous paths on $[0,\infty)$ with the topology of uniform
+convergence on compact intervals.
+
+\paragraph{The limiting common motion.}
+\begin{theorem}\label{law}
+In Theorem~\ref{main} one can arrange the following conclusions simultaneously.
+Denote by $\mu$ the law of $Y_1(0)$. For some $w>0$ and $1/2\leq\beta<1$,
+\begin{equation}\label{heat}
+ B_w(q)=\sum_{n\in\Z}e^{-w^2 n^2}e^{2\pi\ii nq},\qquad
+ B_*=1+\beta(B_w-1),\qquad \mu(dy)=B_*(y^1-y^2)\,dy .
+\end{equation}
+\begin{enumerate}
+\item As $N\to\infty$ in $\cH$, locally uniformly for $t>0$,
+\begin{equation}\label{limit}
+ \Law(\mu_N(t))\wk\int_{\T^2}\delta_{\tau_z\mu}\,dz,\qquad
+ P_{N,k}(t)\wk\int_{\T^2}(\tau_z\mu)^{\otimes k}\,dz\qquad(k\geq1).
+\end{equation}
+Writing $P_\infty$ for the two-particle limit, both bilinear forms
+\begin{equation}
+ (\varphi,\psi)\longmapsto\int\varphi\otimes\psi\,dP_\infty,\qquad
+ (\varphi,\psi)\longmapsto\int\varphi\otimes\psi\,dP_\infty
+ -\int_{\T^2}\varphi\,dy\int_{\T^2}\psi\,dy
+\end{equation}
+on $C(\T^2)\times C(\T^2)$ have infinite rank. For every
+fixed $l\geq1$ the lower limit in \eqref{near-tv} with $r$ replaced by $l$
+and $\tv$ by the bounded Lipschitz distance is strictly positive.
+\item For any fixed $t_1,\ldots,t_b\geq0$, the joint limit of
+$(Y_i(t_j))_{i\leq k,j\leq b}$ along $\cH$ is $(Y_i(0)+A_j)_{i\leq k,j\leq b}$,
+where $A$ is independent of the initial particles and
+\begin{equation}\label{multitime}
+ \E e^{2\pi\ii\sum_{j=1}^b k_j\cdot A_j}
+ =\ind_{\{\sum_{j=1}^b t_j k_j=0\}},\qquad k_1,\ldots,k_b\in\Z^2 .
+\end{equation}
+On any bounded interval of positive length the laws of $Y_1(\cdot)$ along
+$\cH$ have no tight subsequence even for convergence in measure in time.
+\item There is a set $\cS\supset\cH$ such that for every infinitely divisible
+probability law $L$ on $\R^2$ one can find a subsequence in $\cS$ along which,
+for every fixed $k$,
+\begin{equation}\label{ID}
+ \big(Z_i(0),D_i(\cdot)\big)_{i=1}^k\ \Longrightarrow\
+ \big(Z_i^0, (tW)_{t\geq0}\big)_{i=1}^k,\qquad
+ (Z_1^0,\ldots,Z_k^0,W)\sim f_0^{\otimes k}\otimes L.
+\end{equation}
+Conversely, if the law of $D_1(\cdot)$ converges along a subsequence in
+$\cS$, then \eqref{ID} holds along this subsequence for some such $L$.
+\end{enumerate}
+\end{theorem}
+
+By infinitely divisible we mean that there is a convolution root of every positive
+integer order. In particular we can take $W$ to be any constant. Thus for the same
+example for which we have \eqref{near-cov}, we have subsequences along which
+the positions in the first two coordinates are asymptotically independent.
+In fact both $\cH$ and its complement will have upper density one.
+Deleting a set of particle numbers of density zero cannot remove the
+failure in \eqref{near-cov}.
+
+\paragraph{The first marginal.}
+If one only asks for failure of convergence of the first marginal, the following
+improvement in the velocity moments is possible. Write $\er=(1,-1,0,\ldots,0)$
+and $b_*=\beta e^{-w^2}$.
+\begin{theorem}\label{single}
+Let $\dd-1<\ssm<\dd$. There is another $f_0$ satisfying part~{\rm(1)} of
+Theorem~\ref{main} with $p_2$ replaced by $p_1$, with projected law \eqref{heat},
+and a set $\cS_1$ of upper density one, such that \eqref{ID} holds for each
+constant $W$ along a suitable subsequence of $\cS_1$. For every compact interval
+$I\subset(0,\infty)$,
+\begin{equation}\label{single-gap}
+ \lim_{\substack{N\to\infty\\N\in\cS_1}}\sup_{t\in I}
+ \left|\left|\E e^{-2\pi\ii\er\cdot x_1(t)}\right|-b_*\right|=0,\qquad
+ \sup_{t\in I}|\wh\rho_t(\er)|<b_* .
+\end{equation}
+In particular the first marginal fails to converge at each positive time.
+The separation in \eqref{single-gap} holds also along the constant velocity
+subsequences in Theorem~\ref{law}.
+\end{theorem}
+For instance, for $\dd=3$ and $\ssm=5/2$ the two thresholds are $1/13$ and
+$2/17$, respectively. Neither is asserted to be optimal. At $\ssm=\dd-1$
+the example of Theorem~\ref{main} has no positive velocity moment.
+
+
+\Needspace{8\baselineskip}
+\subsection{Mechanism of the counterexamples}
+
+\subsubsection*{Averaging in codimension one}
+The starting point of the proof is the following observation. Give one
+particle a large velocity $V\Omega$, tangent to the hyperplane $x^1=0$,
+and suppose for the moment that a second particle is at rest. Taking
+$\Omega$ such that the associated linear flow on $\{0\}\times\T^m$ is
+uniquely ergodic, we have for $x^1\ne0$ and $t>0$ fixed,
+\begin{equation}
+ \lim_{V\to\infty}\frac1t\int_0^t\g(x+uV\Omega)\,du
+ =\int_{\T^m}\g(x^1,y)\,dy.
+\end{equation}
+Although $\g\in L^1(\T^\dd)$, the right-hand side tends to $+\infty$
+as $x^1\to0$. Indeed, setting $h=|x^1|_\T$, the contribution of the
+singular part of $\g$ in a neighborhood of the origin is comparable to
+\begin{equation}\label{heur}
+ \int_0^1\frac{u^{m-1}}{(h^2+u^2)^{\ssm/2}}\,du
+ \asymp h^{-\sigma}+\int_h^1 u^{-1-\sigma}\,du
+ \asymp\begin{cases}
+ h^{-\sigma}&\sigma>0,\\
+ 1+|\log h|&\sigma=0 .
+ \end{cases}
+\end{equation}
+If the particles interacted via the averaged potential, conservation of
+energy would therefore prevent them from passing one another in the first
+coordinate, irrespective of the size of their initial energy.
+
+To make use of this observation, we have to estimate the error in
+replacing the potential by its average \emph{along the trajectories of}
+\eqref{newton}. Moreover, to obtain any positive velocity moment of
+$f_0$, we need to do so with $V$ at most polynomial in $N$. Let us
+indicate the dependence on $N$ when $\sigma>0$. Denote by $L^2$ an
+upper bound for the total energy in the moving frame with the potential
+replaced by its average, without dividing by the number of particles.
+In view of \eqref{heur}, the distance $r$ at which a single pair can
+account for this energy is given, up to constants, by
+\begin{equation}
+             \frac1{Nr^\sigma}=L^2,\qquad r=(NL^2)^{-1/\sigma}.
+\end{equation}
+In the time $r/L$ it takes to traverse $r$ at speed $L$, the fast
+translation traces a segment of length of order $Vr/L$ in $\T^m$.
+For its $r$-neighborhood to cover the torus one would need
+\begin{equation}
+                  \frac{Vr}L r^{m-1}\gtrsim1,\qquad
+                  \text{i.e.,}\qquad V\gtrsim L(NL^2)^{m/\sigma}.
+\end{equation}
+Proposition~\ref{avg} shows that this size of $V$, up to an arbitrarily
+small power of $N$, suffices to preserve the order. The proof uses
+successive changes of variables in the Hamiltonian. It will be important
+to estimate the change of a second quantity, in addition to the energy,
+under these changes of variables.
+
+\subsubsection*{Determination of the motion from the orders}
+We take three families of fast particles, with velocities tangent to
+the level sets of $x^1,x^2,x^1+x^2$, respectively. Each family has
+cardinality tending to infinity but $o(N)$. For instance, if the first
+coordinates of two of the remaining particles are initially separated by
+a particle of the first family, then this ordering persists. We have
+no information of this sort for two particles of the same family.
+
+To see the use of the third family, suppose the displacements in the
+first two coordinates of the remaining particles are given, in the limit,
+by $A(x^1)$ and $B(x^2)$, where $x$ denotes the initial position.
+By the same reasoning applied to the third family, we would have
+\begin{equation}\label{functional}
+             A(x^1)+B(x^2)=C(x^1+x^2)
+             \qquad\text{for a.e. }(x^1,x^2)\in\T^2.
+\end{equation}
+Integrating in $x^2$ shows that $A$ is constant and similarly for $B$.
+We justify this argument in Proposition~\ref{rigid}, using only information
+on the distribution of the positions at time zero.
+
+To determine the constants, it is natural to use conservation of
+momentum. Write $Q_i$ for the positions in the moving frame and
+$\cI_{\rm f}$ for the set of fast particles. A difficulty is that
+\begin{equation}
+ \left|\frac1N\sum_{i\in\cI_{\rm f}}\dot Q_i\right|
+ \leq\frac{(\#\cI_{\rm f})^{1/2}}N
+       \left(\sum_{i\in\cI_{\rm f}}|\dot Q_i|^2\right)^{1/2}
+ \lesssim\frac{(\#\cI_{\rm f})^{1/2}L}N
+\end{equation}
+is of no use when $L\geq N$. We choose the three velocities so that
+we also have an order between any two distinct families of fast
+particles. This reduces the determination of their contribution to
+the displacement to that of a single scalar. The second quantity alluded
+to above is the momentum associated to a translation leaving the averaged
+potential invariant. Its approximate conservation suffices to determine
+this scalar to the requisite precision.
+\subsubsection*{Choice of the initial datum}
+In this manner the displacement of a typical particle in the first two
+coordinates is $tW_N+o(1)$, where $W_N$ is the mean of the projected
+initial velocities after subtracting the prescribed fast velocities.
+For instance, if a velocity $Nv$ is sampled with probability $1/N$, the
+contribution to this mean of all occurrences of $Nv$ has characteristic
+function
+\begin{equation}
+ \left(1+\frac{e^{\ii\xi\cdot\piv v}-1}N\right)^N
+              \longrightarrow \exp\left(e^{\ii\xi\cdot\piv v}-1\right).
+\end{equation}
+A fixed number of tagged particles sees none of these velocities with
+probability tending to one. The cost in kinetic energy, however, is of
+order $N^2$ in expectation. This accounts for the two exponents in
+\eqref{exponents}. Indeed, for $L=N^{e/2}$, $e=1,2$, and $\sigma>0$,
+we have
+\begin{equation}
+ L(NL^2)^{m/\sigma}=N^{e/2+(1+e)m/\sigma}=N^{1/p_e},
+ \qquad \frac1N(N^{1/p_e})^p=N^{p/p_e-1}.
+\end{equation}
+We use $e=1$ when we only wish to prescribe a deterministic translation.
+
+Of course, we cannot choose a new $f_0$ for each $N$. We put all the
+preceding velocities, convolved with the same Gaussian, into one datum
+by taking a sequence of sufficiently widely separated scales. At each
+scale we have to compensate for the mean of the velocities introduced
+at \emph{all} preceding scales. See \eqref{finite-mean} below.
+The use of periodicity in the first step of the argument is essential.
+\begin{remark}[The whole space]
+Failure of propagation of chaos also occurs in the whole space. For some
+dimensions and exponents, one can construct smooth i.i.d.\ initial data for
+which the two-particle position law stays separated from every product law
+at a prescribed positive time. The same datum admits distinct
+energy-conserving Vlasov solutions. We do not pursue these examples here:
+our aim is to exhibit failure of chaos even when the Vlasov evolution is
+unique.
+\end{remark}
+
+\subsubsection*{Organization of the paper}
+Sections~\ref{sec:avg} and~\ref{sec:rigid} prove the deterministic mechanism: averaging prevents projected crossings, and three preserved orders force the ordinary particles to share a translation. Section~\ref{sec:data} constructs one i.i.d.\ initial law for all particle numbers and relates the translation to a sum of sampled velocities.
+
+The conclusions then split according to the behavior of that sum. In Section~\ref{sec:limits}, the translation becomes uniform on the torus. We identify the resulting joint laws and prove the failure of chaos in Theorems~\ref{main} and~\ref{law}. A one-time observation includes the initial position, whereas an increment cancels it. Section~\ref{sec:velocities} treats convergent velocities in the lift to~$\R^2$. It gives the infinitely divisible classification in Theorem~\ref{law} and proves the first-marginal result in Theorem~\ref{single}.
+
+Section~\ref{sec:finite-energy} explains which features of the examples are ruled out by finite energy. Appendices~\ref{sec:global} and~\ref{sec:uniq} establish existence and uniqueness for the Vlasov--Riesz solution in Theorem~\ref{main}.
+
+\Needspace{8\baselineskip}
+\subsection{Comparison with previous work}\label{sec:comparison}
+
+\subsubsection*{The role of the initial correlations}
+We first discuss the distinction between \eqref{product-in} and the
+assumption of chaos at time zero. For simplicity, consider the repulsive
+Coulomb interaction in $\R^\dd$, $\dd=3,4$, and denote the Coulomb
+potential by $\mathsf g$. Set
+\begin{align}
+ \mathsf H_N(Z)&\coloneqq \frac1{2N}\sum_{i=1}^N|v_i|^2
+       +\frac1{N^2}\sum_{1\leq i<j\leq N}\mathsf g(x_i-x_j),\\
+ \mathsf H(f)&\coloneqq\frac12\int_{\R^{2\dd}}|v|^2 f(x,v)\,dx\,dv
+       +\frac12\int_{(\R^\dd)^2}\mathsf g(x-y)\rho(x)\rho(y)\,dx\,dy .
+\end{align}
+In \cite[Theorem~1.1]{KR}, we constructed two sequences of symmetric
+initial data $Q_N^\pm$ for the analogue of \eqref{newton} in $\R^\dd$
+such that, for the same $f_0\in C_c^\infty(\R^{2\dd})$ and every fixed $k$,
+\begin{equation}\label{earlier}
+ Q_{N,1}^\pm=f_0,\qquad
+ H(Q_{N,k}^\pm\mid f_0^{\otimes k})\longrightarrow0,\qquad
+ \E_{Q_N^\pm}\left|\mathsf H_N-\mathsf H(f_0)\right|\longrightarrow0,
+\end{equation}
+where $H(P\mid Q)=\int\log(dP/dQ)\,dP$ is the relative entropy, with
+value $+\infty$ if $P\not\ll Q$. The first
+sequence propagates chaos, while for the second sequence one can
+distinguish, at time one, the law of the position of a single particle
+from the spatial density of the solution of the Vlasov equation.
+Taking half the sum of the two initial laws gives failure of asymptotic
+independence at time one. Indeed, writing $m_N^\pm$ and $C_N^\pm$ for the
+means and two-particle covariances of the test function of \cite[Eq.~(1.8)]{KR},
+the covariance under this mixture is
+\begin{equation}
+ \frac12 C_N^++\frac12 C_N^-+\frac14(m_N^+-m_N^-)^2
+ \geq -\frac1{N-1}+\frac14(m_N^+-m_N^-)^2,
+\end{equation}
+by \eqref{cov-intro}. The last term has lower limit at least $1/16$
+along the even integers, since $m_N^+\to1$ and
+$\limsup_{2\mid N}m_N^-\leq1/2$.
+
+It is instructive to consider the relative entropy of the \emph{full}
+initial law in this example. In the construction of
+\cite[Theorem~1.6]{KR}, for $\dd\geq2$ and $0<\ssm<\dd$, the particles
+are paired in such a way as to undergo a close encounter shortly after
+the initial time. Denoting the corresponding initial law by $Q_N^-$,
+one can arrange that
+\begin{equation}
+ \lim_{\substack{N\to\infty\\2\mid N}}
+ \frac{H(Q_N^-\mid f_0^{\otimes N})}{N\log N}
+ =\frac12\left(\frac\dd\ssm-1\right).
+\end{equation}
+The two contributions to the right-hand side come from localizing the relative
+position of each pair at scale $N^{-1/\ssm}$ at the time of the encounter
+and forgetting the pairing, respectively. Indeed, the number of pairings
+of $N$ particles satisfies
+\begin{equation}
+ \log\frac{N!}{2^{N/2}(N/2)!}=\frac N2\log N+O(N).
+\end{equation}
+Replacing pairs by groups of increasing size, one can obtain failure of
+convergence of the first marginal to the Vlasov solution under any
+prescribed diverging upper bound on the relative entropy per particle
+\cite[Theorem~1.8]{KR}. In part of the range of $\ssm$, that proof
+proceeds by an alternative, one branch of which is already failure for
+a product law. It does not determine which alternative holds.
+
+For the examples of Theorem~\ref{main} we have
+\begin{equation}
+                 H(Q_N(0)\mid f_0^{\otimes N})=0
+                 \qquad\text{for every }N .
+\end{equation}
+The correlations responsible for \eqref{near-cov} are created entirely
+by the evolution. Compared with the Coulomb examples of \cite{KR},
+we require both a more singular interaction and much slower decay of
+$f_0$ in velocity. In particular, our result leaves open the analogous question
+for i.i.d.\ data in the three-dimensional Coulomb case.
+
+Another distinction concerns the
+time of observation. In \cite{HKN}, Han-Kwan and Nguyen constructed
+configurations approximating unstable homogeneous equilibria which
+exhibit an instability on a time scale of order $\log N$, for smooth
+interactions or the one-dimensional Coulomb interaction. Here the time
+can be fixed independently of $N$ and arbitrarily small.
+\subsubsection*{The mean-field limit for kinetic equations}
+For Lipschitz forces, the classical results of Braun and Hepp \cite{BH}
+and Dobrushin \cite{Dob} give the mean-field limit by stability of the
+limiting equation. In particular, for an odd Lipschitz force, the empirical
+measure solves the Vlasov equation exactly, the self-interaction being
+zero. Jabin and Wang \cite{JW} gave a relative entropy proof of propagation
+of chaos for bounded forces. For forces satisfying
+\begin{equation}\label{force-order}
+ |K(x)|+|x|\,|\nabla K(x)|\lesssim |x|^{-\alpha}
+\end{equation}
+with $\alpha<1$, Hauray and Jabin \cite[Theorem~2]{HJ} proved propagation
+of chaos for i.i.d.\ data of bounded, compactly supported density in
+dimension $\dd\geq3$. Here $\alpha$ denotes the singularity of the
+\emph{force}, so that in our notation $\alpha=1+\ssm$.
+
+There has been considerable recent progress on the derivation of kinetic
+equations for more singular forces. By a duality argument for the BBGKY
+hierarchy, Bresch, Duerinckx and Jabin \cite[Theorem~1.1]{BDJ} treated
+locally square-integrable forces bounded at infinity, both
+on the torus and in the whole space. The hypothesis on the initial laws
+in their result is
+\begin{equation}
+ \limsup_{N\to\infty}\int_{\D^N}
+ \left|\frac{dQ_N(0)}{df_0^{\otimes N}}\right|^2\,df_0^{\otimes N}<\infty,
+\end{equation}
+with the obvious change of phase space in the whole space case.
+In particular, the integral is identically one for \eqref{product-in}.
+In the absence of diffusion, Duerinckx and Jabin
+\cite[Theorem~1.1]{DJb} have extended the result in the whole space,
+under additional regularity hypotheses on the Vlasov solution, to
+\begin{equation}
+ K\in L^{\frac{2\dd}{\dd+2\gamma}}_{\rm loc}(\R^\dd),\qquad
+ 0\leq\gamma<\frac{5\dd+4-\sqrt{(5\dd+4)^2-32\dd}}{16},\qquad \dd\geq2,
+\end{equation}
+with $K$ bounded at infinity. For the power law in \eqref{localform},
+the condition on the singularity reads
+\begin{equation}
+ \int_0^1 r^{\dd-1-\frac{2\dd(1+\ssm)}{\dd+2\gamma}}\,dr<\infty
+ \quad\Longleftrightarrow\quad
+ \ssm<\frac\dd2-1+\gamma .
+\end{equation}
+In particular, taking $\dd=2$ and any admissible $\gamma>0$ allows
+for the Coulomb force, corresponding to the logarithmic potential
+($\ssm=0$). A different result of the same authors
+\cite[Theorem~1.1]{DJa} applies, in particular, to the three-dimensional
+Coulomb interaction at sufficiently high temperature. The latter concerns
+fluctuations about Gibbs equilibrium and the linearized Vlasov equation.
+
+For comparison, by estimating a time integral of the interaction along
+the particle trajectories, in \cite[Theorem~1.2]{KR} we obtained, under
+regularity and decay assumptions on the initial datum, propagation of chaos
+for the unregularized dynamics in the whole space in the range
+\begin{equation}
+ \begin{cases}
+ 0\leq\ssm<5-\sqrt{22}&\dd=2,\\
+ 0\leq\ssm\leq0.902&\dd=3,\\
+ 0\leq\ssm\leq1.455&\dd=4,\\
+ 0\leq\ssm<(\dd-1)/2&\dd\geq5.
+ \end{cases}
+\end{equation}
+The conclusion there includes convergence in total variation for $k=o(N)$
+and symmetric initial laws contiguous to the product, i.e., for which
+$f_0^{\otimes N}(A_N)\to0$ implies $Q_N(0)(A_N)\to0$ for every sequence
+of events $A_N$. It is instructive to compare this conclusion with
+Corollary~\ref{more} below. For instance, taking $k_N=\lfloor\log N\rfloor$
+in our examples gives, at every $t>0$,
+\begin{equation}
+ \lim_{\substack{N\to\infty\\N\in\cH}}
+ \inf_{g\in\cP(\D)}\tv\big(Q_{N,k_N}(t),g^{\otimes k_N}\big)=1 ,
+\end{equation}
+as one sees by dividing the $k_N$ particles into two groups of sizes
+$\lfloor k_N/2\rfloor$ and $\lceil k_N/2\rceil$ and projecting onto
+the first two position coordinates.
+
+Changing the microscopic equations can have a substantial effect on the
+range of singularities which can be treated. For the three-dimensional
+Vlasov--Poisson equation, Lazarovici and Pickl \cite{LP} and, more recently,
+Feistl-Held and Pickl \cite{FHP} proved mean-field convergence with cutoffs
+at scales $N^{-1/3+\delta}$ and $N^{-5/12+\delta}$, respectively, for
+$\delta>0$ arbitrarily small. Another possibility is to add independent
+noises in the velocities, with a diffusion coefficient $\nu_N$ tending to
+zero. For $\nu_N=N^{-\delta}$, $1/2<\delta<1$, and
+$0\leq\ssm<(\dd-1)/2$, Nam and Nguyen \cite[Theorem~1.1]{NN} proved
+weak $L^2$ convergence in time and phase space of the fixed marginals
+under suitable hypotheses on the initial datum and Vlasov solution.
+In the latter result the limiting equation is collisionless even though
+the microscopic dynamics are stochastic.
+\subsubsection*{Monokinetic data and first-order dynamics}
+It is worth emphasizing that there are positive mean-field results for
+Newton's second law with precisely the singularities \eqref{range}.
+In the appendix by Duerinckx and Serfaty to \cite[Theorem~2]{Ser},
+the authors consider a limiting density of the form
+\begin{equation}\label{mono}
+                f_t(dx,dv)=\rho_t(x)\,dx\,\delta_{u_t(x)}(dv).
+\end{equation}
+Inserting \eqref{mono} into the Vlasov equation leads formally to the
+pressureless Euler--Riesz system
+\begin{equation}
+ \begin{cases}
+ \partial_t\rho+\operatorname{div}(\rho u)=0,\\
+ \partial_t u+u\cdot\nabla u=-\nabla\mathsf g*\rho.
+ \end{cases}
+\end{equation}
+As long as this system admits a sufficiently regular solution, in particular
+$u$ Lipschitz and $\rho$ bounded and $C^\theta$, $\theta>\ssm+1-\dd$ in
+the range \eqref{range}, the result of \cite{Ser} in $\R^\dd$ propagates
+smallness of the modulated energy
+\begin{equation}
+ \frac1{2N}\sum_{i=1}^N|v_i-u(x_i)|^2
+ +\frac12\int_{(\R^\dd)^2\setminus\triangle}\mathsf g(x-y)
+ \,d\left(\frac1N\sum_{i=1}^N\delta_{x_i}-\rho\right)^{\otimes2}(x,y),
+\end{equation}
+where $\triangle$ denotes the diagonal. The first term already explains
+the importance of \eqref{mono}. Indeed, even if $f$ has finite second
+moment, setting $\bar v(x)=\rho(x)^{-1}\int v f(x,v)\,dv$ on $\{\rho>0\}$,
+we have
+\begin{multline}
+ \E_{f^{\otimes N}}\left[\frac1N\sum_{i=1}^N|v_i-u(x_i)|^2\right]
+ =\int |v-u(x)|^2 f(x,v)\,dx\,dv\\
+ =\int |v-\bar v(x)|^2f(x,v)\,dx\,dv
+   +\int |\bar v(x)-u(x)|^2\rho(x)\,dx .
+\end{multline}
+The first integral in the last line is independent of $N$ and vanishes
+only in the monokinetic case. See also \cite{Lake} for a combined
+mean-field and quasineutral limit of trapped particles with monokinetic
+data, leading to the lake equation.
+
+For first-order systems, the interaction part of the modulated energy
+alone allows one to treat singularities throughout \eqref{range}. We
+refer to \cite{Ser,NRS} for Coulomb and Riesz flows, and to \cite{CRS}
+for sharp uniform-in-time mean-field estimates for the periodic
+positive-temperature gradient dynamics. In the latter problem the noise
+acts on the positions. There is no independent velocity variable.
+\subsubsection*{The exponent $\dd-1$}
+There is also a kinetic reason to distinguish $\ssm=\dd-1$. Consider
+two particles with relative velocity of order one. The length scale
+$\eta_N$ at which the potential energy of the pair is of order one
+in the equations of motion is given by
+\begin{equation}
+ \frac1{N\eta_N^{\ssm}}=1,\qquad
+ N\eta_N^{\dd-1}=N^{1-\frac{\dd-1}{\ssm}}
+ \longrightarrow
+ \begin{cases}
+ 0&0<\ssm<\dd-1,\\
+ 1&\ssm=\dd-1,\\
+ +\infty&\dd-1<\ssm .
+ \end{cases}
+\end{equation}
+The second quantity is, up to a constant, the expected number of points of
+an independent uniform sample of size $N$ in the $\eta_N$-neighborhood
+of a fixed line segment of length one. Thus, at the endpoint one recovers
+the Boltzmann--Grad scaling for encounters at this distance. We refer
+to \cite{GST} for the derivation of the Boltzmann equation for hard
+spheres and short-range potentials, and to \cite{NVW} for a discussion
+of the kinetic equations formally associated to different scalings of
+long-range interactions. The preceding computation says nothing about the
+distribution of the points in such a tube along the \emph{interacting}
+trajectories. In particular, even a derivation of a Boltzmann equation
+with propagation of chaos would not account for \eqref{near-cov}.
+
+\subsubsection*{The Vlasov--Riesz equation}
+Writing $\alpha=\dd-\ssm$, the operator mapping the spatial density to
+the field in \eqref{vlasov} has order $1-\alpha$. For $0<\alpha<1$,
+one thus loses derivatives in a direct estimate of the force. Choi and
+Jeong \cite[Theorem~1.1]{CJ} proved local well-posedness in weighted
+Sobolev spaces in the whole space for $3/4<\alpha\leq1$. On the torus,
+Chaub \cite[Theorem~1]{Cha} obtained local well-posedness for all
+$\alpha>0$ under suitable weighted Sobolev regularity assumptions,
+using the gain of regularity of the spatial density.
+
+For global-in-time results in the periodic setting, the relevant comparison
+is with nonlinear Landau damping. We refer to Mouhot and Villani \cite{MV}
+and Bedrossian, Masmoudi and Mouhot \cite{BMM} for the Vlasov--Poisson
+equation, and to Zhang \cite{Zha} for Riesz interactions with $1<\alpha\leq2$
+(the exponent of $-\Delta$ in \cite{Zha} is $\alpha/2$).
+Of particular relevance is the result of Nguyen \cite[Theorem~3.1]{Ngu}
+for $0\leq\alpha\leq2$, which includes the entire range considered here.
+The latter result treats small analytic perturbations of homogeneous,
+analytic, Penrose stable equilibria. The smallness hypothesis involves
+derivatives in the Fourier variable dual to velocity.
+For the application to Theorem~\ref{main}, there are two features of
+the initial datum to take into account. First, the spatial density can be
+very far from constant. For instance, for \eqref{heat},
+\begin{equation}
+ \|B_*-1\|_{L^\infty(\T)}
+ =2\beta\sum_{n\geq1}e^{-w^2 n^2}\asymp\frac{\beta}{w}
+ \qquad\text{as }w\to0^+ .
+\end{equation}
+Second, we wish to add to the initial datum a spatially homogeneous
+component with essentially arbitrary distribution of the velocity centers.
+We are, however, free to convolve in velocity with a Gaussian of large
+standard deviation $a$. In units in which the standard deviation is one,
+the coupling constant in \eqref{vlasov} is then $a^{-2}$. This is the
+small parameter in Appendix~\ref{sec:global}. Working in coordinates
+$(x-tv,v)$, we can estimate the nonlinear term directly, uniformly in
+the distribution of the centers. In particular no differentiation of
+the Fourier transform of the velocity marginal is needed, even to show
+that the field is $C^1$ in time.
+
+The uniqueness assertion of Theorem~\ref{main} requires a separate
+argument, since we impose no analyticity condition on a competing
+solution. Here we use a velocity averaging estimate in dual Sobolev
+spaces, in the spirit of the commutator and energy methods of Jabin,
+Lin and Tadmor \cite{JLT} and Ars\'enio and Lerner \cite{AL}. The
+strict inequality $\ssm<\dd$ enters in the last step of the proof,
+where the gain of one derivative between the source and the density
+is compared to the loss of $\ssm+1-\dd$ derivatives in the force.
+
+\subsubsection*{Notation}
+Lebesgue measure on the torus has mass one. We write $|x|_{\T^\dd}$ for the
+distance to the origin and $\la x\ra=(1+|x|^2)^{1/2}$. Our Fourier convention
+is $e^{-2\pi\ii(k\cdot x+\eta\cdot v)}$. We write $A\lesssim B$ if $A\leq CB$
+for a constant which may change from line to line, $A\asymp B$ if also
+$B\lesssim A$. Dependence on fixed parameters will be implicit. For $\bl$ we
+take the supremum of the difference of the integrals against functions with
+supremum norm and Lipschitz constant at most one.
+
+\subsubsection*{Use of artificial intelligence}
+OpenAI's Astra-6.3 was used extensively for this project. I set the research agenda and, after considering initial candidate constructions obtained by the model, directed the work through feedback toward the counterexamples presented here. Astra checked the arguments and drafted the manuscript, which it then revised several times following feedback from me. My contribution to the technical execution of this project was minimal.
+\section{Order preservation by averaging}\label{sec:avg}
+
+Fast transverse motion replaces the interaction between two distinct particle types by its average over a codimension-one torus. This average diverges as the normal separation tends to zero. To rule out crossings in the actual dynamics, we control the averaged energy and one component of the momentum on the same time interval. The energy excludes crossings; the momentum estimate will determine the common displacement in Section~\ref{sec:rigid}. Both sections concern deterministic initial configurations.
+
+\subsection{The kernel and the averaged barriers}
+Choose $C$ so that $G=\g+C\geq1$ and set
+\begin{equation}\label{energy}
+ H_N\coloneqq\frac1{2N}\sum_{i=1}^N|v_i|^2+
+              \frac1{N^2}\sum_{1\leq i<j\leq N}G(x_i-x_j).
+\end{equation}
+By \eqref{newton} and oddness of $\K$,
+\begin{align}
+ \frac d{dt}H_N
+ &=\frac1{N^2}\sum_{i\ne j}v_i\cdot\K(x_i-x_j)
+ +\frac1{N^2}\sum_{i<j}(v_i-v_j)\cdot\nabla G(x_i-x_j)\notag\\
+ &=\frac1{N^2}\sum_{i<j}(v_i-v_j)\cdot(\K+\nabla G)(x_i-x_j)=0 .
+\end{align}
+
+We first record a few properties of the potential \eqref{kernel}.
+Let $\Theta_u(x)=\sum_{n\in\Z^\dd}e^{-u|x+n|^2}$. By Poisson summation,
+\begin{equation}
+ \Theta_u(x)-(\pi/u)^{\dd/2}
+ =(\pi/u)^{\dd/2}\sum_{0\ne k\in\Z^\dd}
+ e^{-\pi^2|k|^2/u}e^{2\pi\ii k\cdot x}.
+\end{equation}
+In particular, using also the definition of $\Theta_u$ for $u\geq1$,
+we have for any integer $j\geq0$,
+\begin{align}
+ \left\|\nabla^j\left(\Theta_u-(\pi/u)^{\dd/2}\right)\right\|_{L^\infty(\T^\dd)}
+ &\lesssim_j u^{-\dd/2}\sum_{k\ne0}|k|^j e^{-\pi^2|k|^2/u}
+ \lesssim_j e^{-c/u},\qquad 0<u\leq1,\\
+ \sup_{|x|\leq1/4}\left|\nabla^j\left(\Theta_u(x)-e^{-u|x|^2}\right)\right|
+ &\lesssim_j u^{j/2}\sum_{n\ne0}e^{-cu|n|^2}
+ \lesssim_j e^{-c'u},\qquad u\geq1 .
+\end{align}
+Consequently, for $0<|x|\leq1/4$,
+\begin{multline}
+ \ssm\Gamma(\ssm/2)\left(\g(x)-\frac1{\ssm|x|^\ssm}\right)
+ =\int_0^1\left(\Theta_u(x)-(\pi/u)^{\dd/2}-e^{-u|x|^2}\right)u^{\ssm/2-1}\,du\\
+ +\int_1^\infty\left(\Theta_u(x)-e^{-u|x|^2}-(\pi/u)^{\dd/2}\right)u^{\ssm/2-1}\,du,
+\end{multline}
+where we have used $\int_0^\infty e^{-u|x|^2}u^{\ssm/2-1}\,du=
+\Gamma(\ssm/2)|x|^{-\ssm}$. The right-hand side extends smoothly
+across the origin since $0<\ssm<\dd$. Similarly $\g$ is smooth away
+from the origin. Taking $G=\g+C\geq1$ as in \eqref{energy}, we deduce that
+\begin{equation}\label{Gder}
+ G(x)\asymp |x|_{\T^\dd}^{-\ssm},\qquad
+ |\nabla^j G(x)|\lesssim_j G(x)|x|_{\T^\dd}^{-j}\qquad(j\geq0).
+\end{equation}
+In particular, for distinct initial positions, by \eqref{energy},
+\begin{equation}
+ \max_i|v_i(t)|^2\leq 2NH_N(0),\qquad
+ \min_{i\ne j}|x_i(t)-x_j(t)|_{\T^\dd}
+ \gtrsim (N^2H_N(0))^{-1/\ssm}.
+\end{equation}
+This proves global existence for \eqref{newton} for such initial data,
+a condition satisfied almost surely for any initial law with a density.
+
+Let $\lambda=2^{1/m}$, $\alpha=(1,\lambda,\ldots,\lambda^{m-1})\in\R^m$.
+Consider the four vectors
+\begin{equation}\label{directions}
+ b_0=(0,0),\qquad b_1=(0,1),\qquad b_2=(1,0),\qquad b_3=(1,-1).
+\end{equation}
+For $a\in\{0,1,2,3\}$ define $B_a:\R^m\to\R^\dd$ and $\Omega_a$ by
+\begin{equation}
+ B_a\theta=(b_a\theta_1,a\theta_2,\ldots,a\theta_m),\qquad
+ \Omega_a=B_a\alpha .
+\end{equation}
+If $\dd=2$, we simply have $B_a\theta=b_a\theta_1$.
+Assign to each particle a type $a_i\in\{0,1,2,3\}$, referring to particles
+of type zero as ordinary. For $V>0$, set
+\begin{align}
+ Q_i(t)&=x_i(t)-V\Omega_{a_i}t,\qquad
+ \nu_i=(b_{a_i},0,\ldots,0),\qquad \nu=(\nu_i)_{i=1}^N,\label{moving}\\
+ U(Q,\theta)&=\frac1N\sum_{i<j}G(Q_i-Q_j+(B_{a_i}-B_{a_j})\theta),
+ \qquad \av U(Q)=\int_{\T^m} U(Q,\theta)\,d\theta .
+\end{align}
+We use continuous lifts to compute increments. Since
+$x_i(t)-x_j(t)=Q_i(t)-Q_j(t)+(B_{a_i}-B_{a_j})V\alpha t$,
+the equation of motion and the two quantities of interest are given by
+\begin{equation}\label{frame-eq}
+ \ddot Q=-\nabla_Q U(Q,V\alpha t),\qquad
+ \cE=\frac12|\dot Q|^2+\av U(Q),\qquad \cM=\nu\cdot\dot Q .
+\end{equation}
+Observe the normalization of $\cE$ and $\cM$, in particular the absence
+of a factor of $1/N$ in the kinetic energy.
+
+For $a\ne b$, writing $(u,v)=b_a-b_b$ and $g=\gcd(|u|,|v|)$, let
+$n_{ab}=(v,-u)/g$, up to a sign. By primitivity of $n_{ab}$, the first
+column of $B_a-B_b$ traverses the circle orthogonal to $n_{ab}$ in
+$\T^2$ exactly $g$ times. Each of the other $m-1$ columns traverses
+the corresponding coordinate circle $|a-b|$ times. Thus, denoting by
+$\mathcal H^m$ the $m$-dimensional Hausdorff measure, we have
+\begin{equation}
+ (B_a-B_b)_\#d\theta=\frac{\mathcal H^m|_{\Sigma_{ab}}}
+ {\mathcal H^m(\Sigma_{ab})},\qquad
+ \Sigma_{ab}=\{x\in\T^\dd:n_{ab}\cdot\piv x=0\bmod1\}.
+\end{equation}
+We claim that for $h=|n_{ab}\cdot\piv x|_\T$,
+\begin{equation}\label{barrier}
+ \int_{\T^m}G(x+(B_a-B_b)\theta)\,d\theta
+ \asymp\begin{cases} h^{-\sigma}&\sigma>0,\\
+ 1+|\log h|&\sigma=0 .\end{cases}
+\end{equation}
+Indeed, the distance from $x+\Sigma_{ab}$ to the origin equals
+$h/|n_{ab}|$, and the spacing between two consecutive planes in
+the lift is $1/|n_{ab}|$. For $h$ sufficiently small, we may therefore
+compute the singular part of the integral in a fixed ball about the
+origin meeting only the closest plane. By \eqref{Gder} and integration
+in polar coordinates on this plane, for some fixed $c>0$,
+\begin{align}
+ \int_{x+\Sigma_{ab}}G\,d\mathcal H^m
+ &\asymp 1+\int_0^c \frac{r^{m-1}}{(h^2+r^2)^{\ssm/2}}\,dr\notag\\
+ &\asymp 1+h^{-\ssm}\int_0^h r^{m-1}\,dr+\int_h^c r^{-1-\sigma}\,dr\notag\\
+ &=1+\frac{h^{-\sigma}}m+
+ \begin{cases}
+ (h^{-\sigma}-c^{-\sigma})/\sigma&\sigma>0,\\
+ \log(c/h)&\sigma=0.
+ \end{cases}
+\end{align}
+For $h$ bounded away from zero, the integral is comparable to one.
+This proves \eqref{barrier}. For $a=b$, the average is simply $G(x)$.
+
+\subsection{Order preservation and the required speed}
+If one replaces $U$ in the equation \eqref{frame-eq} by $\av U$, the
+conservation of $\cE$ together with \eqref{barrier} implies that two
+particles of different types $a,b$ cannot cross in the direction $n_{ab}$.
+One also has conservation of $\cM$ since $\av U(Q+h\nu)=\av U(Q)$.
+The following proposition quantifies the error in both conservation laws
+for solutions of \eqref{newton}. The dependence of the speed on the energy
+is important for the velocity moments in Theorems~\ref{main} and~\ref{single}.
+
+\begin{proposition}\label{avg}
+Suppose $\sigma>0$, $u>0$, $L=N^{u/2}$, and
+\begin{equation}\label{speed}
+ V\geq N^A,\qquad A>\frac u2+\frac{(1+u)m}{\sigma}.
+\end{equation}
+Put $r=(NL^2)^{-1/\sigma}$ and $\Delta=L\log(2/r)/(Vr^m)$.
+Given $T>0$ and $C_0\geq0$, for $N$ sufficiently large, if
+$\cE(0)\leq L^2$, then for every $0\leq t\leq TN^{C_0}$,
+\begin{align}
+ |\cE(t)-\cE(0)|&\lesssim L^2\Delta,\qquad
+ |\cM(t)-\cM(0)|\lesssim L|\nu|\Delta,\label{normal-bounds}\\
+ n_{a_i a_j}\cdot(Y_i(t)-Y_j(t))&\notin\Z\qquad(a_i\ne a_j).\label{nocross}
+\end{align}
+The estimates are uniform in the assignment of the types and the initial
+configuration subject to the energy bound. In \eqref{nocross} use any
+continuous lifts. If $\sigma=0$, fix $N,T$ and an upper bound on $\cE(0)$.
+Then the two differences in \eqref{normal-bounds} are $O(1/V)$ on $[0,T]$
+and \eqref{nocross} holds there for all sufficiently large $V$.
+\end{proposition}
+
+\begin{proof}
+We first suppose that $\sigma>0$. Set
+\begin{equation}
+ t_*=\inf\{t\geq0:\cE(t)\geq4L^2\},\qquad \inf\varnothing=\infty .
+\end{equation}
+On the larger set $\{\av U<8L^2\}$, for $a_i\ne a_j$, \eqref{barrier} gives
+\begin{equation}\label{lower}
+ |n_{a_i a_j}\cdot\piv(Q_i-Q_j)|_\T^{-\sigma}
+ \lesssim\int_{\T^m}G(Q_i-Q_j+(B_{a_i}-B_{a_j})\theta)\,d\theta
+ \leq N\av U(Q)<8NL^2=8r^{-\sigma}.
+\end{equation}
+For $a_i=a_j$, we have instead
+$|Q_i-Q_j|_{\T^\dd}^{-\ssm}\lesssim G(Q_i-Q_j)\leq N\av U(Q)$.
+Consequently, uniformly in $\theta$,
+\begin{align}
+ |Q_i-Q_j+(B_{a_i}-B_{a_j})\theta|_{\T^\dd}
+ &\gtrsim
+ \begin{cases}
+ |n_{a_i a_j}\cdot\piv(Q_i-Q_j)|_\T & a_i\ne a_j,\\
+ (NL^2)^{-1/\ssm}&a_i=a_j
+ \end{cases}
+ \gtrsim r .\label{alldist}
+\end{align}
+In particular, as $n_{ab}\cdot(b_a-b_b)=0$, the failure of \eqref{nocross}
+would necessitate first reaching $t_*$.
+
+We rescale the space, velocity and time variables by setting
+\begin{equation}\label{rescale}
+ q=Q/r,\qquad p_{\rm old}=\dot Q/L,\qquad \tau=Lt/r,\qquad
+ W=Vr/L,\qquad u_*(q,\theta)=L^{-2}U(rq,\theta).
+\end{equation}
+Then
+\begin{equation}
+ \frac{dq}{d\tau}=p_{\rm old},\qquad
+ \frac{dp_{\rm old}}{d\tau}=-\nabla_q u_*(q,W\alpha\tau),\qquad
+ \frac{\cE}{L^2}=\frac12|p_{\rm old}|^2+\av{u_*}(q).
+\end{equation}
+Below, all supremum norms in $(q,p)$ are taken on
+$\{\av{u_*}(q)<8,\ |p|\leq4\}$. We use the Euclidean norm on the full
+particle space and the corresponding operator norm for multilinear forms.
+
+\subsubsection*{Fourier estimates in the angles}
+Denoting by $(u_*)_k$ the $k$th Fourier coefficient in $\theta$, we first
+show that for any integers $j,b\geq0$,
+\begin{equation}\label{modes}
+ \|D_q^j(u_*)_k\|_\infty\lesssim_{j,b}(1+r|k|)^{-b}.
+\end{equation}
+The point is that the constant in \eqref{modes} is independent of $N$,
+even though $\|u_*\|_\infty$ need not be bounded uniformly in $N$.
+Indeed, abbreviate $X_{ii'}=r(q_i-q_{i'})+(B_{a_i}-B_{a_{i'}})\theta$.
+Since the linear map $q\mapsto q_i-q_{i'}$ has norm at most two,
+we obtain for $1\leq l\leq m$,
+\begin{align}
+ \int_{\T^m}\|D_q^j(r\partial_{\theta_l})^b u_*(q,\theta)\|\,d\theta
+ &\lesssim_{j,b}\frac{r^{j+b}}{NL^2}\sum_{i<i'}
+ \int_{\T^m}|\nabla^{j+b}G(X_{ii'})|\,d\theta\notag\\
+ &\lesssim_{j,b}\frac1{NL^2}\sum_{i<i'}\int_{\T^m}
+ \left(\frac r{|X_{ii'}|_{\T^\dd}}\right)^{j+b}G(X_{ii'})\,d\theta\notag\\
+ &\lesssim_{j,b}\av{u_*}(q)\lesssim1,
+\end{align}
+where the second and third lines follow from \eqref{Gder} and
+\eqref{alldist}, respectively. Taking $|k_l|\geq |k|/\sqrt m$ and
+integrating by parts $b$ times, we deduce that
+\begin{equation}
+ (1+r|k|)^b\|D_q^j(u_*)_k(q)\|
+ \lesssim_b\|D_q^j(u_*)_k(q)\|
+ +\left\|\int_{\T^m} e^{-2\pi\ii k\cdot\theta}
+ D_q^j(r\partial_{\theta_l})^b u_*(q,\theta)\,d\theta\right\|
+ \lesssim_{j,b}1 ,
+\end{equation}
+as desired.
+
+We will need the following two estimates on the small divisors,
+\begin{equation}\label{divisors}
+ |\alpha\cdot k|\gtrsim |k|^{1-m}\quad (0\ne k\in\Z^m),\qquad
+ \sum_{0<|k|\leq R}\frac1{|\alpha\cdot k|}\lesssim R^{m-1}\log(2R)
+ \quad(R\geq1).
+\end{equation}
+To see the first, let $P(X)=\sum_{j=1}^m k_jX^{j-1}$. Since $X^m-2$
+is irreducible by Eisenstein's criterion, $P(\lambda)$ is a nonzero
+algebraic integer. Taking its norm gives
+\begin{equation}
+ 1\leq\left|\prod_{\zeta^m=1}P(\lambda\zeta)\right|
+ \leq|\alpha\cdot k|
+ \left(\sum_{j=1}^m|k_j|\lambda^{j-1}\right)^{m-1}
+ \lesssim|\alpha\cdot k|\,|k|^{m-1}.
+\end{equation}
+For the second estimate, let $0=s_0<s_1<\cdots<s_M$ be the nonnegative
+values of $\alpha\cdot k$ for $|k|\leq R$, with corresponding frequencies
+$k_0,\ldots,k_M$. By the preceding bound,
+\begin{equation}
+ s_j=\sum_{i=1}^j|\alpha\cdot(k_i-k_{i-1})|
+ \gtrsim\sum_{i=1}^j |k_i-k_{i-1}|^{1-m}\gtrsim jR^{1-m}.
+\end{equation}
+Hence, using symmetry and $M\lesssim R^m$,
+\begin{equation}
+ \sum_{0<|k|\leq R}\frac1{|\alpha\cdot k|}
+ =2\sum_{j=1}^M\frac1{s_j}
+ \lesssim R^{m-1}\sum_{j=1}^M\frac1j
+ \lesssim R^{m-1}\log(2R).
+\end{equation}
+
+For functions of $(q,p,\theta)$, we introduce the norms
+\begin{equation}
+ \|F\|_b=\sum_{k\in\Z^m}(1+r|k|)^b\sum_{j=0}^b\|D_{q,p}^jF_k\|_\infty .
+\end{equation}
+Writing $\{F,H\}_{q,p}=\nabla_q F\cdot\nabla_p H-\nabla_p F\cdot\nabla_q H$,
+we have
+\begin{equation}\label{poisson}
+ \|\{F,H\}_{q,p}\|_b\lesssim_b\|F\|_{b+1}\|H\|_{b+1}.
+\end{equation}
+Indeed, denote $D_{q,p}$ temporarily by $\partial$ and let
+$\mathbb J=\left(\begin{smallmatrix}0&\mathrm{Id}\\-\mathrm{Id}&0\end{smallmatrix}\right)$.
+Since $\|\mathbb J\|=1$, it follows from the product rule, applied to
+$j$ arbitrary unit vectors, that
+\begin{align}
+ \left\|\partial^j(\{F,H\}_{q,p})_k\right\|_\infty
+ &\leq\sum_{k_1+k_2=k}
+ \|\partial^j(\partial F_{k_1}\cdot\mathbb J\partial H_{k_2})\|_\infty\notag\\
+ &\leq\sum_{k_1+k_2=k}\sum_{a=0}^j\binom ja
+ \|\partial^{a+1}F_{k_1}\|_\infty\|\partial^{j-a+1}H_{k_2}\|_\infty .
+\end{align}
+Multiplying by $(1+r|k|)^b\leq (1+r|k_1|)^b(1+r|k_2|)^b$ and summing
+in $k$ and $0\leq j\leq b$ gives \eqref{poisson}. The same computation
+for a scalar product gives $\|F\cdot H\|_b\lesssim_b\|F\|_b\|H\|_b$.
+In both estimates the use of the operator norm avoids a factor of $N$.
+
+\subsubsection*{A change of momentum}
+Let $\mathcal D=W\alpha\cdot\partial_\theta$ and denote by $S$ the
+zero-mean solution of $\mathcal D S=\av{u_*}-u_*$. We have
+\begin{equation}
+ S(q,\theta)=-\sum_{k\ne0}\frac{(u_*)_k(q)}{2\pi\ii W\alpha\cdot k}
+ e^{2\pi\ii k\cdot\theta}.
+\end{equation}
+Applying \eqref{modes} with $B=b+m+2$ in place of $b$, we find that
+\begin{align}
+ \|S\|_b
+ &\lesssim_b\frac1W\sum_{k\ne0}
+ \frac{(1+r|k|)^{b-B}}{|\alpha\cdot k|}\notag\\
+ &\lesssim_b\frac1W\left(\sum_{0<|k|\leq1/r}\frac1{|\alpha\cdot k|}
+ +\sum_{j\geq1}2^{j(b-B)}
+ \sum_{2^{j-1}/r<|k|\leq2^j/r}\frac1{|\alpha\cdot k|}\right)\notag\\
+ &\lesssim_b\frac{1}{Wr^{m-1}}\sum_{j\geq0}
+ 2^{j(b-B+m-1)}\log(2^{j+1}/r)
+ \lesssim_b\frac{\log(2/r)}{Wr^{m-1}}=\Delta ,\label{first-inverse}
+\end{align}
+where the third line follows from the second estimate in \eqref{divisors}.
+For subsequent applications, the first estimate in \eqref{divisors}
+suffices. Namely, for $\av F=0$,
+\begin{equation}\label{division}
+ \|\mathcal D^{-1}F\|_b
+ \lesssim\frac1W\sum_{k\ne0}(1+r|k|)^b|k|^{m-1}
+ \sum_{j=0}^b\|D_{q,p}^j F_k\|_\infty
+ \leq\frac1{Wr^{m-1}}\|F\|_{b+m}
+ \lesssim\Delta\|F\|_{b+m}.
+\end{equation}
+The distinction is important. Indeed, estimating $\|u_*-\av{u_*}\|_{b+m}$
+by \eqref{modes} and summing absolutely would cost a factor of order
+$r^{-m}$ before even inverting $\mathcal D$.
+
+We now set $p=p_{\rm old}-\nabla_q S(q,W\alpha\tau)$.
+By the chain rule and the equation for $S$,
+\begin{equation}
+ \frac{dq}{d\tau}=p+\nabla_q S,
+ \qquad \frac{dp}{d\tau}=-\nabla_q u_*-\mathcal D\nabla_q S-D_q^2 S\frac{dq}{d\tau}
+ =-\nabla_q\av{u_*}-D_q^2 S(p+\nabla_q S).
+\end{equation}
+Consequently, adjoining a variable $I$ conjugate to $\theta$, we obtain
+the Hamiltonian
+\begin{align}
+ D+\tfrac12|p+\nabla_q S|^2+\av{u_*}
+ &=D+h_0+R_1+R_2,\qquad D=W\alpha\cdot I,\label{ham}\\
+ h_0&=\tfrac12|p|^2+\av{u_*},\qquad
+ R_1=p\cdot\nabla_q S,\qquad R_2=\tfrac12|\nabla_q S|^2.\notag
+\end{align}
+In particular $d\theta/d\tau=\nabla_I D=W\alpha$. In view of \eqref{speed},
+\begin{equation}
+ \Delta\lesssim N^{u/2+(1+u)m/\sigma-A}\log N\lesssim N^{-\eta},
+ \qquad \eta=\tfrac12\left(A-\frac u2-\frac{(1+u)m}{\sigma}\right)>0.
+\end{equation}
+Thus, for $t<t_*$ and $N$ sufficiently large,
+$|p|\leq\sqrt{2\cE}/L+\|\nabla_q S\|_\infty\leq\sqrt8+C\Delta<4$.
+By \eqref{modes} for $k=0$, \eqref{first-inverse} and the product estimate,
+\begin{align}
+ \|h_0\|_b&\lesssim_b1,\qquad
+ \|R_j\|_b\lesssim_b\|S\|_{b+1}^j\lesssim_b\Delta^j\quad(j=1,2),\notag\\
+ \left|\frac{\cE}{L^2}-h_0\right|
+ &=\left|\frac12|p+\nabla_q S|^2-\frac12|p|^2\right|
+ \leq\|R_1\|_0+\|R_2\|_0\lesssim\Delta.\label{shift}
+\end{align}
+
+\subsubsection*{Approximate conservation of the energy}
+We need an estimate on an interval of length $TN^{C_0}L/r$ in the
+variable $\tau$. Thus, even though the last two terms of \eqref{ham}
+are small, a bound on the time derivative of $h_0$ by $O(\Delta)$
+does not suffice. We will successively correct $h_0$ so as to make
+the time derivative of the corrected quantity $O(\Delta^{J+1})$, for
+any fixed $J\in\N$.
+
+To this end, we introduce a formal parameter $z$ and write
+\begin{equation}
+ H(z)=z^{-1}D+h_0+zR_1+z^2R_2 .
+\end{equation}
+Use the full Poisson bracket
+\begin{equation}
+ \{F,G\}=\{F,G\}_{q,p}+\nabla_\theta F\cdot\nabla_I G
+ -\nabla_I F\cdot\nabla_\theta G,\qquad \{D,F\}=-\mathcal D F.
+\end{equation}
+We claim that we may inductively construct formal transformations $T_j$,
+$1\leq j\leq J$, preserving this bracket, such that, setting $H^{(0)}=H$,
+\begin{align}
+ H^{(j)}(z)&:=T_jH^{(j-1)}(z)
+ =z^{-1}D+h_0+\sum_{a\geq1}z^a H_a^{(j)},\notag\\
+ \nabla_I H_a^{(j)}&=0,\qquad
+ \|H_a^{(j)}\|_b\lesssim_{a,b,j}\Delta^a,\qquad
+ \nabla_\theta H_a^{(j)}=0\ \text{if }1\leq a\leq j .\label{ind-ham}
+\end{align}
+For $j=0$ the estimates follow from \eqref{shift}. Assuming
+\eqref{ind-ham} at step $j-1$, let
+\begin{equation}
+ S_j=\mathcal D^{-1}\left(H_j^{(j-1)}-\av{H_j^{(j-1)}}\right),\qquad
+ \mathcal L_jF=\{F,S_j\},\qquad
+ T_jF=\sum_{l\geq0}\frac{z^{(j+1)l}}{l!}\mathcal L_j^l F .
+\end{equation}
+For a series bounded below in degree, only finitely many summands
+contribute to any given coefficient. By the Jacobi identity,
+$\mathcal L_j\{F,G\}=\{\mathcal L_j F,G\}+\{F,\mathcal L_j G\}$,
+whence by the binomial formula
+\begin{equation}
+ T_j\{F,G\}
+ =\sum_{l\geq0}\frac{z^{(j+1)l}}{l!}\sum_{i=0}^l\binom li
+ \{\mathcal L_j^i F,\mathcal L_j^{l-i}G\}
+ =\sum_{i,k\geq0}\frac{z^{(j+1)(i+k)}}{i!k!}
+ \{\mathcal L_j^i F,\mathcal L_j^k G\}=\{T_j F,T_j G\}.
+\end{equation}
+Similarly $T_j^{-1}$ is obtained by replacing $\mathcal L_j$ by
+$-\mathcal L_j$ in the series defining $T_j$.
+
+By \eqref{division} and the induction hypothesis,
+\begin{equation}
+ \|S_j\|_b\lesssim_b\Delta\|H_j^{(j-1)}\|_{b+m}
+ \lesssim_{b,j}\Delta^{j+1},\qquad
+ \mathcal L_jD=-\mathcal D S_j=\av{H_j^{(j-1)}}-H_j^{(j-1)} .
+\end{equation}
+In particular all the new terms are independent of $I$. For clarity,
+writing $H_0^{(j-1)}=h_0$ and extracting the coefficient of $z^a$ for
+$a\geq0$, we obtain
+\begin{equation}\label{coeff-form}
+ H_a^{(j)}=
+ \sum_{\substack{l\geq0\\(j+1)l\leq a}}
+ \frac1{l!}\mathcal L_j^l H_{a-(j+1)l}^{(j-1)}
+ +\sum_{\substack{l\geq1\\(j+1)l=a+1}}
+ \frac1{l!}\mathcal L_j^{l-1}\left(\av{H_j^{(j-1)}}-H_j^{(j-1)}\right).
+\end{equation}
+Thus $H_a^{(j)}=H_a^{(j-1)}$ for $0\leq a<j$, whereas
+$H_j^{(j)}=\av{H_j^{(j-1)}}$. All the brackets on the right-hand side
+of \eqref{coeff-form} are in the $(q,p)$ variables alone. Iterating
+\eqref{poisson} we find, for $\nabla_I F=0$ and $l\geq1$,
+\begin{equation}
+ \|\mathcal L_j^l F\|_b
+ \lesssim_b \|\mathcal L_j^{l-1} F\|_{b+1}\|S_j\|_{b+1}
+ \lesssim_{b,l}\|F\|_{b+l}\prod_{i=1}^l\|S_j\|_{b+i}
+ \lesssim_{b,l,j}\Delta^{(j+1)l}\|F\|_{b+l}.
+\end{equation}
+Consequently,
+\begin{equation}
+ \|H_a^{(j)}\|_b
+ \lesssim_{a,b,j}
+ \sum_{0\leq (j+1)l\leq a}
+ \Delta^{(j+1)l}\Delta^{a-(j+1)l}
+ +\sum_{\substack{l\geq1\\(j+1)l=a+1}}
+ \Delta^{(j+1)(l-1)}\Delta^j
+ \lesssim_{a,b,j}\Delta^a ,
+\end{equation}
+closing the induction. Observe that although we have lost derivatives
+at each application of \eqref{poisson} and \eqref{division}, we only
+need finitely many derivatives for each fixed $a,b,J$.
+
+Let $T_z=T_J\cdots T_1$ and $B(z)=\sum_{a=0}^J z^a H_a^{(J)}$.
+We have shown that
+\begin{equation}\label{normal-form}
+ T_zH(z)=z^{-1}D+B(z)+O(z^{J+1}),\qquad
+ \nabla_\theta B(z)=\nabla_I B(z)=0.
+\end{equation}
+Here the $O$ refers to the order of a formal series. We explain how
+to use \eqref{normal-form} to obtain an estimate on the original
+trajectories, without any convergence assertion for $T_z$.
+
+Consider a polynomial $P(z)=\sum_{a=0}^J z^a P_a$ independent of $I$
+with $\|P_a\|_b\lesssim_{J,b}\Delta^a$ for all $b$, satisfying
+$\{P(z),z^{-1}D+B(z)\}=0$. We will take first $P=B$ and then a
+linear function of the momentum. By preservation of brackets,
+\begin{equation}
+ \{T_z^{-1}P(z),H(z)\}
+ =T_z^{-1}\{P(z),T_zH(z)\}
+ =T_z^{-1}\{P(z),T_zH(z)-z^{-1}D-B(z)\}=O(z^{J+1}).
+\end{equation}
+Let $F(z)=\sum_{a=0}^{J+1}z^a F_a$ be the truncation of $T_z^{-1}P(z)$
+through degree $J+1$. Applying the estimate for the first sum in
+\eqref{coeff-form} to the inverse transformations in reverse order gives
+\begin{equation}
+ F_0=P_0,\qquad \nabla_I F_a=0,\qquad
+ \|F_a\|_b\lesssim_{J,b}\Delta^a,\qquad 0\leq a\leq J+1.
+\end{equation}
+The reason for retaining one additional coefficient is the factor $z^{-1}$
+in front of $D$. Indeed,
+\begin{multline}
+ \{F(z),H(z)\}=\{T_z^{-1}P(z),H(z)\}
+ +z^{-1}\{F(z)-T_z^{-1}P(z),D\}\\
+ +\{F(z)-T_z^{-1}P(z),h_0+zR_1+z^2 R_2\}
+ =O(z^{J+1})+z^{-1}O(z^{J+2})+O(z^{J+2}).
+\end{multline}
+On the other hand, $z^{-1}\{F(z),D\}$ has degree at most $J$.
+Thus, with $R_0=h_0$, we have the polynomial identity
+\begin{equation}
+ \{F(z),H(z)\}=
+ \sum_{\substack{0\leq a\leq J+1,\ 0\leq i\leq2\\a+i\geq J+1}}
+ z^{a+i}\{F_a,R_i\}_{q,p}.
+\end{equation}
+Evaluating at $z=1$ and using \eqref{poisson}, we obtain along the
+solution of \eqref{ham},
+\begin{align}
+ |F(1)-P_0|&\leq\sum_{a=1}^{J+1}\|F_a\|_0
+ \lesssim_J\sum_{a=1}^{J+1}\Delta^a\lesssim_J\Delta,\notag\\
+ \left|\frac d{d\tau}F(1)\right|
+ &=|\{F(1),H(1)\}|
+ \lesssim\sum_{a+i\geq J+1}\|F_a\|_1\|R_i\|_1
+ \lesssim_J\sum_{a+i\geq J+1}\Delta^{a+i}
+ \lesssim_J\Delta^{J+1}.\label{slow}
+\end{align}
+We henceforth fix $J$ sufficiently large that
+\begin{equation}\label{scaled-time}
+ TN^{C_0}\frac Lr\Delta^J
+ \lesssim_J N^{C_0+u/2+(1+u)/\sigma-J\eta}=o(1).
+\end{equation}
+Since $\{B(z),D\}=0$, we may choose $P=B$, so that $P_0=h_0$.
+Putting together \eqref{shift}, \eqref{slow} and \eqref{scaled-time},
+we obtain for $0\leq t\leq TN^{C_0}$, $t<t_*$, writing $F(1)(\tau)$
+for evaluation along the trajectory,
+\begin{align}
+ \frac{|\cE(t)-\cE(0)|}{L^2}
+ &\leq 2\sup_{0\leq u\leq t}
+ \left|\frac{\cE(u)}{L^2}-F(1)(Lu/r)\right|
+ +\int_0^{Lt/r}\left|\frac d{d\tau}F(1)(\tau)\right|\,d\tau\notag\\
+ &\lesssim_J \Delta+ TN^{C_0}\frac Lr\Delta^{J+1}
+ \lesssim_J\Delta .
+\end{align}
+In particular $\cE(t)\leq (1+C_J\Delta)L^2<2L^2$ for $N$ sufficiently
+large. By continuity, $t_*>TN^{C_0}$, proving the energy estimate in
+\eqref{normal-bounds} and \eqref{nocross}.
+
+\subsubsection*{Approximate conservation of a component of the momentum}
+We may suppose that $\nu\ne0$. For $h\in\R$ consider the translation
+\begin{equation}\label{symmetry}
+ \mathcal T_h(q,p,\theta,I)=(q+h\nu,p,\theta-rh e_1,I).
+\end{equation}
+Recalling that $B_{a_i}e_1=\nu_i$, we have
+\begin{equation}
+ r(q_i+h\nu_i-q_j-h\nu_j)+(B_{a_i}-B_{a_j})(\theta-rh e_1)
+ =r(q_i-q_j)+(B_{a_i}-B_{a_j})\theta,
+\end{equation}
+whence $u_*\circ\mathcal T_h=u_*$. Also, for any two functions $F,G$,
+\begin{equation}
+ \av{F\circ\mathcal T_h}=\av F\circ\mathcal T_h,\qquad
+ \{F\circ\mathcal T_h,G\circ\mathcal T_h\}=\{F,G\}\circ\mathcal T_h .
+\end{equation}
+For $\av F=0$, we have in addition
+\begin{equation}
+ \big(\mathcal D^{-1}(F\circ\mathcal T_h)\big)_k
+ =\frac{e^{-2\pi\ii rh k_1}F_k(q+h\nu,p,I)}{2\pi\ii W\alpha\cdot k}
+ =\big((\mathcal D^{-1}F)\circ\mathcal T_h\big)_k,\qquad k\ne0.
+\end{equation}
+Consequently $S$ and each term in \eqref{ham} are invariant under
+$\mathcal T_h$. Inductively this is also the case for $S_j$ and
+$H^{(j)}$ by \eqref{coeff-form}. In particular, since $B(z)$ is
+independent of $\theta$,
+\begin{equation}
+ 0=\left.\frac d{dh}\right|_{h=0}\big(B(z)\circ\mathcal T_h\big)
+ =\nu\cdot\nabla_q B(z)-r\partial_{\theta_1}B(z)
+ =\nu\cdot\nabla_q B(z).
+\end{equation}
+We may now take $P(z)=K:=\nu\cdot p/|\nu|$ in \eqref{slow}. Indeed,
+\begin{equation}
+ \|K\|_b\leq5,\qquad
+ \{K,z^{-1}D+B(z)\}=-\frac{\nu}{|\nu|}\cdot\nabla_q B(z)=0.
+\end{equation}
+Denote the corresponding polynomial by $F^K$. Since
+$\cM=L\nu\cdot(p+\nabla_q S)$, we conclude from \eqref{first-inverse},
+\eqref{slow} and \eqref{scaled-time} that
+\begin{multline}
+ \sup_{0\leq t\leq TN^{C_0}}\frac{|\cM(t)-\cM(0)|}{L|\nu|}
+ \leq2\|\nabla_q S\|_\infty+2\|F^K(1)-K\|_\infty
+ +\int_0^{TN^{C_0}L/r}\left|\frac d{d\tau}F^K(1)(\tau)\right|\,d\tau\\
+ \lesssim_J\Delta+TN^{C_0}\frac Lr\Delta^{J+1}\lesssim_J\Delta .
+\end{multline}
+
+\subsubsection*{The logarithmic barrier at the endpoint}
+Suppose now $\sigma=0$, and fix $N,T$ and an upper bound $E_0$ on
+$\cE(0)$. In this case, we only need to integrate by parts once in time.
+Until $\cE$ reaches $E_0+1$, we have by \eqref{barrier} and \eqref{Gder},
+\begin{align}
+ |n_{a_i a_j}\cdot\piv(Q_i-Q_j)|_\T
+ &\geq c e^{-CN(E_0+1)}\qquad (a_i\ne a_j),\notag\\
+ |Q_i-Q_j|_{\T^\dd}&\gtrsim (N(E_0+1))^{-1/\ssm}
+ \qquad (i\ne j,\ a_i=a_j).
+\end{align}
+Therefore $U$ and all its derivatives are bounded uniformly in $\theta$,
+with constants now depending on $N,E_0$. In particular
+$|\dot Q|+|\ddot Q|\leq C_{N,E_0}$. Since
+$U(Q+h\nu,\theta-he_1)=U(Q,\theta)$, we have
+$\nu\cdot\nabla_Q\av U=0$. Differentiating \eqref{frame-eq} in time,
+we may thus write
+\begin{align}
+ \dot{\cE}&=\dot Q\cdot(\nabla_Q\av U-\nabla_Q U)(Q,V\alpha t)
+ =:R_E(Q,\dot Q,V\alpha t),\notag\\
+ \dot{\cM}&=-\nu\cdot\nabla_Q U(Q,V\alpha t)
+ =:R_M(Q,\dot Q,V\alpha t),\qquad \av{R_E}=\av{R_M}=0 .
+\end{align}
+For either $R=R_E,R_M$ let
+\begin{equation}
+ A_R(Q,p,\theta)=\sum_{k\ne0}\frac{R_k(Q,p)}{2\pi\ii\alpha\cdot k}
+ e^{2\pi\ii k\cdot\theta},\qquad \alpha\cdot\nabla_\theta A_R=R .
+\end{equation}
+Integrating by parts $2m+2$ times in the angles and using
+\eqref{divisors}, we find that on $\frac12|p|^2+\av U(Q)\leq E_0+1$,
+\begin{equation}
+ \|A_R\|_{C^1}\lesssim
+ \sum_{k\ne0}\frac{|k|}{|\alpha\cdot k|}\|R_k\|_{C^1_{Q,p}}
+ \lesssim_{N,E_0}\sum_{k\ne0}|k|^{-m-2}<\infty.
+\end{equation}
+Thus, evaluating $A_R$ and its derivatives at $(Q(u),\dot Q(u),V\alpha u)$,
+by the chain rule we obtain
+\begin{multline}
+ \left|\int_0^t R(Q(u),\dot Q(u),V\alpha u)\,du\right|
+ =\frac1V\left|[A_R]_0^t-\int_0^t
+ (\dot Q\cdot\nabla_Q A_R+\ddot Q\cdot\nabla_p A_R)\,du\right|\\
+ \leq\frac{\|A_R\|_{C^1}}V
+ \left(2+\int_0^t(|\dot Q|+|\ddot Q|)\,du\right)
+ \lesssim_{N,E_0,T}\frac1V .
+\end{multline}
+For $V$ sufficiently large this last bound is less than one, so the
+estimates hold on $[0,T]$. This completes the proof.
+\end{proof}
+
+\subsection{Sharpness of the deterministic speed estimate}
+We show that the power of $N$ in Proposition~\ref{avg} is sharp for $L^2/N\to\infty$ if one
+only assumes the bound on $\cE(0)$ and requires \eqref{nocross} for
+every pair of particles of different types. In particular, this sharpness
+assertion concerns a deterministic estimate and leaves open the possibility
+of improving the moment conditions for i.i.d.\ initial data.
+
+\begin{proposition}\label{sharp}
+Suppose $\sigma>0$, $L^2/N\to\infty$, $r=(NL^2)^{-1/\sigma}$ and
+$0\leq V=o(L/r^m)$. For all large $N$ there are initial configurations
+with $\cE(0)\leq L^2$, one particle of type one and all others ordinary,
+for which \eqref{nocross} fails by time $Cr/L$.
+\end{proposition}
+\begin{proof}
+Give the first particle type one and the others type zero. Let $H>1$
+be a large constant to be fixed shortly, and set
+\begin{equation}
+ x_1(0)=(0,y),\qquad v_1(0)=V\Omega_1,\qquad
+ x_2(0)=(Hr,0),\qquad v_2(0)=-Le_1 ,
+\end{equation}
+where $y\in\T^m$ will be chosen below. Place the $N-2$ remaining
+particles at rest on a regular grid of spacing $\delta\asymp N^{-1/\dd}$
+in a small fixed cube about $(1/2,0)$. Given $i\geq3$, set
+$d_{ij}=|x_i(0)-x_j(0)|_{\T^\dd}$. Since a ball of radius $a\geq\delta$
+contains at most $C(a/\delta)^\dd$ points of the grid, we have
+\begin{align}
+ \frac1N\sum_{\substack{j\geq3\\j\ne i}}d_{ij}^{-\gamma}
+ &\lesssim\frac1N\sum_{\substack{k\geq0\\2^{-k}\geq\delta}}
+ 2^{k\gamma}\#\{j\geq3:2^{-k-1}<d_{ij}\leq2^{-k}\}\notag\\
+ &\lesssim\sum_{\substack{k\geq0\\2^{-k}\geq\delta}}2^{k(\gamma-\dd)}
+ \lesssim\begin{cases}1&\gamma=\ssm,\\
+ N^{\sigma/\dd}&\gamma=\ssm+1.\end{cases}\label{grid}
+\end{align}
+Here we take the diameter of the cube less than $1/4$.
+Since the first coordinates of these particles are a distance bounded
+below from those of the first two, \eqref{barrier} and \eqref{grid} imply
+\begin{equation}
+ \cE(0)\leq\frac{L^2}2+\frac{C}N(Hr)^{-\sigma}
+ +\frac{C}N\sum_{i=3}^N\left(1+\sum_{j>i}d_{ij}^{-\ssm}\right)
+ \leq L^2\left(\frac12+CH^{-\sigma}+C\frac{N}{L^2}\right)\leq L^2,
+\end{equation}
+taking first $H$ and then $N$ sufficiently large, uniformly in $y$.
+
+Let $t_*=2Hr/L$. In the absence of the interaction, the first coordinates
+of the first two particles cross at time $t_*/2$, and the difference
+of the tangential coordinates is $z_y(t)=y+V\alpha t$. To choose $y$,
+let $D=D_N\to\infty$ sufficiently slowly that
+\begin{equation}
+ (Dr)^m+Vt_*(Dr)^{m-1}=(Dr)^m+2HD^{m-1}\frac{Vr^m}{L}=o(1).
+\end{equation}
+Such a choice is possible since $r$ and $Vr^m/L$ tend to zero. Take
+$y$ uniformly distributed on $\T^m$. Covering the segment traced out by
+$-V\alpha t$ for $0\leq t\leq t_*$ by balls of radius $Dr$ and doubling
+the radii gives
+\begin{equation}
+ \PP_y\left(\min_{0\leq t\leq t_*}|z_y(t)|_{\T^m}\leq Dr\right)
+ \lesssim \left(1+\frac{V|\alpha|t_*}{Dr}\right)(Dr)^m=o(1).
+\end{equation}
+Moreover, by translation invariance and Fubini's theorem,
+\begin{align}
+ \E_y\frac1N\int_0^{t_*}
+ \frac{\ind_{\{|z_y(t)|_{\T^m}>Dr\}}}{|z_y(t)|_{\T^m}^{\ssm+1}}\,dt
+ &=\frac{t_*}N\int_{|z|_{\T^m}>Dr}\frac{dz}{|z|_{\T^m}^{\ssm+1}}
+ \lesssim\frac{t_*}N\int_{Dr}^\infty u^{-2-\sigma}\,du\notag\\
+ &\lesssim_H\frac r{NL}(Dr)^{-1-\sigma}
+ = L D^{-1-\sigma},
+\end{align}
+where we used $r^{-\sigma}=NL^2$. Thus, except on a set of probability
+$o(1)+O_H(D^{-(1+\sigma)/2})$ by Markov's inequality,
+\begin{equation}\label{tangent}
+ \min_{0\leq t\leq t_*}|z_y(t)|_{\T^m}>Dr,\qquad
+ \frac1N\int_0^{t_*}\frac{dt}{|z_y(t)|_{\T^m}^{\ssm+1}}
+ \leq LD^{-(1+\sigma)/2}.
+\end{equation}
+Fix such a $y$.
+
+Writing $E_i(t)=x_i(t)-x_i(0)-tv_i(0)$ in continuous lifts, consider
+the first time at which $\max_{i\leq2}|E_i(t)|=r$ or
+$\max_{i\geq3}|E_i(t)|=\delta/4$. Up to this time and for $t\leq t_*$,
+each of the first two particles is separated from the grid in the
+first coordinate by at least $1/4$, while for $i,j\geq3$, $i\ne j$,
+$|x_i(t)-x_j(t)|_{\T^\dd}\geq d_{ij}-\delta/2\geq d_{ij}/2$.
+Hence by \eqref{Gder} and \eqref{grid},
+\begin{align}
+ \max_{i\geq3}|E_i(t)|
+ &\leq\max_{i\geq3}\frac1N\sum_{j\ne i}\int_0^t
+ (t-u)|\K(x_i(u)-x_j(u))|\,du\notag\\
+ &\lesssim t_*^2\left(1+\max_{i\geq3}\frac1N
+ \sum_{\substack{j\geq3\\j\ne i}}d_{ij}^{-\ssm-1}\right)
+ \lesssim_H\frac{r^2}{L^2}N^{\sigma/\dd}=o(\delta),
+\end{align}
+since $L^2/N\to\infty$ and $(1+\sigma)/\dd<1$.
+By \eqref{tangent},
+\begin{equation}
+ |x_1(t)-x_2(t)|_{\T^\dd}\geq |z_y(t)|_{\T^m}-2r
+ \geq(1-2/D)|z_y(t)|_{\T^m}.
+\end{equation}
+Consequently, for $N$ sufficiently large,
+\begin{equation}
+ \max_{i\leq2}|E_i(t)|
+ \lesssim t_*\left(t_*+\frac1N\int_0^{t_*}
+ \frac{du}{|z_y(u)|_{\T^m}^{\ssm+1}}\right)
+ \lesssim_H\frac rL\left(\frac rL+LD^{-(1+\sigma)/2}\right)
+ =o(r).
+\end{equation}
+Thus neither equality can occur on $[0,t_*]$. In particular,
+\begin{equation}
+ x_2^1(t_*)-x_1^1(t_*)=Hr-Lt_*+E_2^1(t_*)-E_1^1(t_*)
+ =-Hr+o(r)<0<Hr=x_2^1(0)-x_1^1(0).
+\end{equation}
+Since $n_{10}=(1,0)$ up to sign, this proves the proposition.
+\end{proof}
+
+\section{Common translation from three projected orders}\label{sec:rigid}
+
+The non-crossing estimates control motion relative to other particles, not the displacement itself. Nearby initial projections in each of the three directions have close projected displacements. Compatibility of the three directions then forces a common displacement. Conservation of total momentum and the bound on~$\cM$ identify it as~$tW_N$.
+
+
+Let $\cI_a=\{i:a_i=a\}$, $n=\#\cI_0$, $h=N-n$. In the notation of
+\eqref{moving} define
+\begin{equation}\label{residual}
+ d_i(t)=D_i(t)-Vb_{a_i}t,\quad
+ \av d(t)=\frac1n\sum_{i\in\cI_0}d_i(t),\quad
+ W_N=\frac1N\sum_{i=1}^N(\piv v_i(0)-Vb_{a_i}).
+\end{equation}
+We have the following two identities, the first by conservation of
+momentum and the second by the definition of $\cM$ in \eqref{frame-eq}.
+Indeed,
+\begin{align}
+ \frac{d^2}{dt^2}\sum_{i=1}^N d_i(t)
+ &=\frac1N\sum_{i<j}\piv\big(\K(x_i-x_j)+\K(x_j-x_i)\big)=0,\\
+ \frac d{dt}\sum_{i=1}^N b_{a_i}\cdot d_i(t)
+ &=\sum_{i=1}^N b_{a_i}\cdot\piv\dot Q_i(t)=\nu\cdot\dot Q(t)=\cM(t).
+\end{align}
+Integrating in time gives
+\begin{equation}\label{sums}
+ \sum_{i=1}^N d_i(t)=NtW_N,\qquad
+ \sum_{i=1}^N b_{a_i}\cdot d_i(t)=\int_0^t\cM(u)\,du .
+\end{equation}
+Choose the signs of the normals to give
+$l_1=n_{10}=(1,0)$, $l_2=n_{20}=(0,1)$, $l_3=n_{30}=(1,1)$.
+For $a=1,2,3$, let $\gamma_a$ be the largest circular gap in the initial
+points $l_a\cdot Y_i(0)$, $i\in\cI_a$, with gap one for an empty set.
+
+\begin{proposition}\label{rigid}
+Fix $T>0$. Consider a sequence of configurations and assignments of types,
+with $h=o(N)$, $\max_a\gamma_a=o(1)$ and
+\begin{equation}\label{rig-in}
+ \frac1n\sum_{i\in\cI_0}\delta_{Y_i(0)}\wk \mu ,
+\end{equation}
+where $\mu$ has a strictly positive continuous density on $\T^2$.
+Suppose \eqref{nocross} holds on $[0,T]$ and
+\begin{equation}\label{mom-small}
+ h|W_N|+\sup_{t\leq T}\left|\int_0^t\cM(u)\,du\right|=o(N).
+\end{equation}
+Then
+\begin{equation}\label{rig-out}
+ \sup_{0\leq t\leq T}\max_{i\in\cI_0}|D_i(t)-tW_N|\longrightarrow0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first prove that the displacements of the ordinary particles agree
+up to an error tending to zero, uniformly in the particle and in time.
+Only in determining their common value will we use \eqref{mom-small}.
+
+\subsubsection*{The three orders}
+Let $i\in\cI_a$, $j\in\cI_b$, $a\ne b$. Given lifts of $Y_i(0),Y_j(0)$,
+set $\xi_{ij}=n_{ab}\cdot(Y_i(0)-Y_j(0))$. As $n_{ab}\cdot(b_a-b_b)=0$,
+for the corresponding continuous lifts, \eqref{nocross} implies that
+\begin{equation}\label{striporder}
+ \lfloor\xi_{ij}\rfloor<n_{ab}\cdot(Y_i(t)-Y_j(t))
+ =\xi_{ij}+n_{ab}\cdot(d_i(t)-d_j(t))<\lfloor\xi_{ij}\rfloor+1
+ \qquad\forall t\in[0,T].
+\end{equation}
+In particular,
+\begin{equation}\label{unit}
+                 |n_{ab}\cdot(d_i(t)-d_j(t))|<1 .
+\end{equation}
+For $N$ sufficiently large, $\cI_a\ne\varnothing$ for $a=1,2,3$.
+Thus, for any $i,k\in\cI_0$ and $j\in\cI_a$, $a=1,2$,
+\begin{equation}
+ |l_a\cdot(d_i-d_k)|
+ \leq|l_a\cdot(d_i-d_j)|+|l_a\cdot(d_k-d_j)|<2,
+ \qquad |d_i-\av d|_\infty
+ \leq\frac1n\sum_{k\in\cI_0}|d_i-d_k|_\infty\leq2 .
+\end{equation}
+
+Fix an arbitrary sequence $t=t_N\in[0,T]$ and write $u_i=d_i(t)-\av d(t)$
+for all $i$. For $l=l_a$, $a\in\{1,2,3\}$, take any lifts $s_i$ of
+$l\cdot Y_i(0)$ and set $z_i=s_i+l\cdot u_i$. We claim that
+\begin{equation}\label{bracket}
+ i,k\in\cI_0,\quad s_k-s_i>\gamma_a
+                    \quad\Longrightarrow\quad z_i<z_k.
+\end{equation}
+Indeed, by the definition of $\gamma_a$, we can find $j\in\cI_a$
+and a lift $s_j$ with $s_i<s_j<s_k$. By \eqref{striporder} applied
+to each of the pairs $(j,i),(k,j)$, we have
+\begin{align}
+ z_j-z_i &=s_j-s_i+l\cdot(d_j-d_i)>\lfloor s_j-s_i\rfloor\geq0,\notag\\
+ z_k-z_j &=s_k-s_j+l\cdot(d_k-d_j)>\lfloor s_k-s_j\rfloor\geq0,
+\end{align}
+which proves \eqref{bracket}. It is important here that we have not
+reduced $z_i,z_j,z_k$ modulo one.
+
+Up to extraction, we may assume that
+\begin{equation}\label{joint-ord}
+ \Lambda_N\coloneqq\frac1n\sum_{i\in\cI_0}\delta_{(Y_i(0),u_i)}
+ \wk \Lambda\quad\text{in }\cP(\T^2\times[-2,2]^2).
+\end{equation}
+For $s_l(y)$ the representative of $l\cdot y$ in $[0,1)$, set
+$\Phi_l(y,u)=(s_l(y),s_l(y)+l\cdot u)$. By \eqref{rig-in}, the first
+marginal of $\Lambda$ is $\mu$. Consequently,
+\begin{equation}
+ \Lambda\big(\{(y,u):l\cdot y=0\bmod1\}\big)
+ =\mu\big(\{y:l\cdot y=0\bmod1\}\big)=0 ,
+ \qquad (\Phi_l)_\#\Lambda_N\wk(\Phi_l)_\#\Lambda\eqqcolon\Lambda_l.
+\end{equation}
+The second assertion follows since $\Phi_l$ is continuous away from the
+set in the first assertion.
+
+We claim that for $0<s<s'<1$,
+\begin{equation}\label{fiborder}
+       (s,z),(s',z')\in\supp\Lambda_l\quad\Longrightarrow\quad z\leq z'.
+\end{equation}
+Otherwise take $0<4\eta<\min(s'-s,z-z')$ and denote by $B,B'$ the
+open balls of radius $\eta$ about the two points. By weak convergence,
+\begin{equation}
+ \liminf_{N\to\infty}\min_{D\in\{B,B'\}}(\Phi_l)_\#\Lambda_N(D)
+       \geq\min(\Lambda_l(B),\Lambda_l(B'))>0 .
+\end{equation}
+For $N$ large, there would therefore be $i,k\in\cI_0$ such that
+\begin{equation}
+     s_k-s_i>s'-s-2\eta>\gamma_a,\qquad
+     z_i-z_k>z-z'-2\eta>0 ,
+\end{equation}
+contradicting \eqref{bracket}. For $s\in(0,1)$, let
+$F_s=\{z:(s,z)\in\supp\Lambda_l\}$. Each $F_s$ is compact and nonempty,
+since $\mu$ has full support and the $z$'s are bounded. By \eqref{fiborder},
+\begin{equation}
+ \sup F_s\leq\inf F_{s'}\quad(s<s'),\qquad
+ (\inf F_s,\sup F_s)\cap(\inf F_{s'},\sup F_{s'})=\varnothing .
+\end{equation}
+As each nonempty open interval contains a rational, the set of $s$
+for which $\inf F_s<\sup F_s$ is at most countable. The first marginal
+of $\Lambda_l$ has no atoms. Hence, writing $g_l(s)=\sup F_s$ on $(0,1)$,
+we have
+\begin{equation}
+ \Lambda_l(\{(s,z):z=g_l(s)\})=1,\qquad
+ l\cdot u=g_l(s_l(y))-s_l(y)\qquad\text{for }\Lambda\text{-a.e. }(y,u).
+\end{equation}
+Here $g_l$ is measurable by monotonicity and its value at $0$ is immaterial.
+Applying the preceding argument with $l=l_1,l_2,l_3$, respectively,
+we obtain bounded measurable functions $A,B,C$ on $\T$ such that
+\begin{equation}
+ u^1=A(y^1),\qquad u^2=B(y^2),\qquad u^1+u^2=C(y^1+y^2)
+ \qquad\text{for }\Lambda\text{-a.e. }(y,u).
+\end{equation}
+Since $\mu$ has a strictly positive density, it follows that
+\begin{equation}
+ 0=\int_{\T^2}|A(y^1)+B(y^2)-C(y^1+y^2)|\,d\mu(y)
+ \ \Longrightarrow\
+ A(y^1)+B(y^2)=C(y^1+y^2)\quad\text{a.e.}
+\end{equation}
+Integrating this last identity with respect to Lebesgue measure,
+we find that
+\begin{align}
+ A(y^1)&=\int_\T\big(C(y^1+y^2)-B(y^2)\big)\,dy^2
+                  =\int_\T(C-B)\eqqcolon c_1,\notag\\
+ B(y^2)&=\int_\T\big(C(y^1+y^2)-A(y^1)\big)\,dy^1
+                  =\int_\T(C-A)\eqqcolon c_2 .
+\end{align}
+On the other hand, by \eqref{joint-ord} and boundedness,
+\begin{equation}
+ (c_1,c_2)=\int u\,d\Lambda(y,u)
+       =\lim_{N\to\infty}\frac1n\sum_{i\in\cI_0}(d_i-\av d)=0 .
+\end{equation}
+Thus every subsequential limit of $\Lambda_N$ equals $\mu\otimes\delta_0$.
+In particular, for any $\eta>0$,
+\begin{equation}\label{fraction}
+ \limsup_{N\to\infty}\frac1n\#\{i\in\cI_0:|u_i|\geq\eta\}
+ \leq(\mu\otimes\delta_0)(\{(y,u):|u|\geq\eta\})=0.
+\end{equation}
+
+We next upgrade \eqref{fraction} to convergence of the maximum. Given
+$0<\eta<1/8$, partition $\T$ into equal half-open intervals $\mathcal A$
+of length between $\eta/4$ and $\eta/3$. By \eqref{rig-in} and
+\eqref{fraction}, for $a=1,2$ and $J\in\mathcal A$,
+\begin{multline}
+ \frac1n\#\{i\in\cI_0:l_a\cdot Y_i(0)\in J,\ |u_i|<\eta\}\\
+ \geq\frac1n\#\{i\in\cI_0:l_a\cdot Y_i(0)\in J\}
+       -\frac1n\#\{i\in\cI_0:|u_i|\geq\eta\}\\
+ \underset{N\to\infty}{\longrightarrow}
+ \mu(\{y:l_a\cdot y\in J\})\geq\frac\eta4\min_{\T^2}\frac{d\mu}{dy}>0 .
+\end{multline}
+Since $\mathcal A$ is finite and every arc of length $\eta$ contains
+a member of $\mathcal A$, for $N$ sufficiently large and any $i\in\cI_0$
+we can find two ordinary particles with $|u_\pm|<\eta$ and lifts
+\begin{equation}
+ s_i-2\eta\leq s_-\leq s_i-\eta,\qquad
+ s_i+\eta\leq s_+\leq s_i+2\eta.
+\end{equation}
+Taking also $\gamma_a<\eta$, we obtain from \eqref{bracket}
+\begin{equation}
+ s_i-3\eta\leq s_-+l_a\cdot u_-<s_i+l_a\cdot u_i
+              <s_++l_a\cdot u_+\leq s_i+3\eta .
+\end{equation}
+Consequently, $\max_{i\in\cI_0}|u_i|_\infty\leq3\eta$. Letting
+$\eta\to0^+$ and recalling that the sequence $(t_N)_N$ was arbitrary yields
+\begin{equation}\label{ordinary}
+      \sup_{0\leq t\leq T}\max_{i\in\cI_0}|d_i(t)-\av d(t)|=o(1).
+\end{equation}
+
+\subsubsection*{The value of the translation}
+It remains to estimate $\av d$. Let $\cI_{\rm f}=\{1,\ldots,N\}\setminus\cI_0$.
+For $i\in\cI_a$, $a\ne0$, we have by \eqref{unit}
+\begin{equation}
+ |l_a\cdot(d_i-\av d)|\leq\frac1n\sum_{j\in\cI_0}|l_a\cdot(d_i-d_j)|\leq1 .
+\end{equation}
+Since $l_a\perp b_a$, we may therefore write
+\begin{equation}
+ d_i-\av d=\lambda_i b_a+r_i,\qquad
+ \lambda_i=\frac{b_a\cdot(d_i-\av d)}{|b_a|^2},\qquad
+ r_i=\frac{l_a\cdot(d_i-\av d)}{|l_a|^2}l_a,\qquad |r_i|\leq1 .
+\end{equation}
+By \eqref{directions}, for $a,b$ distinct and nonzero, $b_a,b_b$ are
+linearly independent. In particular,
+$n_{ab}\cdot b_a=n_{ab}\cdot b_b\ne0$. For $j\in\cI_b$, we deduce that
+\begin{equation}
+ |\lambda_i-\lambda_j|
+ =\frac{|n_{ab}\cdot(d_i-d_j-r_i+r_j)|}{|n_{ab}\cdot b_a|}
+ \leq\frac{|n_{ab}\cdot(d_i-d_j)|+|n_{ab}|(|r_i|+|r_j|)}{|n_{ab}\cdot b_a|}
+ \leq\frac{1+2|n_{ab}|}{|n_{ab}\cdot b_a|}\lesssim1.
+\end{equation}
+If $i,k\in\cI_a$, we apply the preceding estimate twice to obtain
+$|\lambda_i-\lambda_k|\leq|\lambda_i-\lambda_j|+|\lambda_j-\lambda_k|
+\lesssim1$. Taking $\lambda$ equal to any one of the $\lambda_i$,
+$i\in\cI_{\rm f}$, we conclude that
+\begin{equation}
+ d_i=\av d+\lambda b_{a_i}+R_i\quad(i\in\cI_{\rm f}),
+ \qquad \max_{i\in\cI_{\rm f}}|R_i|\lesssim1 .
+\end{equation}
+Set $P=\sum_{i\in\cI_{\rm f}}b_{a_i}$, $S=\sum_{i\in\cI_{\rm f}}|b_{a_i}|^2$.
+Substituting in \eqref{sums}, we find
+\begin{equation}
+ NtW_N =N\av d+\lambda P+\sum_{i\in\cI_{\rm f}}R_i,
+ \qquad \int_0^t\cM(u)\,du=P\cdot\av d+\lambda S+
+                       \sum_{i\in\cI_{\rm f}}b_{a_i}\cdot R_i .
+\end{equation}
+Taking the scalar product of the first identity with $P/N$ and
+subtracting from the second gives
+\begin{equation}
+ \lambda\left(S-\frac{|P|^2}N\right)=\int_0^t\cM(u)\,du-tP\cdot W_N
+ -\sum_{i\in\cI_{\rm f}}\left(b_{a_i}-\frac PN\right)\cdot R_i .
+\end{equation}
+By Cauchy--Schwarz, $|P|^2\leq hS$ and $h\leq S\leq2h$. Thus, for
+$N$ sufficiently large,
+\begin{equation}
+ \frac h2|\lambda|\leq\left(1-\frac hN\right)S|\lambda|
+ \leq\left(S-\frac{|P|^2}N\right)|\lambda|
+ \lesssim \sup_{0\leq u\leq T}\left|\int_0^u\cM(v)\,dv\right|
+          +Th|W_N|+h=o(N),
+\end{equation}
+where the last equality follows from \eqref{mom-small} and $h=o(N)$.
+Returning to the first identity, we obtain
+\begin{equation}
+ |\av d-tW_N|\leq\frac{|P|}N|\lambda|+\frac1N\sum_{i\in\cI_{\rm f}}|R_i|
+                \lesssim\frac hN(|\lambda|+1)=o(1)
+\end{equation}
+uniformly on $[0,T]$. Combining this estimate with \eqref{ordinary}
+and recalling that $d_i=D_i$ for $i\in\cI_0$ completes the proof.
+\end{proof}
+
+We will use Proposition~\ref{rigid} with random initial data. More
+precisely, suppose the hypotheses hold in probability, in the sense that
+\begin{multline}
+ \frac hN+\max_{1\leq a\leq3}\gamma_a+
+ \bl\left(\frac1n\sum_{i\in\cI_0}\delta_{Y_i(0)},\mu\right)
+ +\ind_{\{\eqref{nocross}\text{ fails on }[0,T]\}}\\
+ +\frac1N\left(h|W_N|+\sup_{0\leq t\leq T}\left|\int_0^t\cM(u)\,du\right|\right)
+ \probto0 .
+\end{multline}
+The third term may be set equal to one if $n=0$. Realizing the configurations on a common probability space, from any subsequence
+one may extract a further subsequence along which the left-hand side
+tends to zero a.s. Applying the proposition on this subsequence yields
+\eqref{rig-out} a.s., hence \eqref{rig-out} holds in probability along
+the original sequence.
+\section{One i.i.d.\ law for all particle numbers}\label{sec:data}
+
+We choose a single initial law that produces the deterministic mechanism on large blocks of particle numbers. At each scale, one part of the velocity distribution provides the three fast families, another offsets the mean of velocities introduced at earlier scales, and a third prescribes the law of the common translation. This last part differs between the blocks used for failure of chaos, those used to prescribe a limiting velocity, and the example for the first marginal alone.
+
+\subsection{Velocity scales and the prescribed mean}
+We now construct the probability density $f_0$ of
+Theorems~\ref{main} and~\ref{law}, and, at the same time, that of
+Theorem~\ref{single}. We use the notation
+\begin{equation}
+ \Gamma_a(v)\coloneqq\frac{1}{(2\pi a^2)^{\dd/2}}e^{-\frac{|v|^2}{2a^2}},
+ \qquad \iota\colon\R^2\longrightarrow\R^\dd,\qquad
+ \iota(y)\coloneqq(y,0,\ldots,0).
+\end{equation}
+Take $w,\kappa_0>0$ sufficiently small, as specified in Subsection~\ref{sec:sep}. The width~$w$ controls concentration of the initial spatial law, while~$\kappa_0$ bounds the total mass put at the additional velocities. The initial datum has the form
+\begin{equation}\label{initial}
+ f_0(x,v)=\beta B_w(\er\cdot x)\Gamma_a(v)
+       +\int_{\R^\dd}\Gamma_a(v-u)\,d\nu_0(u),\qquad
+ 1-\beta=\nu_0(\R^\dd)\leq\kappa_0,
+\end{equation}
+where $\nu_0$ is a positive measure. We recall that $B_w$ is defined in
+\eqref{heat}. By Proposition~\ref{global} below, we may fix $a$ sufficiently
+large depending only on $\dd,\ssm,w$, independently of the choice of $\nu_0$.
+In particular, once we have chosen $\nu_0$, there is no further condition
+to verify on the initial datum in order to apply the results of
+Appendices~\ref{sec:global} and~\ref{sec:uniq}.
+
+Let $e=2$ in the case of Theorems~\ref{main} and~\ref{law} and $e=1$ in the
+case of Theorem~\ref{single}, the latter only if $\sigma>0$. The significance
+of the parameter $e$ is that the bound we will have for the energy in the
+moving frame is of order $N^e$, up to logarithmic factors. We will construct
+inductively a sequence $(M_j)_{j\geq1}$ of positive integers increasing
+sufficiently rapidly, and we set
+\begin{equation}\label{blocks}
+ \ell_j\coloneqq\log M_j,\qquad
+ \mathcal N_j\coloneqq\left[\frac{M_j}{\ell_j},M_j\ell_j\right]\cap\N .
+\end{equation}
+We shall use the estimates of Sections~\ref{sec:avg} and~\ref{sec:rigid} for
+$N\in\mathcal N_j$ with the speed $V=V_j$ given, if $\sigma>0$, by
+\begin{equation}\label{actualspeed}
+ A_e\coloneqq\frac e2+\frac{(1+e)m}{\sigma}=\frac1{p_e},
+ \qquad V_j\coloneqq M_j^{A_e+1/j}.
+\end{equation}
+If $\sigma=0$, the choice of $V_j\geq M_j^j$ will be made after that of $M_j$.
+
+Let us first prescribe the following parameters, independently of the $M_j$.
+If $e=1$, let $(c_j)_{j\geq1}$ be a sequence in $\mathbb Q^2$ in which each
+element of $\mathbb Q^2$ occurs infinitely often. If $e=2$, set $c_j=0$ for
+$j$ even, and for $j$ odd enumerate, with each pair occurring infinitely
+often, the pairs $(c_j,\Lambda_j)$ consisting of a vector in $\mathbb Q^2$
+and a nonnegative measure of finite support in $\mathbb Q^2$ with rational
+masses. We allow $\Lambda_j=0$. Denoting by $D_M$ the dilation $y\mapsto My$
+on $\R^2$ and by $P$ the uniform probability measure on $[-1,1]^2$, set
+\begin{equation}\label{extra}
+ \eta_j\coloneqq
+ \begin{cases}
+ 0 & e=1,\\[2pt]
+ \displaystyle\frac1{M_j}(D_{M_j})_\#\Lambda_j & e=2,\ j\ \text{odd},\\[5pt]
+ \displaystyle\frac{\ell_j^4}{M_j}(D_{M_j})_\#P & e=2,\ j\ \text{even}.
+ \end{cases}
+\end{equation}
+
+We write $\nu_0=\sum_{j\geq1}\nu_j^*$, where, recalling the definition of
+the $\Omega_b$ in Section~\ref{sec:avg}, we take
+\begin{align}
+ m_{j-1}&\coloneqq\sum_{i<j}\int_{\R^\dd}\piv u\,d\nu_i^*(u),\qquad
+ u_j^*\coloneqq\ell_j^2\iota(c_j-m_{j-1}),\label{correction}\\
+ \nu_j^*&\coloneqq\frac{\ell_j^4}{M_j}\sum_{b=1}^3\delta_{V_j\Omega_b}
+             +\frac1{\ell_j^2}\delta_{u_j^*}+\iota_\#\eta_j .\label{centers}
+\end{align}
+Let us explain the reason for the second term in \eqref{centers}. At the
+$j$th step, the velocities $V_j\Omega_b$ are subtracted in passing to the
+moving frame. But we have also put mass at the velocities $V_i\Omega_b$,
+$i<j$, which may be very large. In order to prescribe the mean of the
+remaining velocities, apart from the contribution of \eqref{extra}, we use
+\begin{equation}\label{finite-mean}
+ \int_{\R^\dd}\piv u\,d\left(\sum_{i<j}\nu_i^*+
+ \frac1{\ell_j^2}\delta_{u_j^*}\right)(u)
+ =m_{j-1}+\frac1{\ell_j^2}\piv u_j^*=c_j .
+\end{equation}
+Only finitely many compactly supported measures occur in \eqref{finite-mean}.
+In particular, we have not taken the first moment of $\nu_0$.
+
+With $M_0=2$, suppose that the choices through step $j-1$ have been made.
+We take $M_j$ sufficiently large that
+\begin{align}
+ \frac{M_j}{\ell_j}&>M_{j-1}\log M_{j-1},
+ &\ell_j&\geq\max\left\{2^j,|c_j|,\sup_{i<j}\sup_{u\in\supp\nu_i^*}|u|\right\},\\
+ \ell_j&\geq\max\left\{\Lambda_j(\R^2),\#\supp\Lambda_j,
+                         \sup_{y\in\supp\Lambda_j}|y|\right\}
+ &&\text{if } e=2,\ j\ \text{odd},\\
+ q_j\coloneqq\nu_j^*(\R^\dd)&\leq
+ \frac{\kappa_0\,2^{-j}}{(1+M_{j-1}\log M_{j-1})^2} .\label{mass}
+\end{align}
+Here a bound on an empty support is vacuous. The last condition can be
+satisfied since
+\begin{equation}
+ q_j=\frac{3\ell_j^4}{M_j}+\frac1{\ell_j^2}+\eta_j(\R^2)
+ \leq\frac{4\ell_j^4}{M_j}+\frac1{\ell_j^2}\underset{M_j\to\infty}{\longrightarrow}0 .
+\end{equation}
+We will impose one more lower bound on $M_j$ if $\sigma>0$, and on $V_j$
+if $\sigma=0$, in the proof of Proposition~\ref{prob}. In either case,
+\begin{equation}\label{small-centers}
+ \sum_{i\geq1}q_i\leq\kappa_0,\qquad
+ |m_{j-1}|\leq\ell_j\sum_{i<j}q_i\leq\ell_j,\qquad
+ |u_j^*|\leq 2\ell_j^3,\qquad
+ \supp\eta_j\subset\{|y|\leq 2M_j\ell_j\}.
+\end{equation}
+
+For $e=2$ take $\cS=\bigcup_{j\geq1}\mathcal N_j$ and
+$\cH=\bigcup_{j\ \mathrm{even}}\mathcal N_j$, and for $e=1$ take
+$\cS_1=\bigcup_{j\geq1}\mathcal N_j$. For any infinite $J\subset\N$,
+\begin{equation}
+ \limsup_{R\to\infty}\frac1R
+ \#\left([1,R]\cap\bigcup_{j\in J}\mathcal N_j\right)
+ \geq\limsup_{\substack{j\to\infty\\j\in J}}\frac{\#\mathcal N_j}{\lfloor M_j\ell_j\rfloor}
+ \geq\lim_{\substack{j\to\infty\\j\in J}}
+ \left(1-\frac{M_j}{\ell_j\lfloor M_j\ell_j\rfloor}\right)=1 .
+\end{equation}
+This proves, in particular, \eqref{upper} for both $\cH$ and its complement.
+
+\subsection{Regularity, entropy, and velocity moments}
+By Poisson summation and \eqref{heat},
+\begin{equation}
+ B_w(q)=\frac{\sqrt\pi}w\sum_{n\in\Z}e^{-\pi^2|q+n|^2/w^2}>0
+ \quad(q\in\T),\qquad
+ \int_{\R^\dd}f_0(x,v)\,dv=1+\beta(B_w(\er\cdot x)-1).
+\end{equation}
+Consequently, $f_0$ is strictly positive and has the prescribed projected
+spatial distribution $\mu$. For each integer $l\geq0$ and $R>0$,
+\begin{equation}
+ \sup_{|\Im q|\leq R}|B_w^{(l)}(q)|
+ \leq\sum_{n\in\Z}(2\pi|n|)^l e^{-w^2 n^2+2\pi R|n|}<\infty .
+\end{equation}
+Similarly, for any multi-index $\gamma$ and $u,v\in\R^\dd$,
+\begin{equation}\label{gauss}
+ \sup_{|v'|\leq R}|\partial^\gamma\Gamma_a(v+\ii v'-u)|
+ \lesssim_{a,\gamma,R}\la v-u\ra^{|\gamma|}
+       e^{-(|v-u|^2-R^2)/(2a^2)}
+ \lesssim_{a,\gamma,R} e^{-|v-u|^2/(4a^2)} .
+\end{equation}
+The bound is uniform in the center $u$. Hence \eqref{initial} defines an
+entire function, bounded with all its derivatives on each strip as claimed.
+
+Suppose first that $\sigma>0$ and $0<p<p_e$. By \eqref{initial},
+\eqref{centers} and \eqref{small-centers},
+\begin{align}
+ \int_\D |v|^p f_0(x,v)\,dx\,dv
+ &\leq \int_{\R^\dd}|v|^p\Gamma_a(v)\,dv+
+                       \sum_{j\geq1}\int_{\R^\dd}|u|^p\,d\nu_j^*(u) \notag\\
+ &\lesssim_{a,p} 1+\sum_{j\geq1}\left(
+ \frac{\ell_j^4}{M_j}V_j^p+\frac{|u_j^*|^p}{\ell_j^2}
+                       +\eta_j(\R^2)(2M_j\ell_j)^p\right)\notag\\
+ &\lesssim_{a,p} 1+\sum_{j\geq1}\left(
+ \ell_j^4 M_j^{-1+p(A_e+1/j)}+\ell_j^{3p-2}
+                   +\ell_j^{4+p}M_j^{p-1}\right)<\infty .
+\end{align}
+Indeed, $p_e<2/3$ and $\ell_j\geq 2^j$, and, for $j$ sufficiently large,
+$-1+p(A_e+1/j)\leq-(1-pA_e)/2<0$. Conversely, using just the $b=1$ term in
+\eqref{centers}, for any $p>0$ we have
+\begin{multline}
+ \int_\D |v|^p f_0(x,v)\,dx\,dv
+ \geq\sum_{j\geq1}\frac{\ell_j^4}{M_j}
+ \int_{|v|\leq1}|V_j\Omega_1+v|^p\Gamma_a(v)\,dv\\
+ \gtrsim_{a,p}\sum_{j\ \mathrm{large}}\ell_j^4
+ \begin{cases}
+   M_j^{-1+p(A_e+1/j)} &\sigma>0,\\
+   M_j^{-1+jp} &\sigma=0 .
+ \end{cases}
+\end{multline}
+The right-hand side is infinite for $p\geq p_e$ if $\sigma>0$, and for
+every $p>0$ if $\sigma=0$.
+
+For the entropy, one needs to take some care at $\sigma=0$ since we have
+no upper bound on $V_j$. Write $f_0=\sum_i\pi_i g_i$, with $g_i$ probability
+densities, as follows. We keep the first term of \eqref{initial} with weight
+$\beta$, separate each atom in \eqref{centers}, and for the uniform measure
+in \eqref{extra} partition $[-M_j,M_j]^2$ into unit squares. Let $I_j$ be
+the set of resulting indices at step $j$. Since
+$\# I_j\leq 4+\ell_j+4M_j^2$ and $\sum_{i\in I_j}\pi_i=q_j$, Jensen's
+inequality gives
+\begin{equation}
+ \sum_i\pi_i\log\frac1{\pi_i}
+ \leq\beta\log\frac1\beta+
+       \sum_{j\geq1}q_j\left(\log\frac1{q_j}+\log\# I_j\right)
+ \lesssim 1+\sum_{j\geq1}\left(\sqrt{q_j}+q_j\ell_j\right)
+ \lesssim 1+\sum_{j\geq1}\ell_j^{-1}<\infty ,
+\end{equation}
+where we used $q_j\lesssim\ell_j^{-2}$. Up to translation in velocity, the
+centers defining any one $g_i$ are contained in the ball of radius two.
+Hence for suitable $z_i\in\R^\dd$,
+\begin{equation}
+ g_i(x,v)\lesssim_{a,w}e^{-|v-z_i|^2/(4a^2)},\qquad
+ \sup_i\int_\D g_i|\log g_i|\lesssim
+ \sup_i\int_\D(\sqrt{g_i}+g_i^2)<\infty .
+\end{equation}
+Since $f_0\geq\pi_i g_i$ for each $i$, we conclude that
+\begin{multline}
+ \int_\D f_0|\log f_0|
+ \leq \log(1+\|f_0\|_\infty)
+      +\sum_i\pi_i\int_{\{f_0<1\}}g_i\log\frac1{\pi_i g_i}\\
+ \leq \log(1+\|f_0\|_\infty)+\sum_i\pi_i\log\frac1{\pi_i}
+     +\sup_i\int_\D g_i|\log g_i|<\infty .
+\end{multline}
+\subsection{Occurrence of the three orders in the sample}
+We make explicit the representation of the initial data which we use in
+the proof. Independently for $1\leq i\leq N$, we choose $J_i$ with
+$\PP(J_i=0)=\beta$ and $\PP(J_i=j)=q_j$, $j\geq1$. Denote by $U_i^0$ the
+center in velocity of the $i$th particle. Conditionally on $J_i$, we have
+\begin{equation}
+ \Law(x_i(0),U_i^0\mid J_i)=
+ \begin{cases}
+ B_w(\er\cdot x)\,dx\otimes\delta_0 & J_i=0,\\[2pt]
+ dx\otimes q_j^{-1}\nu_j^* & J_i=j\geq1 .
+ \end{cases}
+\end{equation}
+We retain the index of the summand in \eqref{centers} from which $U_i^0$
+is drawn. Finally, we set $v_i(0)=U_i^0+G_i$, where the $G_i$ are independent
+with law $\Gamma_a$ and independent of the preceding choices. By construction
+$\Law((Z_i(0))_{i=1}^N)=f_0^{\otimes N}$.
+
+Fix $N\in\mathcal N_j$ and abbreviate $M=M_j$, $\ell=\ell_j$. We assign
+type $b$, $1\leq b\leq3$, to the particles with $J_i=j$ drawn from
+the atom of mass $\ell^4/M$ at $V_j\Omega_b$ in \eqref{centers}.
+All other particles are ordinary. In particular, a particle drawn from
+$\iota_\#\eta_j$ is ordinary, as is one drawn from any of the measures
+$\nu_{j'}^*$ with $j'\ne j$. We denote by $\mathcal J$ the set of particles
+drawn from $\iota_\#\eta_j$, and set
+\begin{equation}\label{random-sum}
+ S_N\coloneqq\frac1N\sum_{i\in\mathcal J}\piv U_i^0 .
+\end{equation}
+For a family of random variables $X_N$ we use the notation
+\begin{equation}
+ X_N=o_{\PP}(1)\qquad\Longleftrightarrow\qquad
+ \lim_{j\to\infty}\sup_{N\in\mathcal N_j}\PP(|X_N|>\delta)=0
+ \quad\text{for every }\delta>0 .
+\end{equation}
+
+\begin{proposition}\label{prob}
+One may complete the choice of $M_j,V_j$ so that, for either example and
+every $T>0$, with the notation of Section~\ref{sec:rigid},
+\begin{align}
+ \frac hN+\max_{i\in\cI_0}\sup_{0\leq t\leq T}|D_i(t)-tW_N|
+ &=o_{\PP}(1),\label{lock}\\
+ W_N&=c_j+S_N+o_{\PP}(1).\label{mean}
+\end{align}
+We set the maximum over the empty set equal to zero. Furthermore, for each
+fixed $k$, there exists a random variable $W_N^{(k)}$ independent of
+$(Z_i(0))_{i=1}^k$ such that $W_N-W_N^{(k)}=o_{\PP}(1)$.
+\end{proposition}
+
+\begin{proof}
+We first check the hypotheses of Proposition~\ref{rigid} concerning the
+initial positions. For $1\leq b\leq3$, $h_b\coloneqq\#\cI_b$ is binomial
+with mean $\theta=N\ell^4/M\in[\ell^3,\ell^5]$. By Chebyshev's inequality,
+\begin{equation}\label{type-count}
+ \PP\left(h_b\notin[\ell^3/2,2\ell^5]\right)
+ \leq\PP(|h_b-\theta|\geq\theta/2)
+ \leq\frac4{\theta^2}\theta\left(1-\frac{\ell^4}M\right)\leq\frac4{\ell^3}.
+\end{equation}
+Conditionally on $\cI_b$, the $l_b\cdot Y_i(0)$, $i\in\cI_b$, are i.i.d.\
+uniformly distributed on $\T$. A gap of size $>2/K$ contains one of the
+$K$ intervals $[i/K,(i+1)/K)$, $0\leq i<K$. Consequently, for each $K\geq2$,
+\begin{equation}
+ \PP(\gamma_b>2/K)\leq\PP(h_b<\ell^3/2)
+   +\E\left[\ind_{\{h_b\geq\ell^3/2\}}K(1-1/K)^{h_b}\right]
+ \leq\frac4{\ell^3}+Ke^{-\ell^3/(2K)}
+ \underset{j\to\infty}{\longrightarrow}0 .
+\end{equation}
+Moreover, on $\{n=N-h>0\}$,
+\begin{equation}
+ \bl\left(\frac1n\sum_{i\in\cI_0}\delta_{Y_i(0)},\mu\right)
+ \leq\left(\frac1n-\frac1N\right)n+\frac hN+\bl(\mu_N(0),\mu)
+ =\frac{2h}N+\bl(\mu_N(0),\mu)=o_{\PP}(1)
+\end{equation}
+by \eqref{type-count} and the law of large numbers. This proves
+\eqref{rig-in} in probability.
+
+Next, by the choice \eqref{mass}, independently of the velocities
+prescribed after step $j$, we have
+\begin{equation}\label{later}
+ \PP\left(\max_{1\leq i\leq N}J_i>j\right)\leq
+ N\sum_{j'>j}q_{j'}\leq\frac{\kappa_0 M\ell}{(1+M\ell)^2}
+ \sum_{j'>j}2^{-j'}\leq\frac{\kappa_0 2^{-j}}{1+M\ell}.
+\end{equation}
+Since $\E\#\mathcal J=N\eta_j(\R^2)\leq\ell^5$, another application of
+Chebyshev's inequality and the Gaussian tail bound give
+\begin{align}
+ \PP(\#\mathcal J>2\ell^5)&\leq
+ \ell^{-10}\operatorname{Var}(\#\mathcal J)\leq\ell^{-5},\\
+ \PP\left(\max_{1\leq i\leq N}|G_i|>\ell\right)
+ &\leq M\ell\int_{|v|>\ell}\Gamma_a(v)\,dv\lesssim_a M\ell e^{-\ell^2/(4a^2)}=o(1).
+\end{align}
+Let $\mathcal F$ be the $\sigma$-algebra generated by the indices of all
+summands and the velocity centers. Conditionally on $\mathcal F$, the
+positions are independent with respective densities $g_i$ bounded by
+$\|B_w\|_\infty$. Thus, setting $B_{ii'}=B_{a_i}-B_{a_{i'}}$ and using
+$G\geq1$, we find
+\begin{multline}\label{av-in}
+ \E[\av U(Q(0))\mid\mathcal F]
+ =\frac1N\sum_{i<i'}\int_{\T^m}\int_{(\T^\dd)^2}
+ G(x-y+B_{ii'}\theta)g_i(x)g_{i'}(y)\,dx\,dy\,d\theta\\
+ \leq\frac1N\binom N2\|B_w\|_\infty\|G\|_{L^1(\T^\dd)}\lesssim_w N .
+\end{multline}
+In the last line, we used the translation invariance of Lebesgue measure
+in the $x$ variable and $\int g_{i'}=1$.
+
+Denote by $\mathcal E_N^*$ the event
+\begin{equation}
+ \left\{\max_i J_i\leq j,\quad h\leq6\ell^5,\quad
+ \#\mathcal J\leq2\ell^5,\quad\max_i|G_i|\leq\ell,\quad
+ \av U(Q(0))\leq N\ell\right\}.
+\end{equation}
+By Markov's inequality applied to \eqref{av-in} and the preceding estimates,
+$\PP((\mathcal E_N^*)^c)=o(1)$. On $\mathcal E_N^*$, we have
+\begin{equation}
+ |\dot Q_i(0)|=|U_i^0+G_i-V_j\Omega_{a_i}|\leq
+ \begin{cases}
+ \ell&i\notin\cI_0,\\
+ 2\ell^3+\ell&i\in\cI_0\setminus\mathcal J,\\
+ 2M\ell+\ell&i\in\mathcal J,
+ \end{cases}
+\end{equation}
+where we used \eqref{small-centers} and that the centers from steps $<j$
+have size at most $\ell$. Recalling $M\leq N\ell$ and that $\mathcal J$
+is empty if $e=1$, we obtain for all $j$ sufficiently large
+\begin{align}
+ \cE(0)&=\frac12\sum_i|\dot Q_i(0)|^2+\av U(Q(0))\notag\\
+ &\leq \frac N2(2\ell^3+\ell)^2+
+   \ind_{\{e=2\}}\ell^5(2M\ell+\ell)^2+N\ell\notag\\
+ &\leq C\left(N\ell^6+\ind_{\{e=2\}}N^2\ell^9\right)
+ \leq N^e\ell^{12},\label{initialE}\\
+ |W_N|&\leq\frac1N\sum_i|\piv\dot Q_i(0)|
+ \leq 2\ell^3+\ell+\frac{2\ell^5}N(2M\ell+\ell)\lesssim\ell^7,\\
+ |\cM(0)|&\leq\sum_{i\notin\cI_0}|b_{a_i}||G_i|\leq\sqrt2 h\ell\lesssim\ell^6.\label{initialM}
+\end{align}
+
+We can now complete the choice of $M_j,V_j$. Suppose $\sigma>0$. For
+fixed $j$, let
+\begin{equation}
+ \theta_j\coloneqq\frac1{4j(1+m/\sigma)},\qquad u\coloneqq e+\theta_j,\qquad
+ A\coloneqq A_e+\frac1{2j}.
+\end{equation}
+The two powers of $N$ relevant to \eqref{speed} and \eqref{normal-bounds}
+satisfy
+\begin{align}
+ \frac u2+\frac{(1+u)m}{\sigma}-A
+ &=\theta_j\left(\frac12+\frac m\sigma\right)-\frac1{2j}\leq-\frac1{4j},\\
+ u+\frac{(1+u)m}{\sigma}-A
+ &=\frac e2+\theta_j\left(1+\frac m\sigma\right)-\frac1{2j}
+ \leq 1-\frac1{4j}.
+\end{align}
+Here we used $e\leq2$. For $N\in\mathcal N_j$ we have
+\begin{equation}
+ \frac{N^A}{V_j}\leq\ell^A M^{-1/(2j)},\qquad
+ \frac{N^e\ell^{12}}{N^u}\leq\ell^{12+\theta_j}M^{-\theta_j},
+\end{equation}
+both of which tend to zero as $M\to\infty$ with $j$ fixed. Taking
+$L=N^{u/2}$, $r=(NL^2)^{-1/\sigma}$, we also have on $\{h\leq6\ell^5\}$
+\begin{equation}
+ \frac{L|\nu|\Delta}N
+ =\frac{L^2|\nu|\log(2/r)}{NV_jr^m}
+ \lesssim_j \ell^{5/2}(\log N)N^{u+(1+u)m/\sigma-1-A}
+ \lesssim_j\ell^{7/2}(M/\ell)^{-1/(4j)}
+ \underset{M\to\infty}{\longrightarrow}0 ,
+\end{equation}
+since $|\nu|^2=\sum_i|b_{a_i}|^2\leq2h$. We choose $M_j$ so large that
+Proposition~\ref{avg}, with $T=j$ and $C_0=0$, ensures \eqref{nocross} on
+$[0,j]$ and
+\begin{equation}\label{change-M}
+ \sup_{0\leq t\leq j}|\cM(t)-\cM(0)|\leq N/j^2
+\end{equation}
+for every $N\in\mathcal N_j$ whenever $h\leq6\ell^5$ and
+$\cE(0)\leq N^e\ell^{12}$. In the case $\sigma=0$, fix $M_j$ first.
+For each $N\in\mathcal N_j$, the last assertion of Proposition~\ref{avg}
+with energy bound $N^2\ell^{12}$ gives a threshold for $V$ above which
+\eqref{nocross} and \eqref{change-M} hold up to time $j$. It suffices to
+take $V_j$ larger than $M_j^j$ and the maximum of these finitely many
+thresholds.
+
+For fixed $T$ and $j\geq T$, it follows from \eqref{initialE}--\eqref{initialM}
+and \eqref{change-M} that on $\mathcal E_N^*$,
+\begin{equation}
+ \frac{h|W_N|}N+\frac1N\sup_{0\leq t\leq T}\left|\int_0^t\cM(u)\,du\right|
+ \leq \frac{h|W_N|}N+\frac TN|\cM(0)|+\frac T{j^2}
+ \lesssim\frac{\ell^{12}}N+\frac{T\ell^6}N+\frac T{j^2}=o(1).
+\end{equation}
+This verifies \eqref{mom-small} in probability. To apply
+Proposition~\ref{rigid}, set, with $X_N=\infty$ if $n=0$,
+\begin{equation}
+ X_N=\max_{1\leq b\leq3}\gamma_b+
+ \bl\left(\frac1n\sum_{i\in\cI_0}\delta_{Y_i(0)},\mu\right).
+\end{equation}
+Since $X_N=o_{\PP}(1)$, we can take $\delta_j\downarrow0$ so slowly that
+\begin{equation}
+ \inf_{N\in\mathcal N_j}\PP(\mathcal E_N^*\cap\{X_N\leq\delta_j\})
+ \underset{j\to\infty}{\longrightarrow}1.
+\end{equation}
+Any sequence of configurations in these events satisfies the hypotheses
+of Proposition~\ref{rigid}. Thus \eqref{rig-out} holds uniformly on these
+events, proving \eqref{lock}.
+
+There remains to compute $W_N$. To this end, set
+\begin{equation}
+ R_i\coloneqq\piv G_i+\piv U_i^0
+ \left(\ind_{\{J_i<j\}}+\ind_{\{J_i=j,\ i\in\cI_0\setminus\mathcal J\}}\right).
+\end{equation}
+The $R_i$ are i.i.d., and by \eqref{finite-mean},
+\begin{equation}
+ \E R_i=c_j,\qquad
+ \E\left|\frac1N\sum_i R_i-c_j\right|^2
+ =\frac{\E|R_1-c_j|^2}N\leq\frac{2a^2+4\ell^6}N .
+\end{equation}
+On $\{\max_i J_i\leq j\}$, we have $W_N=S_N+\frac1N\sum_iR_i$. Hence,
+for each $\delta>0$,
+\begin{multline}
+ \PP(|W_N-c_j-S_N|>\delta)
+ \leq\PP(\max_iJ_i>j)+\PP\left(\left|\frac1N\sum_iR_i-c_j\right|>\delta\right)\\
+ \leq\frac{\kappa_0\,2^{-j}}{1+M\ell}+\frac{2a^2+4\ell^6}{N\delta^2}=o(1).
+\end{multline}
+Finally, letting $W_N^{(k)}\coloneqq N^{-1}\sum_{i>k}\piv\dot Q_i(0)$, we have
+\begin{multline}\label{omit}
+ \PP(|W_N-W_N^{(k)}|>\delta)
+ \leq\sum_{i=1}^k\PP(i\notin\cI_0)
+       +\sum_{i=1}^k\PP(|v_i(0)|>N\delta/k)\\
+ =\frac{3k\ell^4}M+k\int_{\{|v|>N\delta/k\}}f_0(x,v)\,dx\,dv=o(1),
+\end{multline}
+since $f_0$ is fixed. The asserted independence follows from the independence
+of all the choices for distinct particles.
+\end{proof}
+\subsection{Tagged particles and the common velocity}
+
+Proposition~\ref{prob} gives two consequences used in both limit arguments. A fixed set of tagged particles follows the common displacement, and deleting their initial velocities from~$W_N$ changes it by a vanishing amount. The latter lets us separate the common velocity from the tagged initial states.
+
+With $M=M_j$ and $\ell=\ell_j$ for $N\in\mathcal N_j$, for fixed $k\geq1$, $T>0$ and $\delta>0$, we have
+\begin{equation}\label{tagged}
+ \PP\left(\max_{1\leq i\leq k}\sup_{0\leq t\leq T}|D_i(t)-tW_N|>\delta\right)
+ \leq\frac{3k\ell^4}M+
+ \PP\left(\max_{i\in\cI_0}\sup_{0\leq t\leq T}|D_i(t)-tW_N|>\delta\right)
+ \underset{j\to\infty}{\longrightarrow}0 ,
+\end{equation}
+where the first term on the right-hand side bounds the probability that
+one of the first $k$ particles is of nonzero type. Second, setting
+$\mathbf Z_k=(Z_i(0))_{i=1}^k$, we have
+\begin{multline}\label{factorization}
+ \bl\left(\Law(\mathbf Z_k,W_N),f_0^{\otimes k}\otimes\Law(W_N)\right)\\
+ \leq \bl\left(\Law(\mathbf Z_k,W_N),\Law(\mathbf Z_k,W_N^{(k)})\right)
+   +\bl\left(\Law(W_N^{(k)}),\Law(W_N)\right)\\
+ \leq 2\E\min\{2,|W_N-W_N^{(k)}|\}
+ \underset{j\to\infty}{\longrightarrow}0 .
+\end{multline}
+Indeed, $\Law(\mathbf Z_k,W_N^{(k)})=f_0^{\otimes k}\otimes\Law(W_N^{(k)})$
+and we have used \eqref{omit} in the last line. Thus, if $W_N$ converges
+in law to $W$ along any subsequence, then
+\begin{equation}\label{common}
+ \big(Z_i(0),D_i(\cdot)\big)_{i=1}^k
+ \ \Longrightarrow\ \big(Z_i^0,(tW)_{t\geq0}\big)_{i=1}^k,\qquad
+ \Law((Z_i^0)_{i=1}^k,W)=f_0^{\otimes k}\otimes\Law(W).
+\end{equation}
+Here we used the continuity of $w\mapsto(t\mapsto tw)$ for the topology of
+uniform convergence on compact intervals. We emphasize that
+\eqref{tagged} and \eqref{factorization} hold even when the laws of $W_N$
+are not tight, as in Section~\ref{sec:limits}.
+\section{Failure of chaos from a common random translation}\label{sec:limits}
+
+On the even blocks the common velocity does not converge in the lift. At each positive time, however, its translation modulo one becomes uniform. All tagged particles see the same translation, so averaging over it can destroy independence even though the limiting positions are conditionally independent given that translation.
+
+\subsection{The uniform translation and the joint limits}
+Write $M=M_j$ and $\ell=\ell_j$ for $N\in\mathcal N_j$.
+Suppose $e=2$ and $j$ is even, i.e., $N\in\cH$. We first consider $S_N$
+in view of \eqref{mean} and the choice $c_j=0$. With the convention
+$\sin u/u=1$ for $u=0$, write
+\begin{equation}
+ \chi_P(\xi)\coloneqq\int_{\R^2}e^{\ii\xi\cdot y}\,dP(y)
+ =\prod_{a=1}^2\frac{\sin \xi^a}{\xi^a}.
+\end{equation}
+By the definition \eqref{extra} of $\eta_j$ and independence,
+\begin{equation}\label{square}
+ \E e^{\ii\xi\cdot S_N}
+ =\prod_{i=1}^N\left(1+\int_{\R^2}(e^{\ii\xi\cdot y/N}-1)\,d\eta_j(y)\right)
+ =\left(1-\frac{\ell^4}M\left(1-\chi_P(M\xi/N)\right)\right)^N .
+\end{equation}
+Since $\chi_P(\xi)=1-|\xi|^2/6+O(|\xi|^4)$ as $\xi\to0$,
+$\chi_P(\xi)<1$ for $\xi\ne0$, and $\lim_{|\xi|\to\infty}\chi_P(\xi)=0$,
+we have $1-\chi_P(\xi)\geq c\min\{|\xi|^2,1\}$. Set $z=N/M$ and fix
+$\eta>0$. For all $j$ sufficiently large the quantity raised to the
+power $N$ in \eqref{square} is positive. Therefore,
+\begin{equation}\label{decay}
+ \sup_{|\xi|\geq\eta}\left|\E e^{\ii\xi\cdot S_N}\right|
+ \leq \exp\left(-c\frac{N\ell^4}M\min\left\{\frac{\eta^2 M^2}{N^2},1\right\}\right)
+ \leq \exp\left(-c_\eta\ell^4\min\{z,z^{-1}\}\right)
+ \leq e^{-c_\eta\ell^3},
+\end{equation}
+where the last inequality follows from $1/\ell\leq z\leq\ell$. In particular,
+for any fixed $R>\eta$,
+\begin{equation}\label{haar-freq}
+ \sup_{\eta\leq|\xi|\leq R}\left|\E e^{\ii\xi\cdot W_N}\right|
+ \leq e^{-c_\eta\ell^3}+\E\min\{2,R|W_N-S_N|\}=o(1).
+\end{equation}
+
+Let $0<\delta<T$. Applying \eqref{haar-freq} with
+$\eta=2\pi\delta|n|$, $R=2\pi T|n|$ for each $n\in\Z^2\setminus\{0\}$ gives
+\begin{equation}\label{haar}
+ \lim_{\substack{N\to\infty\\N\in\cH}}
+ \sup_{\delta\leq t\leq T}\bl\big(\Law(tW_N\bmod 1),dz\big)=0 .
+\end{equation}
+Indeed, for any sequence $t_N\in[\delta,T]$, the Fourier coefficients
+of the law converge to those of Lebesgue measure on $\T^2$. Similarly,
+for $t_1,\ldots,t_b\geq0$ fixed and $n_1,\ldots,n_b\in\Z^2$,
+\begin{equation}
+ \lim_{\substack{N\to\infty\\N\in\cH}}\E\prod_{a=1}^b e^{2\pi\ii n_a\cdot t_a W_N}
+ =\lim_{\substack{N\to\infty\\N\in\cH}}\E e^{2\pi\ii(\sum_{a=1}^b t_a n_a)\cdot W_N}
+ =\ind_{\{\sum_{a=1}^b t_a n_a=0\}}.
+\end{equation}
+By compactness of $(\T^2)^b$ and uniqueness of the Fourier coefficients,
+this proves convergence in law of $(t_aW_N\bmod 1)_{a=1}^b$ to the
+random vector $A$ of \eqref{multitime}. Since the map
+$w\mapsto (t_aw\bmod 1)_{a=1}^b$ has Lipschitz constant at most
+$\sum_a t_a$ for the sum distance, \eqref{factorization} yields the joint
+convergence with $\mathbf Z_k$ and independence of $A$ and the initial
+particles in the limit. Using \eqref{tagged}, we conclude that
+\begin{equation}
+ \left(Y_i(t_a)\right)_{i\leq k,a\leq b}
+ =\left(Y_i(0)+D_i(t_a)\right)_{i\leq k,a\leq b}
+ \ \Longrightarrow\ \left(Y_i(0)+A_a\right)_{i\leq k,a\leq b}
+\end{equation}
+with addition in $\T^2$. For $b=1$ the same argument with any $t_N\in[\delta,T]$
+and \eqref{haar} gives the second convergence of \eqref{limit}.
+
+For the empirical measure, translation invariance of the bounded Lipschitz
+distance gives
+\begin{align}
+ \bl(\mu_N(t),\tau_{tW_N}\mu)
+ &\leq\bl(\mu_N(t),\tau_{tW_N}\mu_N(0))+\bl(\mu_N(0),\mu)\notag\\
+ &\leq\frac1N\sum_{i=1}^N\min\{2,|D_i(t)-tW_N|\}+\bl(\mu_N(0),\mu)\notag\\
+ &\leq\frac{2h}N+\max_{i\in\cI_0}\sup_{0\leq u\leq T}|D_i(u)-uW_N|
+                         +\bl(\mu_N(0),\mu)=o_{\PP}(1)
+\end{align}
+uniformly on $[0,T]$ by \eqref{lock} and the law of large numbers.
+As $\bl(\tau_z\mu,\tau_{z'}\mu)\leq|z-z'|_{\T^2}$, \eqref{haar} proves
+the first convergence of \eqref{limit}. Finally, for $i=1,2$,
+\begin{multline}\label{two-times}
+ \sup_{0\leq a<b\leq T}|U_i(a,b)-(b-a)W_N|_{\T^2}
+ \leq\sup_{0\leq a<b\leq T}|D_i(b)-bW_N-D_i(a)+aW_N|\\
+ \leq2\sup_{0\leq t\leq T}|D_i(t)-tW_N|=o_{\PP}(1).
+\end{multline}
+Taking $t=b-a\in[\delta,T]$ in~\eqref{haar} gives the diagonal limit~\eqref{diag} below. The same estimate will also rule out path tightness.
+
+\subsection{Two particles at one time}\label{sec:sep}
+
+A single observation retains the sampled initial position. Projecting onto the coordinate difference separates the common uniform shift from those independent initial errors. We use this representation for covariance, rank, and total variation.
+
+disposal. Denote
+\begin{equation}
+ q(y)\coloneqq y^1-y^2,\qquad
+ P_{\infty,k}\coloneqq\int_{\T^2}(\tau_z\mu)^{\otimes k}\,dz,
+ \qquad P_\infty\coloneqq P_{\infty,2}.
+\end{equation}
+For any bounded Borel function $H$ on $\T^k$, we have
+\begin{multline}
+ \int_{(\T^2)^k}H(q(y_1),\ldots,q(y_k))\,dP_{\infty,k}(y_1,\ldots,y_k)\\
+ =\int_{\T^2}\int_{(\T^2)^k}H(q(z)+q(y_1),\ldots,q(z)+q(y_k))
+                    \prod_{i=1}^k B_*(q(y_i))\,dy_i\,dz\\
+ =\int_\T\int_{\T^k}H(u+s_1,\ldots,u+s_k)\prod_{i=1}^k B_*(s_i)\,ds_i\,du,
+\end{multline}
+where the last equality follows from the change of variables
+$(y^1,y^2)\mapsto(y^1-y^2,y^2)$ in each integral. In other words, the
+joint law of the $q(y_i)$ under $P_{\infty,k}$ is that of
+\begin{equation}\label{difference}
+                       Z+\xi_i\pmod1,\qquad 1\leq i\leq k,
+\end{equation}
+where $Z,\xi_1,\ldots,\xi_k$ are independent, $Z$ is uniform on $\T$ and
+each $\xi_i$ has density $B_*$. Of course, $P_{\infty,1}=dy$.
+
+\subsubsection*{Covariance}
+Let $P$ be a real trigonometric polynomial on $\T$ of mean zero and set
+$\varphi=P\circ q$. By \eqref{difference}, evenness of $B_*$ and Parseval,
+\begin{align}
+ \int_{(\T^2)^2}\varphi^{\otimes2}\,dP_\infty
+       -\left(\int_{\T^2}\varphi\,dy\right)^2
+ &=\int_\T\left(\int_\T P(z+u)B_*(u)\,du\right)^2 dz\notag\\
+ &=\int_\T |P*B_*|^2\,dz
+ =\sum_{n\ne0}|\wh P(n)|^2|\wh B_*(n)|^2\notag\\
+ &=\beta^2\sum_{n\ne0}e^{-2w^2 n^2}|\wh P(n)|^2.\label{FourierCov}
+\end{align}
+To make \eqref{FourierCov} close to one, let $S(u)=\sgn(\cos(2\pi u))$
+and take the Fej\'er means
+\begin{equation}
+ F_J(u)=\frac1J\left|\sum_{j=0}^{J-1}e^{2\pi\ii ju}\right|^2
+       =\sum_{|n|<J}\left(1-\frac{|n|}J\right)e^{2\pi\ii nu},
+ \qquad P_J=F_J*S .
+\end{equation}
+As $F_J\geq0$, $\int_\T F_J=1$ and $\int_\T S=0$, we have
+\begin{align}
+ |P_J|&\leq F_J*|S|\leq1,\qquad \wh P_J(0)=0,\notag\\
+ \|P_J\|_{L^2}^2&=\sum_{0<|n|<J}\left(1-\frac{|n|}J\right)^2|\wh S(n)|^2
+               \underset{J\to\infty}{\longrightarrow}
+                  \sum_{n\in\Z}|\wh S(n)|^2=1 .
+\end{align}
+Choose $J$ so that $\|P_J\|_{L^2}^2>1-\eps/4$, then $w,1-\beta$ small
+enough that $\beta^2 e^{-2w^2J^2}>1-\eps/4$. For $\varphi=P_J\circ q$ and
+any compact interval $I\subset(0,\infty)$, \eqref{limit} gives
+\begin{multline}\label{cov-choose}
+ \lim_{\substack{N\to\infty\\ N\in\cH}}\inf_{t\in I}
+       \Cov(\varphi(Y_1(t)),\varphi(Y_2(t)))\\
+ =\beta^2\sum_{0<|n|<J}e^{-2w^2n^2}|\wh P_J(n)|^2
+ \geq\beta^2e^{-2w^2J^2}\|P_J\|_{L^2}^2
+ >(1-\eps/4)^2>1-\eps ,
+\end{multline}
+as desired.
+
+We point out that we cannot obtain equality with one by this argument.
+Indeed, for any real $\varphi\in C(\T^2)$ with $|\varphi|\leq1$, by
+Parseval in $z$ and the identity $\wh\mu(k)=\ind_{\{k_1+k_2=0\}}\wh B_*(k_1)$,
+\begin{multline}
+ \int\varphi^{\otimes2}\,dP_\infty-\left(\int_{\T^2}\varphi\,dy\right)^2
+ =\int_{\T^2}\left|\int\varphi\,d(\tau_z\mu)-\int_{\T^2}\varphi\,dy\right|^2dz\\
+ =\sum_{k\in\Z^2\setminus\{0\}}|\wh\varphi(k)|^2|\wh\mu(k)|^2
+ =\beta^2\sum_{n\ne0}e^{-2w^2n^2}|\wh\varphi(n,-n)|^2
+ \leq\beta^2 e^{-2w^2}\|\varphi\|_{L^2}^2<1 .
+\end{multline}
+
+\subsubsection*{Infinite rank}
+For $e_n(y)=e^{2\pi\ii nq(y)}$, we have
+\begin{equation}
+ \int e_n(y)\overline{e_h(y')}\,dP_\infty(y,y')
+ =\int_\T e^{2\pi\ii(n-h)z}\wh B_*(-n)\wh B_*(h)\,dz
+ =\ind_{\{n=h\}}|\wh B_*(n)|^2 .
+\end{equation}
+All the diagonal entries are positive, and centering only removes the
+entry $n=h=0$. Restricting to $1\leq n,h\leq M$ thus gives a matrix
+of rank $M$, for any $M\geq1$, for both the two-particle distribution
+and the covariance form. This also proves infinite rank on real-valued
+continuous functions by complexification. On the other hand, for
+$Q=\sum_{i=1}^l a_i\mu_i\otimes\nu_i\in\cP_{2,l}(\T^2)$,
+\begin{equation}
+ \left(\int e_n\otimes\overline{e_h}\,dQ\right)_{n,h=1}^M
+ =\sum_{i=1}^l a_i
+ \left(\int e_n\,d\mu_i\right)_{n=1}^M
+ \otimes\left(\int\overline{e_h}\,d\nu_i\right)_{h=1}^M
+\end{equation}
+has rank at most $l$. Hence $P_\infty\notin\cP_{2,l}(\T^2)$. The latter
+set is weakly compact, being the continuous image of the product of the
+weight simplex with $\cP(\T^2)^{2l}$. Since $\bl$ metrizes weak convergence,
+we deduce from \eqref{limit} that
+\begin{multline}
+ \liminf_{\substack{N\to\infty\\N\in\cH}}\inf_{t\in I}
+ \inf_{Q\in\cP_{2,l}(\T^2)}\bl(P_{N,2}(t),Q)\\
+ \geq\min_{Q\in\cP_{2,l}(\T^2)}\bl(P_\infty,Q)
+ -\limsup_{\substack{N\to\infty\\N\in\cH}}\sup_{t\in I}
+                      \bl(P_{N,2}(t),P_\infty)
+ =\min_{Q\in\cP_{2,l}(\T^2)}\bl(P_\infty,Q)>0 .
+\end{multline}
+\subsubsection*{Total variation}
+Let $E_1,\ldots,E_n$ be a Borel partition of $E$ and $P,Q\in\cP(E^2)$.
+Set $p_j=P(E_j\times E_j)$ and $q_j=Q(E_j\times E_j)$. Testing on the
+union of the sets $E_j\times E_j$ for which $p_j>q_j$, we obtain
+\begin{multline}
+ \tv(P,Q)\geq\sum_{j=1}^n(p_j-q_j)_+
+ =\sum_{j=1}^n p_j-\sum_{j=1}^n\min(p_j,q_j)\\
+ \geq\sum_{j=1}^n p_j-\sum_{j=1}^n\sqrt{p_jq_j}
+ \geq\sum_{j=1}^n p_j-\left(\max_{1\leq j\leq n}p_j\right)^{1/2}
+                                      \sum_{j=1}^n\sqrt{q_j}.
+\end{multline}
+If $Q=\sum_{i=1}^l a_i\mu_i\otimes\nu_i$, then by two applications of
+Cauchy--Schwarz,
+\begin{align}
+ \sum_{j=1}^n\sqrt{q_j}
+ &=\sum_{j=1}^n\left(\sum_{i=1}^l a_i\mu_i(E_j)\nu_i(E_j)\right)^{1/2}
+ \leq\sum_{i=1}^l\sqrt{a_i}\sum_{j=1}^n\sqrt{\mu_i(E_j)\nu_i(E_j)}\notag\\
+ &\leq\sum_{i=1}^l\sqrt{a_i}
+ \left(\sum_{j=1}^n\mu_i(E_j)\right)^{1/2}
+ \left(\sum_{j=1}^n\nu_i(E_j)\right)^{1/2}
+ \leq\left(l\sum_{i=1}^l a_i\right)^{1/2}=\sqrt l .
+\end{align}
+We conclude that
+\begin{equation}\label{partition}
+ \inf_{Q\in\cP_{2,l}(E)}\tv(P,Q)\geq
+ \sum_{j=1}^n p_j-\left(l\max_{1\leq j\leq n}p_j\right)^{1/2}.
+\end{equation}
+In particular, we need no information on either marginal of $Q$.
+
+We now take $E=\T^2$, $E_j=q^{-1}([(j-1)/n,j/n))$. By \eqref{difference},
+for $P=P_\infty$,
+\begin{equation}
+ p_j\leq\PP\left(Z+\xi_1\in[(j-1)/n,j/n)\right)=\frac1n .
+\end{equation}
+If the distance from $Z$ to $\frac1n\Z$ is greater than $\gamma$ and
+$|\xi_1|_\T,|\xi_2|_\T<\gamma$, then $Z+\xi_1$ and $Z+\xi_2$ belong to
+the same interval. Hence, for $0<\gamma<1/(2n)$,
+\begin{align}
+ 1-\sum_{j=1}^n p_j
+ &\leq\PP\left(\operatorname{dist}(Z,\tfrac1n\Z)\leq\gamma\right)
+        +2\PP(|\xi_1|_\T\geq\gamma)\notag\\
+ &=2n\gamma+2(1-\beta)(1-2\gamma)
+           +2\beta\int_{|u|_\T\geq\gamma}B_w(u)\,du .\label{cell}
+\end{align}
+By Poisson summation,
+\begin{multline}
+ \int_{|u|_\T\geq\gamma}B_w(u)\,du
+ =\frac{\sqrt\pi}w\sum_{k\in\Z}\int_{\gamma\leq|u|\leq1/2}
+                         e^{-\pi^2(u+k)^2/w^2}\,du\\
+ \leq\frac{\sqrt\pi}w\int_{|u|\geq\gamma}e^{-\pi^2u^2/w^2}\,du
+ =\frac1{\sqrt\pi}\int_{|v|\geq\pi\gamma/w}e^{-v^2}\,dv
+ \underset{w\to0^+}{\longrightarrow}0 .
+\end{multline}
+Taking successively $n$ large, $\gamma$ small, then $w$ and
+$\kappa_0\in(0,1/2)$ small, we may ensure that \eqref{cov-choose} holds
+whenever $0<1-\beta\leq\kappa_0$ and that
+\begin{equation}
+ \sqrt{r/n}<\frac\eps4,\qquad 2n\gamma<\frac\eps4,\qquad
+ 2\kappa_0+2\int_{|u|_\T\geq\gamma}B_w(u)\,du<\frac\eps4 .
+\end{equation}
+For this fixed partition all the sets $E_j\times E_j$ are continuity
+sets of $P_\infty$ by uniformity of its marginals. Thus, applying
+\eqref{limit} to an arbitrary sequence $t_N\in I$, we have
+\begin{equation}
+ \lim_{\substack{N\to\infty\\N\in\cH}}\sup_{t\in I}
+ \max_{1\leq j\leq n}|P_{N,2}(t)(E_j\times E_j)-p_j|=0 .
+\end{equation}
+Applying \eqref{partition} to $P_{N,2}(t)$ before passing to the limit
+and using \eqref{cell}, we arrive at
+\begin{multline}
+ \liminf_{\substack{N\to\infty\\N\in\cH}}\inf_{t\in I}
+ \inf_{Q\in\cP_{2,r}(\T^2)}\tv(P_{N,2}(t),Q)
+ \geq\sum_{j=1}^n p_j-\sqrt{r/n}\\
+ \geq1-2n\gamma-2\kappa_0-2\int_{|u|_\T\geq\gamma}B_w(u)\,du
+               -\sqrt{r/n}>1-\eps ,
+\end{multline}
+which proves \eqref{near-tv}.
+
+We have only used weak convergence. In fact, setting $\pi=dy\,dy'$,
+\begin{align}
+ \frac{dP_\infty}{d\pi}(y,y')
+ &=\int_{\T^2}B_*(q(y-z))B_*(q(y'-z))\,dz\geq(1-\beta)^2,\notag\\
+ \tv(P_\infty,\pi)&=1-\int\min\left(1,\frac{dP_\infty}{d\pi}\right)d\pi
+                                \leq1-(1-\beta)^2<1.
+\end{align}
+This upper bound for the limit gives no upper bound on the limsup of
+the distances of the particle laws.
+
+\subsection{Two observations of each particle}\label{sec:increments}
+An increment cancels each initial position and leaves only the common translation over the observation interval. By~\eqref{two-times} and~\eqref{haar}, as $N\to\infty$ in~$\cH$, uniformly in $(a,b)$ as in~\eqref{exact},
+\begin{equation}\label{diag}
+ \Law(U_1(a,b),U_2(a,b))\wk\int_{\T^2}\delta_{(z,z)}\,dz.
+\end{equation}
+In particular, subtracting the two positions eliminates both the
+independent errors in \eqref{difference}. With
+$E_j=\{y:y^1\in[(j-1)/n,j/n)\}$, we now have
+\begin{equation}
+ \int_{\T^2}\ind_{E_j\times E_j}(z,z)\,dz=\frac1n,\qquad
+ \int_{\T^2}\ind_{\partial(E_j\times E_j)}(z,z)\,dz=0 .
+\end{equation}
+Therefore the same argument as above gives
+\begin{equation}
+ \liminf_{\substack{N\to\infty\\N\in\cH}}
+ \inf_{\substack{0\leq a<b\leq T\\b-a\geq\delta}}
+ \inf_{Q\in\cP_{2,l}(\T^2)}
+ \tv\big(\Law(U_1(a,b),U_2(a,b)),Q\big)
+ \geq\sum_{j=1}^n\frac1n-\sqrt{\frac ln}
+ \underset{n\to\infty}{\longrightarrow}1 .
+\end{equation}
+Finally, since $\psi$ in Theorem~\ref{main} is continuous off a set of
+Haar measure zero, \eqref{diag} gives, with the same uniformity,
+\begin{equation}
+ \Cov(\psi(U_1(a,b)),\psi(U_2(a,b)))
+ \longrightarrow\int_{\T^2}\psi^2\,dz-
+                    \left(\int_{\T^2}\psi\,dz\right)^2=1 .
+\end{equation}
+\subsection{Two growing groups at one time}
+Averaging over each group removes the initial sampling errors without taking increments. The total variation distance therefore tends to one even at a single time, provided the groups grow, however slowly.
+
+\begin{corollary}\label{more}
+For the same $f_0,\cH$ as in Theorem~\ref{law}, let $A_N,B_N$ be disjoint
+deterministic subsets of $\{1,\ldots,N\}$ with
+$\min(\#A_N,\#B_N)\to\infty$. Write $Y_A=(Y_i)_{i\in A}$. For every fixed
+$l\geq1$ and compact interval $I\subset(0,\infty)$,
+\begin{equation}
+ \lim_{\substack{N\to\infty\\N\in\cH}}\ \inf_{t\in I}\inf_{Q}
+ \tv\big(\Law(Y_{A_N}(t),Y_{B_N}(t)),Q\big)=1,
+\end{equation}
+where $Q$ ranges over mixtures of at most $l$ products between the two
+groups, with arbitrary dependence within each group.
+\end{corollary}
+\begin{proof}
+For $A\subset\{1,\ldots,N\}$ nonempty, set
+\begin{equation}
+ C_A=\frac1{\#A}\sum_{i\in A}e_1(Y_i),\qquad
+ C_N=\frac1N\sum_{i=1}^N e_1(Y_i),\qquad
+ c_i=\frac{\ind_A(i)}{\#A}-\frac1N .
+\end{equation}
+We have $\sum_i c_i=0$ and $\sum_i c_i^2=1/\#A-1/N$. By symmetry,
+\begin{align}
+ \E|C_A-C_N|^2
+ &=\sum_{i=1}^N c_i^2+\sum_{i\ne j}c_ic_j
+                 \E[e_1(Y_i)\overline{e_1(Y_j)}]\notag\\
+ &=\sum_{i=1}^N c_i^2+
+ \left(\left(\sum_{i=1}^N c_i\right)^2-\sum_{i=1}^N c_i^2\right)
+                 \E[e_1(Y_1)\overline{e_1(Y_2)}]\notag\\
+ &=\left(\frac1{\#A}-\frac1N\right)
+       \left(1-\E[e_1(Y_1)\overline{e_1(Y_2)}]\right)
+ \leq\frac2{\#A} .
+\end{align}
+On the other hand, by the first convergence in \eqref{limit}, for any
+sequence $t_N\in I$ and $z$ uniform on $\T^2$,
+\begin{equation}
+ C_N(t_N)=\int e_1\,d\mu_N(t_N)
+ \Longrightarrow\int e_1\,d(\tau_z\mu)
+ =e^{2\pi\ii q(z)}\wh B_*(-1)=b_*e^{2\pi\ii q(z)} .
+\end{equation}
+Consequently, as $N\to\infty$ in $\cH$,
+\begin{equation}
+ \Law(C_{A_N}(t_N),C_{B_N}(t_N))
+ \wk\int_\T\delta_{(b_*e^{2\pi\ii u},b_*e^{2\pi\ii u})}\,du .
+\end{equation}
+Denote by $\Phi$ the map sending the two groups to their respective
+averages and by $P_N$ their joint law before applying $\Phi$. As the two
+components of $\Phi$ act separately on the groups,
+$\Phi_\#Q\in\cP_{2,l}(\mathbb C)$ for any $Q$ as in the statement.
+Partition $\mathbb C$ into $n$ equal angular sectors, assigning the
+origin to one of the sectors. Since $b_*>0$, their boundaries have
+measure zero for both limiting marginals. By \eqref{partition},
+\begin{equation}
+ \liminf_{\substack{N\to\infty\\N\in\cH}}\inf_Q\tv(P_N,Q)
+ \geq\liminf_{\substack{N\to\infty\\N\in\cH}}
+ \inf_{R\in\cP_{2,l}(\mathbb C)}\tv(\Phi_\#P_N,R)
+ \geq 1-\sqrt{l/n} .
+\end{equation}
+The conclusion follows by letting $n\to\infty$.
+\end{proof}
+
+\subsection{Failure of trajectory tightness}
+
+The finite-dimensional limits do not give a path limit. For every fixed positive time increment, the limiting translation of that increment is uniform. This is incompatible with the uniform time-translation continuity in measure that tightness would imply.
+
+Fix $0\leq a<b<\infty$. The topology of convergence in measure on
+$[a,b]$ for measurable functions with values in $\T^2$, identified up to equality a.e., is metrized by
+$d(f,g)=\int_a^b |f(t)-g(t)|_{\T^2}\,dt$, since the target space is bounded.
+For $0<h<b-a$, set
+\begin{equation}
+ J_h(f)\coloneqq\int_a^{b-h}|f(t+h)-f(t)|_{\T^2}\,dt .
+\end{equation}
+By \eqref{two-times}, for any such $h$,
+\begin{equation}
+ \left|\E J_h(Y_1)-(b-a-h)\E|hW_N|_{\T^2}\right|
+ \leq (b-a-h)\E\left[\sup_{a\leq t\leq b-h}
+                |U_1(t,t+h)-hW_N|_{\T^2}\right]=o(1),
+\end{equation}
+where we used boundedness to pass to the expectation. Consequently, by
+\eqref{haar},
+\begin{equation}\label{shift-limit}
+ \lim_{h\downarrow0}\lim_{\substack{N\to\infty\\N\in\cH}}\E J_h(Y_1)
+ =\lim_{h\downarrow0}(b-a-h)\int_{\T^2}|z|_{\T^2}\,dz
+ =(b-a)\int_{\T^2}|z|_{\T^2}\,dz>0 .
+\end{equation}
+
+On the other hand, $|J_h(f)-J_h(g)|\leq 2d(f,g)$, and $J_h(f)\to0$ as
+$h\downarrow0$, first for functions constant on finitely many intervals,
+and then by density for all $f$. Suppose there were a subsequence
+$(N_j)_j$ in $\cH$ along which the laws of the trajectories were tight.
+For $\eta>0$, let $\mathcal K$ be compact with
+$\PP(Y_1\notin\mathcal K)\leq\eta$ along this subsequence, and let
+$f_1,\ldots,f_n$ be an $\eta$-net for $\mathcal K$. Then
+\begin{multline}
+ \limsup_{h\downarrow0}\sup_j\E_{N_j} J_h(Y_1)
+ \leq\limsup_{h\downarrow0}\sup_{f\in\mathcal K} J_h(f)
+                    +\eta(b-a)\diam(\T^2)\\
+ \leq\limsup_{h\downarrow0}\max_{1\leq i\leq n}J_h(f_i)
+        +2\eta+\eta(b-a)\diam(\T^2)
+ =\eta(2+(b-a)\diam(\T^2)),
+\end{multline}
+where $\E_{N_j}$ denotes expectation for $N_j$ particles. Letting $\eta$
+tend to zero contradicts \eqref{shift-limit}.
+\section{Limiting velocities and the first marginal}\label{sec:velocities}
+
+On other blocks, the common velocity can converge in~$\R^2$. The motion then converges to~$tW$ in the lift. We characterize the possible laws of~$W$ for the datum in Theorem~\ref{law}, then use deterministic choices of~$W$ to show that even the first marginal fails to converge. The latter conclusion persists with the improved velocity moments in Theorem~\ref{single}.
+
+\subsection{The infinitely divisible velocity limits}
+Still taking $e=2$, we now show that the possible limits in law of $W_N$
+as $N\to\infty$ in $\cS$ are precisely the infinitely divisible
+probability measures on $\R^2$.
+
+\subsubsection*{Realization of an infinitely divisible law}
+Consider the subsequence of odd $j$ for which $(c_j,\Lambda_j)$ is equal
+to a given pair $(c,\Lambda)$ in the enumeration of Section~\ref{sec:data}.
+We take $N=M_j$. Arguing as in \eqref{square}, we find
+\begin{equation}\label{cp}
+ \E e^{\ii\xi\cdot S_N}
+ =\left(1+\frac1{M_j}\int_{\R^2}(e^{\ii\xi\cdot y}-1)\,d\Lambda(y)\right)^{M_j}
+ \underset{j\to\infty}{\longrightarrow}
+ \exp\left(\int_{\R^2}(e^{\ii\xi\cdot y}-1)\,d\Lambda(y)\right).
+\end{equation}
+Thus, by \eqref{mean} and the continuity theorem for characteristic functions,
+\begin{equation}
+ \Law(W_{M_j})\wk\tau_c\mathcal L_\Lambda,\qquad
+ \mathcal L_\Lambda\coloneqq e^{-\Lambda(\R^2)}
+ \sum_{n=0}^\infty\frac{\Lambda^{*n}}{n!},\qquad
+ \Lambda^{*0}\coloneqq\delta_0 .
+\end{equation}
+
+Let us give the short argument that the measures thus obtained approximate
+every infinitely divisible law $L$. Denote by $\phi$ the characteristic
+function of $L$, and choose $L_n$ such that $L_n^{*n}=L$. Let $\chi_n$
+be the characteristic function of $L_n$. Fix $r>0$ such that
+$\sup_{|\xi|\leq r}|\phi(\xi)-1|<1/2$. On this ball,
+\begin{equation}
+ \chi_n=e^{\frac1n\log\phi},\qquad
+ \sup_{|\xi|\leq r}|1-\chi_n(\xi)|
+ \leq\frac1n\|\log\phi\|_{L^\infty(B_r)}e^{\|\log\phi\|_{L^\infty(B_r)}/n}
+ \lesssim\frac1n .
+\end{equation}
+Indeed, the ratio of the two sides of the first identity is continuous,
+takes values in the $n$th roots of unity and equals one at the origin.
+For $R>r$, take an integer $b\geq R/r$. Since
+$|1-e^{\ii b x}|\leq b|1-e^{\ii x}|$, we have, for $|\xi|\leq R$,
+\begin{equation}
+ |1-\chi_n(\xi)|^2\leq
+ \int_{\R^2}|1-e^{\ii \xi\cdot y}|^2\,dL_n(y)
+ \leq b^2\int_{\R^2}|1-e^{\ii\xi\cdot y/b}|^2\,dL_n(y)
+ =2b^2(1-\Re\chi_n(\xi/b))\lesssim_R\frac1n .
+\end{equation}
+Hence for all sufficiently large $n$, $n\log\chi_n$ is a continuous
+logarithm of $\phi$ on the closed ball of radius $R$, vanishing at zero.
+Two such logarithms differ by a continuous function with values in
+$2\pi\ii\Z$ which vanishes at zero. Denote their common value by $g_R$.
+It follows that on this ball
+\begin{multline}
+ \left|\int_{\R^2}(e^{\ii\xi\cdot y}-1)\,d(nL_n)(y)-g_R(\xi)\right|
+ =\left|n(e^{g_R(\xi)/n}-1)-g_R(\xi)\right|\\
+ \leq\frac1{2n}\|g_R\|_{L^\infty(B_R)}^2 e^{\|g_R\|_{L^\infty(B_R)}/n}
+ \underset{n\to\infty}{\longrightarrow}0 .
+\end{multline}
+Exponentiating, we obtain $\mathcal L_{nL_n}\wk L$.
+
+For any finite positive measure $\Lambda$, partition $[-l,l]^2$ into
+finitely many disjoint Borel sets $E_i$ of diameter $\leq1/l$. Take
+$y_i\in\mathbb Q^2$ at distance at most $2/l$ from all points of $E_i$
+and $a_i\in\mathbb Q\cap[0,\infty)$ with
+$\sum_i|a_i-\Lambda(E_i)|\leq1/l$. For $\Lambda^{(l)}=\sum_i a_i\delta_{y_i}$, we have
+\begin{equation}
+ \left|\int_{\R^2}(e^{\ii\xi\cdot y}-1)\,d(\Lambda^{(l)}-\Lambda)(y)\right|
+ \leq 2\Lambda(\R^2\setminus[-l,l]^2)
+ +2\sum_i|a_i-\Lambda(E_i)|+\frac{2|\xi|}l\sum_i\Lambda(E_i)
+ \underset{l\to\infty}{\longrightarrow}0 .
+\end{equation}
+We deduce $\mathcal L_{\Lambda^{(l)}}\wk\mathcal L_\Lambda$. Applying
+this with $\Lambda=nL_n$, choose successively a rational measure
+$\Lambda'_n$ as above and an odd $j_n>j_{n-1}$ with
+$(c_{j_n},\Lambda_{j_n})=(0,\Lambda'_n)$ so that
+\begin{multline}
+ \bl(\Law(W_{M_{j_n}}),L)
+ \leq\bl(\Law(W_{M_{j_n}}),\mathcal L_{\Lambda'_n})
+ +\bl(\mathcal L_{\Lambda'_n},\mathcal L_{nL_n})
+ +\bl(\mathcal L_{nL_n},L)\\
+ \leq\frac2n+\bl(\mathcal L_{nL_n},L)
+ \underset{n\to\infty}{\longrightarrow}0 .
+\end{multline}
+By \eqref{common} this gives \eqref{ID} for every $k$ along the same
+subsequence.
+
+\subsubsection*{The converse}
+Suppose that $D_1(\cdot)$ converges in law along a subsequence of $\cS$.
+By evaluation at time one and \eqref{tagged}, $W_N$ converges in law to
+some $L$ along this subsequence. For a fixed integer $b\geq2$, set
+$n=\lfloor N/b\rfloor$ and decompose
+\begin{equation}
+ W_N=\sum_{a=1}^b X_{a,N}+R_N,\qquad
+ X_{a,N}=\frac1N\sum_{(a-1)n<i\leq an}\piv\dot Q_i(0),\qquad
+ R_N=\frac1N\sum_{bn<i\leq N}\piv\dot Q_i(0).
+\end{equation}
+The $X_{a,N}$ are i.i.d.\ with law denoted by $\lambda_N$. Since $N-bn<b$,
+the estimate \eqref{omit} applied to the last $N-bn$ particles gives
+$R_N=o_{\PP}(1)$. Thus
+\begin{equation}
+ \lambda_N^{*b}=\Law(W_N-R_N)\wk L,\qquad
+ \chi_N^b\longrightarrow\phi\quad\text{locally uniformly on }\R^2 ,
+\end{equation}
+where $\chi_N,\phi$ are the characteristic functions of $\lambda_N,L$,
+respectively. The local uniformity follows also from tightness of
+$\lambda_N^{*b}$ and the bound, for any $R>0$,
+\begin{equation}
+ |\chi_N^b(\xi)-\chi_N^b(\xi')|
+ \leq R|\xi-\xi'|+2\lambda_N^{*b}(\{|y|>R\}).
+\end{equation}
+Consequently, on a sufficiently small fixed ball about zero,
+$|\chi_N^b-1|<1/2$ for all large $N$. As above, on this ball
+$\chi_N=\exp(b^{-1}\log(\chi_N^b))\to\exp(b^{-1}\log\phi)$ uniformly.
+For $\alpha>0$ sufficiently small, we deduce by Fubini's theorem that
+\begin{multline}
+ \frac12\lambda_N(\{|y|_\infty>2/\alpha\})
+ \leq\int_{\R^2}\left(1-\prod_{i=1}^2\frac{\sin(\alpha y^i)}{\alpha y^i}\right)
+             d\lambda_N(y)\\
+ =\frac1{4\alpha^2}\int_{[-\alpha,\alpha]^2}(1-\Re\chi_N(\xi))\,d\xi
+ \leq\sup_{|\xi|\leq\sqrt2\alpha}|1-\chi_N(\xi)|.
+\end{multline}
+Taking the upper limit as $N\to\infty$ and then letting $\alpha\to0$
+proves tightness of $\lambda_N$. Any subsequential limit $\lambda$ satisfies
+$\lambda^{*b}=L$. Since $b$ was arbitrary, $L$ is infinitely divisible,
+which, together with \eqref{common}, proves the converse in
+Theorem~\ref{law}.
+
+\subsection{Nonconvergence of the first marginal}
+For the improved moment range, take the datum of Section~\ref{sec:data} with $e=1$. Then $S_N=0$, whence $W_N-c_j=o_{\PP}(1)$ for $N\in\mathcal N_j$ by~\eqref{mean}. Given any $c\in\R^2$, taking $j_n$ increasing with
+$|c_{j_n}-c|\leq1/n$ and applying \eqref{common} with $N=M_{j_n}$ gives
+\eqref{ID} with $W=c$. In the case $e=2$, the same conclusion follows
+by taking $L=\delta_c$ in Theorem~\ref{law}.
+
+More precisely, let $p=(1,-1)$. Since
+$\E e^{-2\pi\ii\er\cdot x_1(0)}=\wh B_*(1)=b_*$, for any deterministic
+$d_N\in\R^2$ we have
+\begin{multline}
+ \sup_{0\leq t\leq T}\left|\E e^{-2\pi\ii\er\cdot x_1(t)}
+                -b_* e^{-2\pi\ii t p\cdot d_N}\right|
+ \leq \E\sup_{0\leq t\leq T}\left|e^{-2\pi\ii p\cdot(D_1(t)-td_N)}-1\right|\\
+ \leq \E\min\left\{2,2\pi |p|\left(\sup_{0\leq t\leq T}|D_1(t)-tW_N|
+                                 +T|W_N-d_N|\right)\right\} .
+\end{multline}
+By \eqref{tagged}, this last quantity tends to zero with $d_N=c_j$
+for the entire sequence in $\cS_1$, and with $d_N=c$ along any of the
+subsequences in \eqref{ID} with $W=c$. In particular, for each fixed $t>0$,
+taking $c=0$ and $c=(1/(2t),0)$ gives the two distinct limits $b_*$ and
+$-b_*$ of the same Fourier coefficient. This proves nonconvergence of
+$P_{N,1}(t)$. Finally, for $I\subset[\delta,T]$ with $\delta>0$,
+\eqref{first-mode} below yields
+\begin{equation}
+ \liminf_{\substack{N\to\infty\\N\in\cS_1}}\inf_{t\in I}
+ \left|\E e^{-2\pi\ii\er\cdot x_1(t)}-\wh\rho_t(\er)\right|
+ \geq b_*-\sup_{t\in I}|\wh\rho_t(\er)|
+ \gtrsim_{\dd,\ssm,w}\min\{(a\delta)^2,1\}>0 .
+\end{equation}
+The same estimate holds on the indicated subsequences for $e=2$.
+This proves \eqref{single-gap} and, subject to Propositions~\ref{global}
+and~\ref{uniq}, completes the proofs of Theorems~\ref{main}--\ref{single}.
+
+\section{What finite energy rules out}\label{sec:finite-energy}
+
+The infinite kinetic energy in the examples matters in two different ways. At finite energy, a displacement shared in the lift must be deterministic. With finite entropy, each fixed phase-space marginal is also bounded away from total variation one relative to a Gaussian reference product. Neither observation proves propagation of chaos at finite energy.
+
+\subsection{A shared displacement must be deterministic}
+Suppose that $f_0$ has finite kinetic and potential energies.
+By symmetry and \eqref{product-in}, for any $T>0$,
+\begin{multline}
+ \E\left[\sup_{0\leq u<t\leq T}\frac{|D_1(t)-D_1(u)|^2}{t-u}\right]
+ \leq\E\int_0^T|v_1(t)|^2\,dt
+ =\E\int_0^T\frac1N\sum_{i=1}^N|v_i(t)|^2\,dt\\
+ \leq 2T\E H_N(0)
+ =T\left(\int_\D|v|^2 f_0\,dx\,dv+
+ \frac{N-1}N\int_{(\T^\dd)^2}G(x-y)\rho_0(x)\rho_0(y)\,dx\,dy\right).
+\end{multline}
+In particular, the laws of $D_1$ are tight in $C([0,T];\R^2)$. If
+$(D_1(t),D_2(t))\Rightarrow(Z,Z)$ along a subsequence for some $t>0$,
+then, by conservation of momentum and uniform integrability,
+\begin{equation}
+ \E\left|D_1(t)-\frac tN\sum_{i=1}^N\piv v_i(0)\right|
+ =\E\left|\frac1N\sum_{i=1}^N(D_1(t)-D_i(t))\right|
+ \leq\frac{N-1}N\E|D_1(t)-D_2(t)|\longrightarrow0 .
+\end{equation}
+By the law of large numbers, $Z=t\int_\D\piv v f_0\,dx\,dv$ a.s.
+This argument uses the displacements in $\R^2$. It leaves open the
+possibility of failure of chaos at a fixed time for data of finite
+kinetic energy.
+
+\subsection{An upper bound in total variation}
+For comparison, suppose $f_0$ has finite absolute entropy and finite
+kinetic and potential energies. Let $\gamma$ denote the product of
+Lebesgue measure on $\T^\dd$ with the standard Gaussian on $\R^\dd$.
+For every fixed $k\geq1$, we claim that
+\begin{equation}\label{energy-tv}
+ \sup_{N\geq k,\,t\geq0}\tv(Q_{N,k}(t),\gamma^{\otimes k})<1 .
+\end{equation}
+Indeed, the vector field in \eqref{newton} is divergence free
+off the diagonals, where the flow is global in both directions by
+\eqref{energy} and \eqref{Gder}. If $\Phi_t$ denotes the flow, then
+$Q_N(t)\circ\Phi_t=Q_N(0)$ as densities and $\det D\Phi_t=1$. Thus
+\begin{align}
+ H(Q_N(t)\mid\gamma^{\otimes N})
+ &=\int_{\D^N}Q_N(t)\log Q_N(t)+\frac{N\dd}2\log(2\pi)
+             +\frac12\E\sum_{i=1}^N|v_i(t)|^2\notag\\
+ &\leq\int_{\D^N} f_0^{\otimes N}\log f_0^{\otimes N}
+          +\frac{N\dd}2\log(2\pi)+N\E H_N(0)\notag\\
+ &\leq N\left(\int_\D f_0|\log f_0|+\frac\dd2\log(2\pi)
+                    +\sup_{M\geq1}\E H_M(0)\right)\eqqcolon NC(f_0) .
+\end{align}
+Write $N=ak+b$, $0\leq b<k$, and suppress $t$. By symmetry,
+\begin{multline}
+ H(Q_N\mid\gamma^{\otimes N})-aH(Q_{N,k}\mid\gamma^{\otimes k})
+                      -H(Q_{N,b}\mid\gamma^{\otimes b})\\
+ =\int_{\D^N}\log\left(\frac{dQ_N}{d(Q_{N,k}^{\otimes a}\otimes Q_{N,b})}\right)dQ_N
+ =H(Q_N\mid Q_{N,k}^{\otimes a}\otimes Q_{N,b})\geq0 ,
+\end{multline}
+where the last block is omitted if $b=0$. In particular,
+\begin{equation}
+ H(Q_{N,k}\mid\gamma^{\otimes k})
+ \leq\frac{N}{\lfloor N/k\rfloor} C(f_0)\leq2kC(f_0) .
+\end{equation}
+Finally, for densities $p,q$ of $P,Q$, respectively, with
+$H(P\mid Q)<\infty$, Jensen's inequality and Cauchy--Schwarz give
+\begin{align}
+ \int\sqrt{pq}
+ &=\int p\exp\left(\frac12\log(q/p)\right)
+          \geq\exp\left(-\frac12 H(P\mid Q)\right),\notag\\
+ \tv(P,Q)^2
+ &=\frac14\left(\int|\sqrt p-\sqrt q|(\sqrt p+\sqrt q)\right)^2\notag\\
+ &\leq\frac14\int(\sqrt p-\sqrt q)^2\int(\sqrt p+\sqrt q)^2
+ =1-\left(\int\sqrt{pq}\right)^2\leq1-e^{-H(P\mid Q)} .
+\end{align}
+Applying this estimate to $Q_{N,k}(t)$ and $\gamma^{\otimes k}$ proves
+\eqref{energy-tv} with upper bound $(1-e^{-2kC(f_0)})^{1/2}$. The
+dependence on $f_0$ is important here, since in \eqref{near-tv} the
+datum is allowed to depend on $\eps$.
+\appendix
+\section{Global solution of the Vlasov equation}\label{sec:global}
+
+We prove here the existence assertion for the initial data \eqref{initial}.
+It is important that we be able to choose the variance of the Gaussian
+before prescribing the measure $\nu_0$. In particular, we make no assumption
+on the moments of this measure. Given $j\in\Z^\dd$ and $R>0$, let
+$\D_j(R)=\T^\dd\times\{v\in\R^\dd:|v-j|\leq R\}$.
+
+\begin{proposition}\label{global}
+Let $w>0$, $1/2\leq\beta\leq1$ and $\nu_0$ be any positive measure of
+mass $1-\beta$ on $\R^\dd$. Consider $f_0$ given by \eqref{initial} without
+the restriction $1-\beta\leq\kappa_0$. For $a\geq a_0(\dd,\ssm,w)$,
+there exists a global classical solution of \eqref{vlasov} with this
+initial datum.
+The spatial density and force belong to $C^1([0,\infty);C^\infty(\T^\dd))$
+and are real analytic in space. For any $T,R<\infty$ and integer $l\geq0$,
+\begin{equation}\label{envelope}
+ \sum_{j\in\Z^\dd}\sup_{0\leq t\leq T}
+ \left(\|f_t\|_{C^l(\D_j(R))}+
+ \|\partial_t f_t\|_{C^l(\D_j(R))}\right)<\infty .
+\end{equation}
+Moreover, with $c>0$ depending only on $\dd,\ssm,w$,
+\begin{equation}\label{first-mode}
+ |\wh\rho_t(\er)|\leq\beta e^{-w^2}-c\min((at)^2,1)\qquad(t\geq0).
+\end{equation}
+\end{proposition}
+
+\subsection{Reduction to a system of integral equations}
+We first record that, by Poisson summation in \eqref{kernel} followed by
+the change of variables $r=\pi^2|k|^2/u$, for $k\in\Z^\dd\setminus\{0\}$,
+\begin{multline}
+ \wh{\mathsf g}_{\ssm}(k)
+ =\frac{\pi^{\dd/2}}{\ssm\Gamma(\ssm/2)}
+ \int_0^\infty u^{(\ssm-\dd)/2-1}e^{-\pi^2|k|^2/u}\,du\\
+ =\frac{\pi^{\ssm-\dd/2}|k|^{\ssm-\dd}}{\ssm\Gamma(\ssm/2)}
+ \int_0^\infty r^{(\dd-\ssm)/2-1}e^{-r}\,dr
+ =\frac{\pi^{\ssm-\dd/2}\Gamma((\dd-\ssm)/2)}
+ {\ssm\Gamma(\ssm/2)}|k|^{\ssm-\dd}.
+\end{multline}
+In particular,
+\begin{equation}\label{force-symbol}
+ K_k\coloneqq\wh{\mathsf K}_{\ssm}(k)=-2\pi\ii k\,\wh{\mathsf g}_{\ssm}(k),
+ \qquad |K_k|\lesssim_{\dd,\ssm}|k|^\sigma\quad(k\neq0),
+ \qquad K_0=0.
+\end{equation}
+To take advantage of the freedom in the choice of $a$, we set
+\begin{equation}
+ g(t,x,v)\coloneqq a^\dd f(t/a,x,av),\qquad \kappa\coloneqq a^{-2}.
+\end{equation}
+Then $\int g(t,x,v)\,dv=\rho_{t/a}(x)$ and
+\begin{equation}\label{scaled}
+ \partial_t g+v\cdot\nabla_x g+\kappa E\cdot\nabla_v g=0,\qquad
+ E(t,\cdot)=\K*\int g(t,\cdot,v)\,dv=F_{t/a}.
+\end{equation}
+Writing $G^0_k(\eta)=\wh{g(0)}(k,\eta)$, we have, by \eqref{initial},
+\begin{equation}\label{initialhat}
+ G_k^0(\eta)=e^{-2\pi^2|\eta|^2}
+ \begin{cases}
+ \displaystyle\beta+\int_{\R^\dd} e^{-2\pi\ii\eta\cdot u/a}\,d\nu_0(u)& k=0,\\
+ \beta e^{-w^2 n^2}& k=n\er,\ n\ne0,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Thus, although $G_0^0$ need not even be differentiable, we have
+\begin{equation}\label{initial-decay}
+ |G_k^0(\eta)|\leq e^{-c_w(|k|^2+|\eta|^2)},\qquad
+ c_w=\min(2\pi^2,w^2/|\er|^2),
+\end{equation}
+uniformly in $a,\beta,\nu_0$.
+
+Formally, in the coordinates of the free transport, we let
+\begin{align}
+ h(t,y,v)&\coloneqq g(t,y+tv,v),\qquad
+ H_k(t,\eta)\coloneqq\wh h(t,k,\eta)=\wh g(t,k,\eta-tk),\\
+ r_k(t)&\coloneqq\wh g(t,k,0)=H_k(t,tk)\qquad(k\neq0).
+\end{align}
+By the chain rule,
+\begin{equation}\label{free-coordinates}
+ \partial_t h=-\kappa E(t,y+tv)\cdot(\nabla_v-t\nabla_y)h .
+\end{equation}
+Taking the Fourier transform and using $E(t,x)=\sum_{l\ne0}K_l r_l(t)e^{2\pi\ii l\cdot x}$,
+we find
+\begin{multline}
+ \partial_t H_k(t,\eta)
+ =-2\pi\ii\kappa\sum_{l\ne0} r_l(t)K_l\cdot
+ \big(\eta-tl-t(k-l)\big) H_{k-l}(t,\eta-tl)\\
+ =-2\pi\ii\kappa\sum_{l\ne0}(\eta-tk)\cdot K_l\,r_l(t)H_{k-l}(t,\eta-tl).
+\end{multline}
+Accordingly, we solve for the pair $(H,r)$ the system
+\begin{align}
+ H_k(t,\eta)&=G_k^0(\eta)+\kappa\cB_k(r,H)(t,\eta),\label{fourier-eq}\\
+ r_k(t)&=G_k^0(kt)+\kappa\cB_k(r,H)(t,kt)\qquad(k\ne0),\label{density-eq}
+\end{align}
+where
+\begin{equation}\label{bilinear}
+ \cB_k(r,H)(t,\eta)\coloneqq-2\pi\ii\sum_{l\ne0}\int_0^t
+ (\eta-uk)\cdot K_l\,r_l(u)H_{k-l}(u,\eta-ul)\,du .
+\end{equation}
+Keeping the second equation, which at first sight is redundant, allows us
+to estimate the restriction to $\eta=kt$ in a stronger norm. Observe in
+particular the factor $k(t-u)$ in \eqref{bilinear} upon making this restriction.
+
+\subsection{The bilinear estimate}
+Set
+\begin{equation}
+ L(k,\eta)=|k|+|\eta|,\qquad P(k,\eta)=1+L(k,\eta),\qquad
+ \lambda(t)=1+(1+t)^{-1/2},\qquad b=\dd+6.
+\end{equation}
+For $\theta\in\{1,1/2\}$, we define the norms
+\begin{align}
+ \|H\|_{X_\theta}
+ &\coloneqq\sup_{t\geq0,\,k,\eta}P(k,\eta)^b e^{\theta\lambda(t)L(k,\eta)}|H_k(t,\eta)|,\\
+ \|r\|_{Y_\theta}
+ &\coloneqq\sup_{t\geq0,\,k\ne0}|k|^\sigma(1+t)^3
+ P(k,kt)^b e^{\theta\lambda(t)L(k,kt)}|r_k(t)|.
+\end{align}
+We denote by $X_\theta$, $Y_\theta$ the corresponding Banach spaces of
+continuous functions with finite norm. Letting $\mathcal R H=(H_k(t,kt))_{k\ne0}$,
+we claim that
+\begin{equation}\label{bilinear-est}
+ \|\cB(r,H)\|_{X_\theta}
+ +\|\mathcal R\cB(r,H)\|_{Y_\theta}
+ \leq C\|r\|_{Y_\theta}\|H\|_{X_\theta},
+\end{equation}
+where $C$ depends only on $\dd,\ssm$.
+
+By homogeneity, we may assume $\|r\|_{Y_\theta}=\|H\|_{X_\theta}=1$.
+Abbreviating $L=L(k,\eta)$, $P=P(k,\eta)$, $P_1=P(l,ul)$ and
+$P_2=P(k-l,\eta-ul)$, we have $L\leq P_1+P_2-2$. Hence, for $0\leq u\leq t$,
+by \eqref{force-symbol},
+\begin{multline}\label{pointwise-weight}
+ P^b e^{\theta\lambda(t)L}|K_l r_l(u)H_{k-l}(u,\eta-ul)|
+ \lesssim\frac{P^b}{P_1^b P_2^b}
+ \frac{e^{\theta\lambda(t)L-\theta\lambda(u)(P_1+P_2-2)}}{(1+u)^3}\\
+ \lesssim\frac{e^{-\theta(\lambda(u)-\lambda(t))L}}{(1+u)^3}
+ \left(\frac1{P_1^b}+\frac1{P_2^b}\right).
+\end{multline}
+The sum of the last two terms satisfies
+\begin{equation}\label{lattice-majorant}
+ \Sigma(k,\eta,u)\coloneqq\sum_{l\ne0}(P_1^{-b}+P_2^{-b})
+ \leq\sum_{l\ne0}\big((1+|l|)^{-b}+(1+|k-l|)^{-b}\big)
+ \leq 2\sum_{l\in\Z^\dd}(1+|l|)^{-b}<\infty.
+\end{equation}
+In particular the series in \eqref{bilinear} converges locally uniformly.
+Using $|\eta-uk|\leq(1+u)L$ and $-\lambda'(u)=\frac12(1+u)^{-3/2}$, we obtain
+\begin{align}
+ P^b e^{\theta\lambda(t)L}|\cB_k(r,H)(t,\eta)|
+ &\lesssim\int_0^t\frac{|\eta-uk|}{(1+u)^3}
+ e^{-\theta(\lambda(u)-\lambda(t))L}\Sigma(k,\eta,u)\,du\notag\\
+ &\lesssim\int_0^t\frac L{(1+u)^2}
+ e^{-\theta(\lambda(u)-\lambda(t))L}\,du\notag\\
+ &\leq\frac2\theta\int_0^t\frac d{du}e^{-\theta(\lambda(u)-\lambda(t))L}\,du
+ =\frac2\theta\big(1-e^{-\theta(\lambda(0)-\lambda(t))L}\big)\leq4 .
+ \label{X-bilinear}
+\end{align}
+
+It remains to estimate $\mathcal R\cB(r,H)$. Given $k\neq0$, write
+$K=|k|$ and $D=K(t-u)$. Since
+\begin{equation}
+ (\lambda(u)-\lambda(t))L(k,kt)
+ =\frac{K(1+t)}2\int_u^t\frac{ds}{(1+s)^{3/2}}
+ \geq\frac D{2\sqrt{1+t}},
+\end{equation}
+it follows from \eqref{pointwise-weight} that
+\begin{multline}\label{trace}
+ |k|^\sigma(1+t)^3P(k,kt)^b e^{\theta\lambda(t)L(k,kt)}
+ |\cB_k(r,H)(t,kt)|\\
+ \lesssim K^\sigma\int_0^t D\left(\frac{1+t}{1+u}\right)^3
+ e^{-cD/\sqrt{1+t}}\Sigma(k,kt,u)\,du \eqqcolon \mathcal J ,
+\end{multline}
+where $c=1/4$. If $t\leq 2$, using \eqref{lattice-majorant} and changing
+variables from $u$ to $D$, we have
+\begin{equation}
+ \mathcal J\lesssim K^{\sigma-1}\int_0^{Kt}D e^{-cD/\sqrt3}\,dD
+ \leq\frac3{c^2}K^{\sigma-1}\lesssim1 .
+\end{equation}
+Suppose then $t>2$. Denote the contributions to $\mathcal J$ of the
+regions $D>t/4$ and $D\leq t/4$ by $\mathcal J_1$ and $\mathcal J_2$,
+respectively. For the former, we use \eqref{lattice-majorant} again, obtaining
+\begin{equation}
+ \mathcal J_1\lesssim K^{\sigma-1}(1+t)^3
+ e^{-ct/(8\sqrt{1+t})}\int_0^\infty D e^{-cD/(2\sqrt{1+t})}\,dD
+ =\frac4{c^2}K^{\sigma-1}(1+t)^4e^{-ct/(8\sqrt{1+t})}\lesssim1 .
+\end{equation}
+For the latter, we use that $u\geq t/2$ and, if $l\neq k$,
+\begin{equation}
+ |kt-lu|=|(k-l)u+k(t-u)|\geq |k-l|u-D
+ \geq\frac{t}2|k-l|-\frac t4\geq\frac t4|k-l|.
+\end{equation}
+Separating out the term $l=k$ in the sum of $P_2^{-b}$, we find
+\begin{equation}
+ \Sigma(k,kt,u)\leq\sum_{l\ne0}\frac1{(|l|t/2)^b}
+ +\frac1{(1+D)^b}+\sum_{l\neq0,k}\frac1{(|k-l|t/4)^b}
+ \lesssim(1+t)^{-b}+(1+D)^{-b}.
+\end{equation}
+Consequently,
+\begin{align}
+ \mathcal J_2
+ &\lesssim K^{\sigma-1}\left(\frac1{(1+t)^b}\int_0^\infty D e^{-cD/\sqrt{1+t}}\,dD
+ +\int_0^\infty\frac{D}{(1+D)^b}\,dD\right)\notag\\
+ &=K^{\sigma-1}\left(\frac{(1+t)^{1-b}}{c^2}
+ +\frac1{(b-1)(b-2)}\right)\lesssim1 .
+\end{align}
+Together with \eqref{X-bilinear}, this completes the proof of \eqref{bilinear-est}.
+
+\subsection{Construction of the solution}
+Let $U=(H,r)$, $\|U\|_\theta=\max(\|H\|_{X_\theta},\|r\|_{Y_\theta})$
+and define
+\begin{equation}
+ \mathcal A G=(G,\mathcal R G),\qquad
+ \mathcal B_*(U,U')=(\cB(r,H'),\mathcal R\cB(r,H')),
+\end{equation}
+where $G$ is independent of $t$ and $U'=(H',r')$. For $k\neq0$,
+$|k|^\sigma(1+t)^3\leq P(k,kt)^4$. Thus, by \eqref{initial-decay},
+\begin{equation}
+ \|\mathcal A G^0\|_1
+ \leq\sup_{L\geq0}(1+L)^{b+4}e^{2L-c_w L^2/2}\eqqcolon C_0<\infty .
+\end{equation}
+For $\|U\|_1,\|U'\|_1\leq2C_0$, setting
+$\Phi(U)=\mathcal A G^0+\kappa\mathcal B_*(U,U)$, \eqref{bilinear-est} yields
+\begin{align}
+ \|\Phi(U)\|_1&\leq C_0+\kappa C\|U\|_1^2\leq C_0(1+4\kappa CC_0),\\
+ \|\Phi(U)-\Phi(U')\|_1
+ &\leq\kappa\|\mathcal B_*(U-U',U)\|_1+\kappa\|\mathcal B_*(U',U-U')\|_1
+ \leq4\kappa CC_0\|U-U'\|_1.
+\end{align}
+Recalling $\kappa=a^{-2}$, we take $a$ sufficiently large depending
+only on $\dd,\ssm,w$ that $4\kappa CC_0\leq1/2$. By the contraction
+mapping theorem we obtain a solution of \eqref{fourier-eq}--\eqref{density-eq}
+satisfying $\|U\|_1\leq2C_0$. In particular, $r=\mathcal R H$.
+
+Let us now check that we have indeed obtained a probability solution of
+\eqref{scaled}. The symmetry $H_{-k}(t,-\eta)=\overline{H_k(t,\eta)}$,
+$r_{-k}(t)=\overline{r_k(t)}$ is preserved by $\Phi$, since
+$K_{-k}=\overline{K_k}$. Hence the field $E(t,x)=\sum_{l\ne0}K_l r_l(t)e^{2\pi\ii l\cdot x}$
+is real. In fact, by the definition of $Y_1$,
+\begin{equation}\label{analytic-force}
+ \sup_{t\geq0}(1+t)^3\sum_{l\ne0}(1+|K_l|)e^{|l|(1+t)}|r_l(t)|
+ \lesssim\|r\|_{Y_1}\sum_{l\ne0}(1+|l|)^{-b}\lesssim C_0 .
+\end{equation}
+Recalling \eqref{pointwise-weight}--\eqref{lattice-majorant} and
+differentiating \eqref{fourier-eq} with respect to the upper limit,
+we have
+\begin{equation}\label{dt-H}
+ P(k,\eta)^b e^{\lambda(t)L(k,\eta)}|\partial_t H_k(t,\eta)|
+ \lesssim\kappa\|r\|_{Y_1}\|H\|_{X_1}
+ \frac{|\eta-tk|}{(1+t)^3}\Sigma(k,\eta,t)
+ \lesssim\kappa C_0^2\frac{L(k,\eta)}{(1+t)^2}.
+\end{equation}
+We can therefore define
+\begin{equation}
+ h(t,y,v)=\sum_{k\in\Z^\dd}\int_{\R^\dd}
+ H_k(t,\eta)e^{2\pi\ii(k\cdot y+\eta\cdot v)}\,d\eta
+\end{equation}
+and take a time derivative and arbitrarily many phase derivatives under
+the sum and integral. Inverting \eqref{fourier-eq} after time differentiation
+and making the change of variables $(k,\eta)\mapsto(k-l,\eta-tl)$, we obtain
+\begin{multline}
+ \partial_t h(t,y,v)=-2\pi\ii\kappa
+ \sum_{l\ne0}K_l r_l(t)e^{2\pi\ii l\cdot(y+tv)}
+ \cdot\sum_k\int_{\R^\dd}(\eta-tk)H_k(t,\eta)e^{2\pi\ii(k\cdot y+\eta\cdot v)}\,d\eta\\
+ =-\kappa E(t,y+tv)\cdot(\nabla_v-t\nabla_y)h(t,y,v).
+\end{multline}
+The vector field in this transport equation is Lipschitz on bounded
+time intervals by \eqref{analytic-force}, with
+\begin{equation}
+ \operatorname{div}_{y,v}\big(-t\kappa E(t,y+tv),\kappa E(t,y+tv)\big)
+ =-t\kappa\operatorname{div} E(t,y+tv)+t\kappa\operatorname{div} E(t,y+tv)=0.
+\end{equation}
+It follows by the method of characteristics that $h$ is the composition of
+$g(0)$ with a volume-preserving map, hence is nonnegative of integral one.
+In particular, its Fourier transform is continuous in $\eta$ and agrees
+everywhere with $H_k(t,\eta)$. Setting $g(t,x,v)=h(t,x-tv,v)$ gives
+\begin{equation}
+ \int_{\D}e^{-2\pi\ii k\cdot x}g(t,x,v)\,dx\,dv
+ =\int_{\D}e^{-2\pi\ii k\cdot(y+tv)}h(t,y,v)\,dy\,dv
+ =H_k(t,tk)=r_k(t)\quad(k\neq0).
+\end{equation}
+This proves self-consistency and, by \eqref{analytic-force}, spatial
+analyticity of both the density and the force.
+
+To see \eqref{first-mode}, for $0\leq t\leq1$ we estimate directly
+\begin{multline}
+ |\cB_{\er}(r,H)(t,t\er)|
+ \leq 2\pi|\er|\int_0^t(t-u)
+ \sum_{l\ne0}|K_l r_l(u)H_{\er-l}(u,t\er-ul)|\,du\\
+ \lesssim C_0^2\int_0^t(t-u)(1+u)^{-3}\,du\lesssim C_0^2t^2 .
+\end{multline}
+For $t\geq1$, \eqref{bilinear-est} gives the bound $CC_0^2$ up to a
+constant. Using \eqref{initialhat}, \eqref{density-eq} and
+$1-e^{-cx}\geq(1-e^{-c})\min(x,1)$ for $x,c\geq0$, we conclude
+\begin{align}
+ |r_{\er}(t)|
+ &\leq\beta e^{-w^2}e^{-2\pi^2|\er|^2t^2}+C_w\kappa\min(t^2,1)\notag\\
+ &\leq\beta e^{-w^2}
+ -\left(\tfrac12 e^{-w^2}(1-e^{-2\pi^2|\er|^2})-C_w a^{-2}\right)\min(t^2,1).
+\end{align}
+Increasing $a_0$ and recalling $\wh\rho_t(\er)=r_{\er}(at)$ gives the claim.
+
+\subsection{Differentiability in time}
+There is a small point here due to the absence of any velocity moment
+assumption. In differentiating $r_k(t)=H_k(t,tk)$ we would appear to need
+a velocity moment to differentiate in the second argument of $H_k$.
+We instead use the equation satisfied by the time translates of $g$.
+This reduces matters to a differentiation at time zero, where the part
+of the datum having a heavy tail is independent of $x$.
+
+For $0<h\leq1/8$, with $h$ now denoting a time increment, let
+\begin{equation}
+ H^h_k(t,\eta)=H_k(t+h,\eta+hk),\qquad
+ r^h_k(t)=r_k(t+h),\qquad G^h_k(\eta)=H_k(h,\eta+hk).
+\end{equation}
+Subtracting \eqref{fourier-eq} at times $t+h$ and $h$ gives
+\begin{align}
+ H_k^h(t,\eta)-G_k^h(\eta)
+ &=-2\pi\ii\kappa\sum_{l\neq0}\int_h^{t+h}
+ (\eta+hk-uk)\cdot K_l\,r_l(u)H_{k-l}(u,\eta+hk-ul)\,du\notag\\
+ &=-2\pi\ii\kappa\sum_{l\neq0}\int_0^t
+ (\eta-uk)\cdot K_l\,r_l^h(u)
+ H_{k-l}(u+h,\eta-ul+h(k-l))\,du\notag\\
+ &=\kappa\cB_k(r^h,H^h)(t,\eta).
+\end{align}
+Since $H^h_k(t,tk)=r_k(t+h)$ for $k\neq0$, we obtain
+\begin{equation}\label{shift-eq}
+ U^h=\mathcal A G^h+\kappa\mathcal B_*(U^h,U^h),\qquad U^h=(H^h,r^h).
+\end{equation}
+We estimate the translates in the weaker norm corresponding to $\theta=1/2$.
+Indeed,
+\begin{align}
+ L(k,\eta+hk)&\geq |\eta|+(1-h)|k|\geq(1-h)L(k,\eta),\\
+ \lambda(t+h)L(k,\eta+hk)&\geq \frac{1-h}{\sqrt{1+h}}\lambda(t)L(k,\eta)
+ \geq \tfrac12\lambda(t)L(k,\eta).
+\end{align}
+Consequently, using also $P(k,\eta+hk)\geq(1-h)P(k,\eta)$, we have
+\begin{equation}\label{translation-norm}
+ \|H^h\|_{X_{1/2}}\leq(1-h)^{-b}\|H\|_{X_1},
+ \qquad \|r^h\|_{Y_{1/2}}\leq\|r\|_{Y_1}.
+\end{equation}
+
+We claim that
+\begin{equation}\label{in-diff}
+ \lim_{h\downarrow0}\left\|\frac{G^h-G^0}h-G'\right\|_{\rm in}=0,\qquad
+ \|G\|_{\rm in}\coloneqq\sup_{k,\eta}e^{3L(k,\eta)/2}P(k,\eta)^b|G_k(\eta)|,
+\end{equation}
+where
+\begin{equation}
+ G'_k(\eta)=k\cdot\nabla_\eta G_k^0(\eta)
+ -2\pi\ii\kappa\sum_{l\ne0}\eta\cdot K_l\,G_l^0(0)G_{k-l}^0(\eta),
+\end{equation}
+with the first term defined to be zero at $k=0$. To prove this claim,
+we write
+\begin{equation}
+ \frac{G^h_k(\eta)-G^0_k(\eta)}h
+ =\frac{G^0_k(\eta+hk)-G_k^0(\eta)}h+
+ \frac1h\int_0^h\partial_t H_k(u,\eta+hk)\,du .
+\end{equation}
+The first quotient vanishes identically if $k=0$. Otherwise, Taylor's
+formula and \eqref{initialhat} give, writing $L=L(k,\eta)$,
+\begin{multline}
+ \left|\frac{G_k^0(\eta+hk)-G_k^0(\eta)}h-k\cdot\nabla_\eta G_k^0(\eta)\right|
+ \leq h|k|^2\sup_{0\leq u\leq h}|\nabla_\eta^2G_k^0(\eta+uk)|\\
+ \lesssim_w h|k|^2\sup_{0\leq u\leq h} e^{-c_w(|k|^2+|\eta+uk|^2)/2}
+ \lesssim_w hL^2 e^{-c_w L^2/8}.
+\end{multline}
+For the integral, $\lambda(u)(1-h)\geq(1+\sqrt{8/9})7/8>3/2$
+if $0\leq u\leq h$. Hence by \eqref{dt-H}, for some $c>0$,
+\begin{equation}
+ e^{3L/2}(1+L)^b|\partial_t H_k(u,\eta+hk)|
+ \lesssim_b \kappa C_0^2 L e^{3L/2-\lambda(u)L(k,\eta+hk)}
+ \lesssim_b\kappa C_0^2 L e^{-cL}.
+\end{equation}
+By continuity of $\partial_t H_k$, the integral divided by $h$ converges
+to $\partial_t H_k(0,\eta)$ uniformly for $L\leq R$, for each fixed $R$.
+The preceding estimate bounds the error in the weighted norm on $L>R$
+by $C\sup_{L>R}Le^{-cL}=o_{R\to\infty}(1)$. This proves \eqref{in-diff}.
+
+To conclude, note that
+\begin{equation}
+ \|\mathcal A G\|_{1/2}\leq
+ \sup_{L\geq0}\big((1+L)^4 e^{-L/2}\big)\|G\|_{\rm in}
+ \lesssim\|G\|_{\rm in}.
+\end{equation}
+Setting $B_h V=\kappa(\mathcal B_*(V,U^h)+\mathcal B_*(U,V))$, we obtain
+from \eqref{shift-eq}, \eqref{bilinear-est} and \eqref{translation-norm},
+\begin{align}
+ (1-B_h)(U^h-U)&=\mathcal A(G^h-G^0),\\
+ \|B_h\|_{X_{1/2}\times Y_{1/2}\to X_{1/2}\times Y_{1/2}}
+ &\leq\kappa C(\|U^h\|_{1/2}+\|U\|_{1/2})\leq C_b\kappa C_0\leq\tfrac12 ,
+\end{align}
+increasing $a_0$ once more if necessary. Thus, by \eqref{in-diff},
+\begin{equation}
+ \|U^h-U\|_{1/2}\leq2\|\mathcal A(G^h-G^0)\|_{1/2}=O(h).
+\end{equation}
+Letting $U'=(1-B_0)^{-1}\mathcal A G'$, we arrive at
+\begin{multline}
+ \left\|\frac{U^h-U}h-U'\right\|_{1/2}
+ \leq2\left\|\mathcal A\left(\frac{G^h-G^0}h-G'\right)\right\|_{1/2}
+ +2\|(B_h-B_0)U'\|_{1/2}\\
+ \lesssim\left\|\frac{G^h-G^0}h-G'\right\|_{\rm in}
+ +\kappa\|U'\|_{1/2}\|U^h-U\|_{1/2}\xrightarrow[h\downarrow0]{}0.
+\end{multline}
+In particular, denoting by $r'$ the second component of $U'$, we have
+for every integer $j\geq0$,
+\begin{multline}
+ \sup_{t\geq0}\sum_{k\ne0}\la k\ra^j(1+|K_k|)
+ \left|\frac{r_k(t+h)-r_k(t)}h-r_k'(t)\right|\\
+ \lesssim\sum_{k\ne0}\la k\ra^j e^{-|k|/2}
+ \left\|\frac{U^h-U}h-U'\right\|_{1/2}=o_{h\downarrow0}(1).
+\end{multline}
+Since $r'_k$ is continuous, the backward quotients at positive times
+have the same limit. This proves the asserted continuous time
+differentiability of $\rho$ and $F$.
+
+\subsection{Velocity localization}
+It remains to prove \eqref{envelope}. We return to the original variables
+and denote by $\Phi_{t,u}=(X_{t,u},V_{t,u})$ the flow from time $u$ to
+time $t$ associated to $(v,F_t(x))$. Writing
+$Q_T=\int_0^T\|F_t\|_\infty\,dt$, we have
+\begin{equation}
+ |V_{t,u}(x,v)-v|\leq Q_T,\qquad
+ \partial_t D\Phi_{t,u}=
+ \begin{pmatrix}0&\mathrm{Id}\\\nabla F_t(X_{t,u})&0\end{pmatrix}D\Phi_{t,u}.
+\end{equation}
+For $m\geq2$, the chain rule gives
+\begin{equation}
+ \left\|\partial_t D^m\Phi_{t,u}-
+ \begin{pmatrix}0&\mathrm{Id}\\\nabla F_t(X_{t,u})&0\end{pmatrix}D^m\Phi_{t,u}
+ \right\|_\infty
+ \lesssim_m\sum_{j=2}^m\|\nabla^j F_t\|_\infty
+ \sum_{\substack{m_1+\cdots+m_j=m\\m_i\geq1}}
+ \prod_{i=1}^j\|D^{m_i}\Phi_{t,u}\|_\infty .
+\end{equation}
+Here $D$ denotes differentiation in $(x,v)$. As $m_i<m$ in the right-hand
+side, Gr\"onwall's lemma and induction give
+$\sup_{t,u\in[0,T]}\|D^m\Phi_{t,u}\|_\infty\leq C_{m,T}$ for every $m\geq1$.
+In particular,
+\begin{equation}\label{compose}
+ \sup_{t,u\in[0,T]}\|p\circ\Phi_{t,u}\|_{C^l(\D_j(R))}
+ \lesssim_{l,T}\|p\|_{C^l(\D_j(R+Q_T))}.
+\end{equation}
+Applying this with $p=f_0$ and using \eqref{gauss}, we obtain
+\begin{align}
+ \sum_j\sup_{t\leq T}\|f_t\|_{C^l(\D_j(R))}
+ &\lesssim_{l,T}\sum_j\|f_0\|_{C^l(\D_j(R+Q_T))}\notag\\
+ &\lesssim_{l,T,R,a,w}\int_{\R^\dd}\sum_j
+ e^{-c_a|j-z|^2}\,d(\delta_0+\nu_0)(z)
+ \lesssim_{l,T,R,a,w}1,\label{phase-sum}
+\end{align}
+where we have used $|v-z|^2\geq\frac12|j-z|^2-(R+Q_T)^2$ for
+$|v-j|\leq R+Q_T$ and uniform boundedness of the periodized Gaussian.
+
+For $D_t=\partial_t f_t$, direct use of the equation at positive times
+would introduce a factor $v$ for which \eqref{phase-sum} does not suffice.
+Instead, differentiating the equation in time on compact velocity sets, we have
+\begin{align}
+ (\partial_t+v\cdot\nabla_x+F_t\cdot\nabla_v)D_t
+ &=-\partial_tF_t\cdot\nabla_v f_t,\\
+ D_0&=-\beta(v\cdot\er)B_w'(\er\cdot x)\Gamma_a(v)-F_0\cdot\nabla_v f_0 .
+\end{align}
+Since $v$ multiplies only the centered Gaussian in the last line,
+$\sum_j\|D_0\|_{C^l(\D_j(R))}<\infty$ for every $R,l$. Integrating along
+the characteristics and applying \eqref{compose} again yields, with $R'=R+Q_T$,
+\begin{align}
+ D_t&=D_0\circ\Phi_{0,t}
+      -\int_0^t(\partial_u F_u\cdot\nabla_v f_u)\circ\Phi_{u,t}\,du ,\\
+ \sum_j\sup_{t\leq T}\|D_t\|_{C^l(\D_j(R))}
+ &\lesssim_{l,T}\sum_j\|D_0\|_{C^l(\D_j(R'))}\notag\\
+ &\quad+\int_0^T\|\partial_u F_u\|_{C^l}\,du
+ \sum_j\sup_{u\leq T}\|f_u\|_{C^{l+1}(\D_j(R'))}<\infty.
+\end{align}
+This completes the proof of Proposition~\ref{global}.
+
+Finally we check the interpretation of the force by spherical exclusions.
+Using the evenness of $\g$ and integrating by parts on the complement of
+$B(0,\eta)$, $0<\eta<1/4$, gives
+\begin{multline}
+ \int_{|y|_{\T^\dd}>\eta}\K(y)\rho(x-y)\,dy
+ =-\int_{|y|_{\T^\dd}>\eta}\g(y)\nabla\rho(x-y)\,dy\\
+ +\int_{|y|=\eta}\frac y{|y|}\g(y)\big(\rho(x-y)-\rho(x)\big)\,dS(y).
+\end{multline}
+Recalling $\dd-\ssm=1-\sigma$ and $F=-\g*\nabla\rho$, we conclude
+\begin{multline}\label{excl}
+ \left\|F-\int_{|y|_{\T^\dd}>\eta}\K(y)\rho(\cdot-y)\,dy\right\|_\infty
+ \leq\|\nabla\rho\|_\infty
+ \left(\int_{|y|\leq\eta}|\g(y)|\,dy+
+ \eta\int_{|y|=\eta}|\g(y)|\,dS(y)\right)\\
+ \lesssim\|\nabla\rho\|_\infty\left(\int_0^\eta r^{-\sigma}\,dr+\eta^{1-\sigma}\right)
+ \lesssim_{\dd,\ssm}\eta^{1-\sigma}\|\nabla\rho\|_\infty .
+\end{multline}
+The convergence is uniform on bounded time intervals.
+\section{Uniqueness for the Vlasov equation}\label{sec:uniq}
+
+We prove uniqueness without imposing the spatial symmetries of
+\eqref{initial} on the competing solution. More precisely, we consider
+a narrowly continuous family
+$g_t\in\cP(\D)$ whose distributional force
+$E=-\g*\nabla_x\int g\,dv$ has a measurable representative with
+\begin{equation}\label{lip}
+ \int_0^T\left(\|E_t\|_\infty+\Lip(E_t)\right)dt<\infty ,
+\end{equation}
+using the spatially continuous representative in the identity
+\begin{equation}\label{weak}
+ \int\varphi(t)\,dg_t-\int\varphi(0)\,dg_0
+ =\int_0^t\int(\partial_u\varphi+v\cdot\nabla_x\varphi+E_u\cdot\nabla_v\varphi)
+ \,dg_u\,du
+\end{equation}
+for smooth tests of compact velocity support. The integral in $v$ for
+a measure denotes its spatial marginal.
+
+\begin{proposition}\label{uniq}
+Let $f$ be a classical probability solution of \eqref{vlasov} on $[0,T]$
+with smooth spatial field continuous in time, and suppose
+\begin{equation}\label{refenv}
+ \sum_{j\in\Z^\dd}\sup_{t\leq T}\|f_t\|_{C^4(\D_j(R))}<\infty
+ \qquad\text{for all }R<\infty.
+\end{equation}
+Then every solution of \eqref{lip}--\eqref{weak} with $g_0=f_0$ equals
+$f$ on $[0,T]$.
+\end{proposition}
+
+In particular Proposition~\ref{global} supplies the hypotheses. In the proof
+we only need $K_0=0$ and $|K_k|\lesssim |k|^\sigma$ with $0\leq\sigma<1$.
+One has to recover nearly one derivative of the spatial density. We gain
+half a derivative on the solution of a transport equation and allow a loss
+of half a derivative on its source.
+
+\subsection{A transport estimate}
+On $I=[a,b]\subset[0,T]$ use the notation
+\begin{equation}
+ X(u)=\|u\|_{L^\infty(I;L^2)},\qquad
+ Y(u)=\|u\|_{L^2(I;H^{1/2}_x H^{-3/2}_v)} .
+\end{equation}
+In particular,
+\begin{equation}
+ Y(u)^2=\int_I\sum_{k\in\Z^\dd}\int_{\R^\dd}
+ \la k\ra\la\eta\ra^{-3}|\wh u(t,k,\eta)|^2\,d\eta\,dt .
+\end{equation}
+
+\begin{lemma}\label{transport}
+Suppose $E$ satisfies \eqref{lip}, $u$ has zero initial trace at $a$,
+is uniformly Lipschitz in $(x,v)$ with compact velocity support, and
+\begin{equation}
+ (\partial_t+v\cdot\nabla_x+E\cdot\nabla_v)u=S+G,\qquad
+ S,G\in L^1(I;L^2).
+\end{equation}
+Then
+\begin{equation}\label{estimate}
+ X(u)+Y(u)\leq C\left(
+ \|S\|_{L^2(I;H^{-1/2}_x H^{3/2}_v)}+\|G\|_{L^1(I;L^2)}\right),
+\end{equation}
+where $C$ depends only on $\dd,T,\int_0^T\Lip(E_t)\,dt$. In particular
+$C$ is independent of the velocity support of $u$.
+\end{lemma}
+
+\begin{proof}
+Denote the two norms on the right by $B,D$, respectively, and suppose $B<\infty$.
+Since $\partial_t u\in L^1(I;L^2)$,
+we may use the absolutely continuous representative in time. By the
+divergence-free property of the transport field and duality, for $t\in I$,
+\begin{multline}\label{Xbound}
+ \|u(t)\|_2^2=2\Re\int_a^t\la S+G,u\ra\,ds\\
+ \leq 2\int_a^t\left(\|S\|_{H^{-1/2}_xH^{3/2}_v}
+ \|u\|_{H^{1/2}_xH^{-3/2}_v}+\|G\|_2\|u\|_2\right)\,ds
+ \leq2B Y(u)+2D X(u).
+\end{multline}
+To estimate $Y(u)$, we choose $\chi\in C_c^\infty(\R^\dd)$ radial, between zero and one, equal to
+one on the unit ball and zero outside the ball of radius two. Let $M$ be
+the self-adjoint Fourier multiplier with symbol
+\begin{equation}
+ m(k,\eta)=\frac{k}{|k|}\cdot\frac{\eta}{\la\eta\ra}\chi(\eta/|k|)
+ \quad(k\ne0),\qquad m(0,\eta)=0.
+\end{equation}
+For $k\neq0$, direct computation gives
+\begin{multline}
+ k\cdot\nabla_\eta m(k,\eta)
+ =\frac{|k|}{\la\eta\ra^3}
+ \left(1+|\eta|^2-\frac{|k\cdot\eta|^2}{|k|^2}\right)\chi(\eta/|k|)
+ +\frac{k\cdot\eta}{|k|\la\eta\ra}\frac k{|k|}\cdot\nabla\chi(\eta/|k|)\\
+ \geq\frac{|k|}{\la\eta\ra^3}\ind_{\{|\eta|\leq|k|\}}-\|\nabla\chi\|_\infty .
+\end{multline}
+As $\la k\ra-|k|\leq1$ and $\la k\ra\la\eta\ra^{-3}\leq1$ if
+$|\eta|\geq|k|$, we obtain, including $k=0$,
+\begin{equation}\label{positive}
+ k\cdot\nabla_\eta m(k,\eta)\geq\la k\ra\la\eta\ra^{-3}-C .
+\end{equation}
+
+The purpose of the cutoff in $m$ is to allow us to commute the multiplier
+through the force term in the equation. More precisely, we claim that
+for a.e.\ $t$,
+\begin{equation}\label{comm}
+ \|[M,E]\cdot\nabla_v u\|_2\lesssim \Lip(E)\|u\|_2 .
+\end{equation}
+To see this, we take the Fourier transform in $v$ only. For fixed $\eta$,
+denote the resulting spatial multiplier by $M_\eta$. Taking
+$\psi(\xi)=\chi(\xi)-\chi(2\xi)$, we have the decomposition
+\begin{equation}
+ m(k,\eta)=\sum_{H=1,2,4,\ldots}m_{H,\eta}(k/H),\qquad
+ m_{H,\eta}(\xi)=\psi(\xi)\frac{\xi}{|\xi|}\cdot\frac{\eta}{\la\eta\ra}
+ \chi\left(\frac\eta{H|\xi|}\right),
+\end{equation}
+where $m_{H,\eta}$ is extended by zero at $\xi=0$. Indeed the sum of
+$\psi(k/H)$ telescopes to $1-\chi(2k)=1$ for $k\ne0$. Since
+$1/2\leq|\xi|\leq2$ on $\supp\psi$, we have
+\begin{equation}
+ \|\nabla_\xi^j m_{H,\eta}\|_\infty
+ \lesssim_j \ind_{\{|\eta|\leq4H\}}\sum_{l=0}^j(|\eta|/H)^l
+ \lesssim_j \ind_{\{|\eta|\leq4H\}} .
+\end{equation}
+By integration by parts in the inverse Fourier transform, for any integer
+$j\geq0$,
+\begin{equation}
+ (1+|z|)^j|\check m_{H,\eta}(z)|
+ \lesssim_j\sum_{l=0}^j\|\nabla^l m_{H,\eta}\|_1
+ \lesssim_j\ind_{\{|\eta|\leq4H\}} .
+\end{equation}
+Denote by $M_{H,\eta}$ the spatial multiplier with symbol
+$m_{H,\eta}(k/H)$ and by $L_{H,\eta}$ its convolution kernel. By Poisson
+summation, for $H\geq|\eta|/4$,
+\begin{multline}
+ \int_{\T^\dd}|x|_{\T^\dd}|L_{H,\eta}(x)|\,dx
+ =\int_{\T^\dd}|x|_{\T^\dd}
+ \left|\sum_{n\in\Z^\dd}H^\dd\check m_{H,\eta}\big(H(x+n)\big)\right|\,dx\\
+ \leq H^\dd\int_{\R^\dd}|x||\check m_{H,\eta}(Hx)|\,dx
+ \lesssim\frac1H\int_{\R^\dd}\frac{|z|}{(1+|z|)^{\dd+2}}\,dz
+ \lesssim\frac1H .
+\end{multline}
+It follows from Young's inequality that for each component $E_i$ and
+$w\in L^2_x$,
+\begin{multline}
+ \|[M_{H,\eta},E_i]w\|_2
+ =\left\|\int_{\T^\dd}L_{H,\eta}(x-y)(E_i(y)-E_i(x))w(y)\,dy\right\|_{L^2_x}\\
+ \leq\Lip(E)\big\||\cdot|_{\T^\dd}L_{H,\eta}\big\|_1\|w\|_2
+ \lesssim H^{-1}\ind_{\{|\eta|\leq4H\}}\Lip(E)\|w\|_2 .
+\end{multline}
+Summing over dyadic $H$, using that the partial sums of the multipliers
+converge strongly on $L^2_x$ by bounded overlap, we deduce
+\begin{equation}
+ \|[M_\eta,E_i]\|_{L^2_x\to L^2_x}
+ \lesssim\Lip(E)\sum_{\substack{H\ {\rm dyadic}\\H\geq\max(1,|\eta|/4)}}H^{-1}
+ \lesssim\Lip(E)\la\eta\ra^{-1}.
+\end{equation}
+Finally, denoting by $\mathcal F_v$ the partial Fourier transform in $v$,
+we obtain by Plancherel
+\begin{multline}
+ \|[M,E]\cdot\nabla_v u\|_2^2
+ =4\pi^2\int_{\R^\dd}\left\|\sum_{i=1}^\dd
+ \eta_i[M_\eta,E_i]\mathcal F_v u(\cdot,\eta)\right\|_{L^2_x}^2\,d\eta\\
+ \lesssim\Lip(E)^2\int_{\R^\dd}\frac{|\eta|^2}{\la\eta\ra^2}
+ \|\mathcal F_v u(\cdot,\eta)\|_{L^2_x}^2\,d\eta
+ \leq \Lip(E)^2\|u\|_2^2 ,
+\end{multline}
+as desired.
+
+We now differentiate $\la Mu,u\ra$. As $\wh{v\cdot\nabla_x u}=-k\cdot\nabla_\eta\wh u$,
+integration by parts gives
+\begin{equation}
+ -2\Re\la v\cdot\nabla_x u,Mu\ra
+ =\sum_k\int_{\R^\dd}m(k,\eta)k\cdot\nabla_\eta|\wh u(k,\eta)|^2\,d\eta
+ =-\sum_k\int_{\R^\dd}k\cdot\nabla_\eta m(k,\eta)|\wh u(k,\eta)|^2\,d\eta .
+\end{equation}
+One may first truncate the sum, then pass to the limit using
+$v\cdot\nabla_x u\in L^2$ and $|k\cdot\nabla_\eta m|\lesssim\la k\ra$.
+For the force term, using that $M$ commutes with $\nabla_v$ and $E$ is
+independent of $v$, we have
+\begin{equation}
+ -2\Re\la E\cdot\nabla_v u,Mu\ra
+ =-\la M(E\cdot\nabla_v u),u\ra+\la E\cdot\nabla_v Mu,u\ra
+ =-\la[M,E]\cdot\nabla_v u,u\ra .
+\end{equation}
+It follows that
+\begin{equation}\label{multid}
+ \frac d{dt}\la Mu,u\ra+\sum_k\int_{\R^\dd}
+ (k\cdot\nabla_\eta m)|\wh u|^2\,d\eta
+ =-\la[M,E]\cdot\nabla_v u,u\ra+2\Re\la S+G,Mu\ra .
+\end{equation}
+Integrating \eqref{multid} on $I$, using \eqref{positive}, \eqref{comm}
+and $|m|\leq1$, and arguing as in \eqref{Xbound}, we obtain
+\begin{align}
+ Y(u)^2
+ &\leq |\la Mu(b),u(b)\ra|
+ +C\int_I(1+\Lip(E_t))\|u(t)\|_2^2\,dt+2B Y(Mu)+2D X(Mu)\notag\\
+ &\leq C\left(1+T+\int_0^T\Lip(E_t)\,dt\right)X(u)^2+2B Y(u)+2D X(u).
+\end{align}
+Together with \eqref{Xbound}, this gives
+\begin{equation}
+ (X(u)+Y(u))^2\lesssim X(u)^2+Y(u)^2\lesssim B Y(u)+D X(u)
+ \leq(B+D)(X(u)+Y(u)),
+\end{equation}
+which implies \eqref{estimate}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{uniq}}
+We first verify the regularity of the competing solution we will use.
+The field $(v,E_t(x))$ has a unique flow $\Psi_{t,u}$, with
+\begin{equation}
+ \Lip(\Psi_{t,u})\leq\exp\left(T+\int_0^T\Lip(E_t)\,dt\right),\qquad
+ |(\Psi_{t,u})_v(x,v)-v|\leq Q:=\int_0^T\|E_t\|_\infty\,dt .
+\end{equation}
+These estimates follow from the integral equation and hold also for the
+inverse flow. Approximate $E$ by smooth $E^n$ in $L^1_t C^0_x$, with
+uniformly bounded integrals in \eqref{lip}, by convolution in space and
+time after extension by zero. Indeed, with
+$\psi_n,\eta_n$ nonnegative mollifiers in time and space of radii $1/n$
+and $E^n=\psi_n*_t\eta_n*_x E$, we have
+\begin{multline}
+ \|E^n-E\|_{L^1_t C^0_x}\leq
+ \|\eta_n*_x E-E\|_{L^1_t C^0_x}+\|\psi_n*_t E-E\|_{L^1_t C^0_x}\\
+ \leq n^{-1}\int_0^T\Lip(E_t)\,dt+
+ \sup_{|h|\leq1/n}\|E(\cdot-h)-E\|_{L^1(\R;C^0_x)}\xrightarrow[n\to\infty]{}0.
+\end{multline}
+The flow $\Psi^n$ of $(v,E^n)$ satisfies the same bounds as $\Psi$.
+By Gr\"onwall's inequality,
+\begin{equation}
+ \sup_{t,u,x,v}|\Psi^n_{t,u}(x,v)-\Psi_{t,u}(x,v)|
+ \leq \exp\left(T+\int_0^T\Lip(E_t)\,dt\right)\int_0^T\|E_t^n-E_t\|_\infty\,dt .
+\end{equation}
+For $\varphi\in C_c^\infty(\D)$ we use
+$\varphi^n_u=\varphi\circ\Psi^n_{t,u}$ as a test in \eqref{weak}.
+Indeed these functions have uniformly bounded first derivatives in phase
+and a common velocity support bound. Since
+$(\partial_u+v\cdot\nabla_x+E^n_u\cdot\nabla_v)\varphi^n_u=0$, we obtain
+\begin{multline}
+ \left|\int\varphi\,dg_t-\int\varphi\circ\Psi^n_{t,0}\,dg_0\right|
+ =\left|\int_0^t\int(E_u-E^n_u)\cdot\nabla_v\varphi^n_u\,dg_u\,du\right|\\
+ \lesssim\|\nabla\varphi\|_\infty\int_0^t\|E^n_u-E_u\|_\infty\,du
+ \xrightarrow[n\to\infty]{}0 .
+\end{multline}
+Thus $g_t=(\Psi_{t,0})_\# f_0$. By dominated convergence and volume
+preservation for the smooth divergence-free flows, we also have
+\begin{equation}
+ \int_\D\varphi\circ\Psi_{t,u}\,dx\,dv
+ =\lim_{n\to\infty}\int_\D\varphi\circ\Psi^n_{t,u}\,dx\,dv
+ =\int_\D\varphi\,dx\,dv .
+\end{equation}
+In particular $g_t=f_0\circ\Psi_{0,t}$.
+
+Write $U=g-f$, $A=E-F$ and $\rho_U=\int U\,dv$. By \eqref{refenv} and the
+flow bounds, for each $R<\infty$,
+\begin{equation}\label{ulip}
+ \sum_j\sup_{t\leq T}\|U_t\|_{W^{1,\infty}(\D_j(R))}
+ \lesssim\sum_j\sup_{t\leq T}\|f_t\|_{C^1(\D_j(R+Q))}<\infty .
+\end{equation}
+Thus, by \eqref{force-symbol} and \eqref{ulip}, for a.e.\ $t$,
+\begin{multline}
+ \|A_t\|_2=\left(\sum_{k\ne0}|K_k|^2|\wh{\rho_U}(t,k)|^2\right)^{1/2}
+ \lesssim\|\rho_U(t)\|_{H^\sigma_x}
+ \lesssim\int_{\R^\dd}\|U_t(\cdot,v)\|_{H^1_x}\,dv\\
+ \lesssim_\dd\sum_j\sup_{s\leq T}\|U_s\|_{W^{1,\infty}(\D_j(\sqrt{\dd}))}<\infty.
+\end{multline}
+Let $I=[a,b]$ start at a time of agreement.
+Set $Z=\|A\|_{L^2(I;H^{-1/2}_x)}$. Take a smooth partition of unity
+$\chi_j(v)=\chi_0(v-j)$ supported in balls of fixed radius about $j$.
+With $u_j=\chi_j U$, subtraction of the equations gives
+\begin{align}
+ (\partial_t+v\cdot\nabla_x+E\cdot\nabla_v)u_j&=S_j+G_j,\qquad u_j(a)=0,\\
+ S_j&=-\chi_j A\cdot\nabla_v f,\qquad
+ G_j=(E\cdot\nabla_v\chi_j)U .
+\end{align}
+In particular the field in the transport operator is the full competing
+field $E$, while only the difference $A$ occurs in $S_j$.
+
+Let $X_j=X(u_j)$, $Y_j=Y(u_j)$ and let $B_j,D_j$ denote the two right-hand
+norms in \eqref{estimate}. We first estimate $B_j$. We recall that
+multiplication by a $C^1$ function $p$ is bounded on $H^{-1/2}_x$.
+Indeed, interpolating
+\begin{equation}
+ \|p\varphi\|_2\leq\|p\|_\infty\|\varphi\|_2,\qquad
+ \|p\varphi\|_{H^1}\lesssim\|p\|_\infty\|\varphi\|_{H^1}+
+ \|\nabla p\|_\infty\|\varphi\|_2
+\end{equation}
+and using duality gives
+\begin{equation}
+ \|p q\|_{H^{-1/2}}
+ \leq\sup_{\|\varphi\|_{H^{1/2}}\leq1}
+ \|q\|_{H^{-1/2}}\|\overline p\varphi\|_{H^{1/2}}
+ \lesssim\|p\|_{C^1}\|q\|_{H^{-1/2}} .
+\end{equation}
+Using $H^2_v\subset H^{3/2}_v$, Plancherel in $v$ and the preceding
+inequality at each fixed $v$, we obtain
+\begin{align}
+ B_j^2&\lesssim\sum_{|\alpha|\leq2}\int_I\int_{\R^\dd}
+ \|\partial_v^\alpha S_j(t,\cdot,v)\|_{H^{-1/2}_x}^2\,dv\,dt\notag\\
+ &\lesssim\sum_{|\alpha|\leq2}\int_I\int_{\R^\dd}
+ \|A_t\|_{H^{-1/2}_x}^2
+ \|\partial_v^\alpha(\chi_j\nabla_v f_t)(\cdot,v)\|_{C^1_x}^2\,dv\,dt\notag\\
+ &\lesssim_R\sup_{t\leq T}\|f_t\|_{C^4(\D_j(R))}^2
+ \int_I\|A_t\|_{H^{-1/2}_x}^2\,dt\eqqcolon c_j^2 Z^2,\label{Sj}
+\end{align}
+where $R$ is fixed large enough that $\supp\chi_0\subset B(0,R)$.
+By \eqref{refenv}, $\sum_j c_j<\infty$. For $D_j$, writing $l\sim j$
+if $|l-j|\leq2R$ and using the partition of unity, we have
+\begin{multline}
+ D_j=\int_I\left\|(E_t\cdot\nabla_v\chi_j)\sum_{l\sim j}u_l(t)\right\|_2\,dt
+ \leq\int_I\|E_t\|_\infty
+ \sum_{l\sim j}\|(\nabla_v\chi_j)u_l(t)\|_2\,dt\\
+ \leq\|\nabla\chi_0\|_\infty
+ \left(\int_I\|E_t\|_\infty\,dt\right)\sum_{l\sim j}X_l.
+\end{multline}
+Consequently, summing \eqref{estimate} over $j$ and using that
+$\sup_j\#\{l:l\sim j\}<\infty$, we obtain
+\begin{equation}
+ \sum_j(X_j+Y_j)
+ \lesssim Z\sum_j c_j+\int_I\|E_t\|_\infty\,dt\sum_j\sum_{l\sim j}X_l
+ \lesssim Z+\int_I\|E_t\|_\infty\,dt\sum_l X_l.
+\end{equation}
+Since $\sum_j X_j<\infty$ by \eqref{ulip}, we can absorb the last term
+into the left-hand side for $|I|$ sufficiently small, uniformly in $a$,
+by absolute continuity of the integral.
+
+Let $\zeta\in C^\infty_c(\R^\dd)$ be identically one on $B(0,R)$,
+$\zeta_j=\zeta(\cdot-j)$, and $\rho_j=\int u_j\,dv$. By Cauchy--Schwarz
+in $v$ and duality, respectively,
+\begin{align}
+ \|\rho_j(t)\|_{L^2_x}&=\left\|\int\zeta_j(v)u_j(t,\cdot,v)\,dv\right\|_{L^2_x}
+ \leq\|\zeta\|_2\|u_j(t)\|_2,\\
+ \|\rho_j(t)\|_{H^{1/2}_x}^2
+ &=\sum_k\la k\ra\left|\int\wh{\zeta_j}(-\eta)\wh{u_j}(t,k,\eta)\,d\eta\right|^2\notag\\
+ &\leq\|\zeta\|_{H^{3/2}}^2\sum_k\int\la k\ra\la\eta\ra^{-3}
+ |\wh{u_j}(t,k,\eta)|^2\,d\eta .
+\end{align}
+As $\rho_U=\sum_j\rho_j$, we arrive at
+\begin{equation}\label{rhoU}
+ \|\rho_U\|_{L^2(I;H^{1/2}_x)}
+ +\|\rho_U\|_{L^\infty(I;L^2_x)}
+ \leq \sum_j\big(\|\zeta\|_{H^{3/2}}Y_j+\|\zeta\|_2 X_j\big)
+ \leq C_*Z .
+\end{equation}
+Finally, for $M\geq1$ split the spatial Fourier sum at $M$. We obtain
+\begin{align}
+ Z^2&\lesssim\int_I\sum_{k\ne0}\la k\ra^{2\sigma-1}
+                  |\wh{\rho_U}(t,k)|^2\,dt\notag\\
+ &\leq M^{2\sigma-2}\int_I\sum_{|k|>M}\la k\ra|\wh{\rho_U}(t,k)|^2\,dt
+ +\la M\ra^{(2\sigma-1)_+}\int_I\sum_{0<|k|\leq M}|\wh{\rho_U}(t,k)|^2\,dt\notag\\
+ &\lesssim M^{2\sigma-2}\|\rho_U\|_{L^2(I;H^{1/2}_x)}^2
+       + |I| M^{(2\sigma-1)_+}\|\rho_U\|_{L^\infty(I;L^2_x)}^2\notag\\
+ &\leq C\big(M^{2\sigma-2}+|I|M^{(2\sigma-1)_+}\big)Z^2 .
+\end{align}
+Here $C$ is independent of $M$ and of the interval $I$. Take $M$ large using $\sigma<1$, then $|I|$ small so the coefficient
+is strictly less than one. We get $Z=0$ and $\sum_j X_j=0$.
+By narrow continuity $g=f$ throughout $I$. All choices of interval length
+were independent of its starting time. Iterating finitely many times
+proves Proposition~\ref{uniq}.\qed
+
+\begin{thebibliography}{BMM16}
+
+\bibitem[AL21]{AL}
+Diogo Ars\'enio and Nicolas Lerner.
+An energy method for averaging lemmas.
+\textit{Pure Appl. Anal.}, 3(2):319--362, 2021.
+
+\bibitem[BDJ26]{BDJ}
+Didier Bresch, Mitia Duerinckx, and Pierre-Emmanuel Jabin.
+A duality method for mean-field limits with singular interactions.
+\href{https://arxiv.org/abs/2402.04695v3}{arXiv:2402.04695v3}.
+
+\bibitem[BH77]{BH}
+W.~Braun and K.~Hepp.
+The Vlasov dynamics and its fluctuations in the $1/N$ limit of interacting
+classical particles.
+\textit{Comm. Math. Phys.}, 56(2):101--113, 1977.
+
+\bibitem[BMM16]{BMM}
+Jacob Bedrossian, Nader Masmoudi, and Cl\'ement Mouhot.
+Landau damping: paraproducts and Gevrey regularity.
+\textit{Ann. PDE}, 2(1), Paper No.~4, 2016.
+
+\bibitem[Cha23]{Cha}
+Thomas Chaub.
+Local well-posedness for a class of singular Vlasov equations.
+\textit{Kinet. Relat. Models}, 16(2):187--206, 2023.
+
+\bibitem[CJ24]{CJ}
+Young-Pil Choi and In-Jee Jeong.
+Well-posedness and singularity formation for Vlasov--Riesz system.
+\textit{Kinet. Relat. Models}, 17(3):489--513, 2024.
+
+\bibitem[CRS25]{CRS}
+Antonin Chodron de Courcel, Matthew Rosenzweig, and Sylvia Serfaty.
+Sharp uniform-in-time mean-field convergence for singular periodic Riesz flows.
+\textit{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}, 42(2):391--472, 2025.
+
+\bibitem[DJ26a]{DJa}
+Mitia Duerinckx and Pierre-Emmanuel Jabin.
+Singular mean-field limits for fluctuations around equilibrium.
+\href{https://arxiv.org/abs/2605.28979}{arXiv:2605.28979}.
+
+\bibitem[DJ26b]{DJb}
+Mitia Duerinckx and Pierre-Emmanuel Jabin.
+A duality method for mean-field limits with singular interactions:
+the 2D Vlasov--Poisson equation and fluctuations.
+\href{https://arxiv.org/abs/2608.04104v3}{arXiv:2608.04104v3}.
+
+\bibitem[Dob79]{Dob}
+R.~L. Dobrushin.
+Vlasov equations.
+\textit{Funct. Anal. Appl.}, 13(2):115--123, 1979.
+
+\bibitem[FHP26]{FHP}
+Manuela Feistl-Held and Peter Pickl.
+On the mean-field limit for the Vlasov--Poisson system.
+\textit{J. Stat. Phys.}, 193, Paper No.~129, 2026.
+
+\bibitem[GST14]{GST}
+Isabelle Gallagher, Laure Saint-Raymond, and Benjamin Texier.
+\textit{From Newton to Boltzmann: hard spheres and short-range potentials}.
+Zurich Lectures in Advanced Mathematics. European Mathematical Society,
+Z\"urich, 2014.
+
+\bibitem[HJ15]{HJ}
+Maxime Hauray and Pierre-Emmanuel Jabin.
+Particle approximation of Vlasov equations with singular forces:
+propagation of chaos.
+\textit{Ann. Sci. \'Ec. Norm. Sup\'er.} (4), 48(4):891--940, 2015.
+
+\bibitem[HKN16]{HKN}
+Daniel Han-Kwan and Toan T. Nguyen.
+Instabilities in the mean field limit.
+\textit{J. Stat. Phys.}, 162(6):1639--1653, 2016.
+
+\bibitem[JLT22]{JLT}
+Pierre-Emmanuel Jabin, Hsin-Yi Lin, and Eitan Tadmor.
+Commutator method for averaging lemmas.
+\textit{Anal. PDE}, 15(6):1561--1584, 2022.
+
+\bibitem[JW16]{JW}
+Pierre-Emmanuel Jabin and Zhenfu Wang.
+Mean field limit and propagation of chaos for Vlasov systems with bounded forces.
+\textit{J. Funct. Anal.}, 271(12):3588--3627, 2016.
+
+\bibitem[LP17]{LP}
+Dustin Lazarovici and Peter Pickl.
+A mean field limit for the Vlasov--Poisson system.
+\textit{Arch. Ration. Mech. Anal.}, 225(3):1201--1231, 2017.
+
+\bibitem[MV11]{MV}
+Cl\'ement Mouhot and C\'edric Villani.
+On Landau damping.
+\textit{Acta Math.}, 207(1):29--201, 2011.
+
+\bibitem[Ngu25]{Ngu}
+Toan T. Nguyen.
+Remarks on Landau damping.
+\href{https://arxiv.org/abs/2505.10058}{arXiv:2505.10058}.
+
+\bibitem[NN26]{NN}
+Phan Th\`anh Nam and Toan T. Nguyen.
+Propagation of chaos with singular potentials: a weighted duality approach.
+\href{https://arxiv.org/abs/2611.25687}{arXiv:2611.25687}.
+
+\bibitem[NRS22]{NRS}
+Quoc Hung Nguyen, Matthew Rosenzweig, and Sylvia Serfaty.
+Mean-field limits of Riesz-type singular flows.
+\textit{Ars Inven. Anal.}, Paper No.~4, 45 pp., 2022.
+
+\bibitem[NVW21]{NVW}
+Alessia Nota, Juan J. L. Vel\'azquez, and Raphael Winter.
+Interacting particle systems with long-range interactions: scaling limits
+and kinetic equations.
+\textit{Rend. Lincei Mat. Appl.}, 32(2):335--377, 2021.
+
+\bibitem[Ros26]{KR}
+Matthew Rosenzweig.
+On the propagation of chaos for kinetic Riesz systems.
+\href{https://hexagonmath.org/2612.02022v1}{Hexagon 2612.02022v1}, 2026.
+
+\bibitem[RS25]{Lake}
+Matthew Rosenzweig and Sylvia Serfaty.
+The lake equation as a supercritical mean-field limit.
+\textit{J. \'Ec. polytech. Math.}, 12:1019--1068, 2025.
+
+\bibitem[Ser20]{Ser}
+Sylvia Serfaty.
+Mean field limit for Coulomb-type flows.
+\textit{Duke Math. J.}, 169(15):2887--2935, 2020.
+With an appendix by Mitia Duerinckx and Sylvia Serfaty.
+
+\bibitem[Szn91]{Szn}
+Alain-Sol Sznitman.
+Topics in propagation of chaos.
+In \textit{\'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIX---1989},
+volume 1464 of Lecture Notes in Math., pages 165--251. Springer, Berlin, 1991.
+
+\bibitem[Zha26]{Zha}
+Zhiwen Zhang.
+Landau damping for the Vlasov--Riesz system.
+\textit{NoDEA Nonlinear Differential Equations Appl.}, 33, Paper No.~94, 2026.
+
+\end{thebibliography}
+\end{document}
