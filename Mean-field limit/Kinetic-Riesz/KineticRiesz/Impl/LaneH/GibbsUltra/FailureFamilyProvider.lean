@@ -1,0 +1,124 @@
+module
+public import KineticRiesz.Impl.LaneH.GibbsUltra.FailureFamilyTriple
+public import KineticRiesz.Impl.LaneH.GibbsUltra.FailureFamilyPair
+
+public import KineticRiesz.LaneG.FailureAssemblyCondC
+public import KineticRiesz.Impl.LaneG.FailureAssemblyCondTriple
+public import KineticRiesz.Impl.LaneG.FailEntFiv6
+public import KineticRiesz.Impl.LaneC.FailIII.I3S
+public import KineticRiesz.Impl.LaneC.FailIII.I3DOfDk
+public import KineticRiesz.Impl.LaneD.TriFiv2Up
+public import KineticRiesz.LaneG.FailureNearFieldMean
+public import KineticRiesz.LaneG.FailurePairLog
+public import KineticRiesz.LaneG.FailurePairData
+public import KineticRiesz.Impl.LaneG.FailurePairSmall
+public import KineticRiesz.Impl.LaneG.FailEntFiv3
+public import KineticRiesz.Impl.LaneD.FailRegDisp
+public import KineticRiesz.Impl.LaneA.LemLocal
+
+
+set_option autoImplicit false
+
+public section
+noncomputable section
+
+namespace KineticRiesz.Impl.LaneG.FailureSplit
+
+open MeasureTheory Set Filter Topology KineticRiesz KineticRiesz.LaneG KineticRiesz.Impl.LaneG.Failure
+  KineticRiesz.Impl.LaneG.FailEnt
+open scoped ENNReal NNReal BoundedContinuousFunction SchwartzMap
+
+theorem th_failure_with_product_padding
+    (hDk : ∀ (d : ℕ) (s : ℝ) (δ : FailData d),
+  (0 < s ∧ s < d) ∨ (s = 0 ∧ 2 ≤ d) → IsFailData d s δ →
+  (d = 1 → IsFailData1Reg d s δ) →
+  (d = 1 → ∃ c : ℝ, 0 < c ∧ ∀ Y ∈ tsupport δ.χ, ∀ u : ℝ → Config d 3, IsGroupOrbit s 1 u →
+    u 0 = meanZeroLift Y → ∀ τ : ℝ, ∀ a b : Fin 3, a ≠ b →
+      c * (1 + |τ|) ≤ ‖(u τ a).1 - (u τ b).1‖) →
+  ∀ lam : ℝ, 0 < lam → ∀ k : ℕ, 1 ≤ k → ∀ ε : ℝ, 0 < ε → ∀ᶠ j : ℕ in atTop, ∀ᶠ n : ℕ in atTop,
+    ∀ hk : k ≤ grpSize d * n,
+      ENNReal.ofReal (1 - ε) •
+          ((((Finset.univ.filter fun σ : Equiv.Perm (Fin (grpSize d * n)) =>
+                Function.Injective fun i : Fin k =>
+                  grpIdx (m := grpSize d) (σ (Fin.castLE hk i))).card : ℝ≥0∞)⁻¹) •
+            ∑ σ ∈ Finset.univ.filter (fun σ : Equiv.Perm (Fin (grpSize d * n)) =>
+                Function.Injective fun i : Fin k => grpIdx (m := grpSize d) (σ (Fin.castLE hk i))),
+              (failMix δ s j lam n).map fun Z (i : Fin k) => Z (σ (Fin.castLE hk i))) ≤
+        prodLaw (failF δ s) k)
+    (hDens : ∀ (d : ℕ) (δ : FailData d), 2 ≤ d → IsFailData d 0 δ → 2 * δ.ρ₄ < δ.r →
+    ∀ lam : ℝ, 0 < lam → ∀ k : ℕ, 2 ≤ k → ∀ᶠ j : ℕ in atTop, ∃ C : ℝ, ∃ a : ℕ, 0 < C ∧
+      ∀ᶠ n : ℕ in atTop, ∀ hk : k ≤ n, ∀ pat : Fin k → Fin (grpSize d),
+        onePairMargA δ j lam n k hk pat ≤ ENNReal.ofReal (C * (n : ℝ) ^ a) • (volume : Measure (Config d k)))
+    (d : ℕ) (s : ℝ) (hs : (0 < s ∧ s < d) ∨ (s = 0 ∧ 2 ≤ d)) :
+    let m : ℕ := if 2 ≤ d then 2 else 3
+    ∃ (f₀ : Phase d → ℝ) (φ : Pos d → ℝ) (Q : (N : ℕ) → Config d N → ℝ),
+      (IsProbDensity f₀ ∧ ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f₀ ∧ HasCompactSupport f₀) ∧
+      (ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ ∧ HasCompactSupport φ ∧ ∀ x, 0 ≤ φ x ∧ φ x ≤ 1) ∧
+      (∀ N, IsCcProbDensity (Q N) ∧ IsSymmetric (densLaw (Q N))) ∧
+      InitCond f₀ (fun N => densLaw (Q N)) ∧ EnergyCond s f₀ (fun N => densLaw (Q N)) ∧
+      (∀ N, ∀ᵐ Z ∂(densLaw (Q N)), SurvivesUniquelyOn (odeField s 1) 1 Z) ∧
+      (∀ N, AEMeasurable (fun Z : Config d N => particlePath (odeField s 1) 1 Z timeOne) (densLaw (Q N))) ∧
+      (∃ f : ℝ → Phase d → ℝ, IsSmoothRieszSol s 1 f₀ 0 1 f ∧
+        (∀ f', IsSmoothRieszSol s 1 f₀ 0 1 f' → ∀ t ∈ Icc (0 : ℝ) 1, f' t = f t) ∧
+        ∫ x, φ x * spatialDensity (f 1) x = 1) ∧
+      (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+        expectFirstAtOne s φ (densLaw (Q (m * (n + 1) - 1 + 1))) ≤ 1 / 2 + ε) ∧
+      (∀ hd : 2 ≤ d, ∀ A : Pos d ≃ₗᵢ[ℝ] Pos d,
+        A (EuclideanSpace.single (⟨d - 1, by omega⟩ : Fin d) 1) =
+            EuclideanSpace.single (⟨d - 1, by omega⟩ : Fin d) 1 →
+          ∀ x v, f₀ (A x, A v) = f₀ (x, v)) ∧
+      (0 < s → Tendsto (fun n : ℕ =>
+          InformationTheory.klDiv (densLaw (Q (m * n))) (prodLaw f₀ (m * n)) /
+            ENNReal.ofReal (((m * n : ℕ) : ℝ) * Real.log ((m * n : ℕ) : ℝ)))
+          atTop (𝓝 (ENNReal.ofReal (((m : ℝ) - 1) / m * ((d : ℝ) / s - 1))))) ∧
+      (s = 0 → ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+          ENNReal.ofReal (c * ((2 * n : ℕ) : ℝ) ^ 2) ≤
+            InformationTheory.klDiv (densLaw (Q (2 * n))) (prodLaw f₀ (2 * n)) ∧
+          InformationTheory.klDiv (densLaw (Q (2 * n))) (prodLaw f₀ (2 * n)) ≤
+            ENNReal.ofReal (C * ((2 * n : ℕ) : ℝ) ^ 2)) ∧
+      (∀ N, ¬ m ∣ N → densLaw (Q N) = prodLaw f₀ N) := by
+  have hsd : s < d := by
+    rcases hs with ⟨-, h⟩ | ⟨h0, h2⟩
+    · exact h
+    · rw [h0]; exact_mod_cast (by omega : 0 < d)
+  by_cases hd : 2 ≤ d
+  · obtain ⟨δ, hδ, hρ4⟩ := exists_isFailData_pairs_small hd hs
+    have hreg : d = 1 → IsFailData1Reg d s δ := fun h => absurd h (by omega)
+    have hdisp : d = 1 → ∃ c : ℝ, 0 < c ∧ ∀ Y ∈ tsupport δ.χ, ∀ u : ℝ → Config d 3, IsGroupOrbit s 1 u →
+        u 0 = meanZeroLift Y → ∀ τ : ℝ, ∀ a b : Fin 3, a ≠ b →
+          c * (1 + |τ|) ≤ ‖(u τ a).1 - (u τ b).1‖ := fun h => absurd h (by omega)
+    have hDk' := hDk d s δ hs hδ hreg hdisp
+    have hI4K := FailEnt.failure_I4K_of_I3Dk_dens δ hs hδ hreg hdisp hDk'
+      (fun hs0 hd2 => hDens d δ hd2 (hs0 ▸ hδ) hρ4)
+    exact th_failure_pairs_with_product_padding (@KineticRiesz.Impl.LaneA.lem_local) hd s hs hδ
+      (KineticRiesz.Impl.LaneC.FailIII.i3s_v2 d s δ hs hδ hreg hdisp)
+      (KineticRiesz.Impl.LaneC.FailIII.i3d_of_i3dk δ s hDk')
+      hI4K
+      (fun hsp => KineticRiesz.Impl.LaneD.TriEnt.failure_I4Jplus δ hsd hδ hreg hdisp hsp)
+      (fv5e_of_I4K d s δ hs hδ hreg hdisp hI4K)
+      (i5T_failLaw δ hs hδ)
+      (fun hs0 => by subst hs0; exact KineticRiesz.Impl.LaneG.FailEntFiv3.fiv3 d δ hd hδ)
+  · have hsp : 0 < s := by
+      rcases hs with ⟨h, -⟩ | ⟨-, h2⟩
+      · exact h
+      · exact absurd h2 hd
+    obtain rfl : d = 1 := KineticRiesz.Impl.LaneG.FailEnt.eq_one_of_triple hd hsp hsd
+    obtain ⟨δ, hδ, hregδ, hdispδ⟩ := KineticRiesz.Impl.LaneD.FailRegDisp.exists_isFailData_reg_disp_one s hsp
+      (by exact_mod_cast hsd)
+    have hreg : (1 : ℕ) = 1 → IsFailData1Reg 1 s δ := fun _ => hregδ
+    have hdisp : (1 : ℕ) = 1 → ∃ c : ℝ, 0 < c ∧ ∀ Y ∈ tsupport δ.χ, ∀ u : ℝ → Config 1 3, IsGroupOrbit s 1 u →
+        u 0 = meanZeroLift Y → ∀ τ : ℝ, ∀ a b : Fin 3, a ≠ b →
+          c * (1 + |τ|) ≤ ‖(u τ a).1 - (u τ b).1‖ := fun _ => hdispδ
+    have hDk' := hDk 1 s δ hs hδ hreg hdisp
+    have hI4K := FailEnt.failure_I4K_of_I3Dk_dens δ hs hδ hreg hdisp hDk'
+      (fun hs0 _ => absurd hs0 hsp.ne')
+    exact th_failure_triples_with_product_padding (@KineticRiesz.Impl.LaneA.lem_local) hd s hs hδ hregδ
+      (KineticRiesz.Impl.LaneC.FailIII.i3s_v2 1 s δ hs hδ hreg hdisp)
+      (KineticRiesz.Impl.LaneC.FailIII.i3d_of_i3dk δ s hDk')
+      hI4K
+      (fun hsp' => KineticRiesz.Impl.LaneD.TriEnt.failure_I4Jplus δ hsd hδ hreg hdisp hsp')
+      (fv5e_of_I4K 1 s δ hs hδ hreg hdisp hI4K)
+      (i5T_failLaw δ hs hδ)
+      (fun hs0 => absurd hs0 hsp.ne')
+
+end KineticRiesz.Impl.LaneG.FailureSplit

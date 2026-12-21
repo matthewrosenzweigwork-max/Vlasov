@@ -1,0 +1,168 @@
+module
+
+public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Topology.Semicontinuity.Defs
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+public import Mathlib.Topology.Order.ProjIcc
+public import KineticRiesz.Frozen.LaneF.BumpWith
+public import KineticRiesz.Frozen.LaneF.ExtraCond
+public import KineticRiesz.Frozen.LaneF.IsCompCutoff
+public import KineticRiesz.Frozen.LaneF.IsCompFlow
+public import KineticRiesz.Frozen.LaneF.IsDyadicPartition
+public import KineticRiesz.Frozen.LaneF.IsGridFamily
+public import KineticRiesz.Frozen.LaneF.PowersCond
+public import KineticRiesz.Frozen.LaneF.AngAvgForce
+public import KineticRiesz.Frozen.LaneF.AvgU
+public import KineticRiesz.Frozen.LaneF.AvgV
+public import KineticRiesz.Frozen.LaneF.CenteredKernel
+public import KineticRiesz.Frozen.LaneF.CompDens
+public import KineticRiesz.Frozen.LaneF.DyadicPiece
+public import KineticRiesz.Frozen.LaneF.GradL
+public import KineticRiesz.Frozen.LaneF.GridDist
+public import KineticRiesz.Frozen.LaneF.OrbitExcess
+public import KineticRiesz.Frozen.LaneF.TransKernel
+public import KineticRiesz.Frozen.Shared.Phase
+public import KineticRiesz.Frozen.Shared.Pos
+public import KineticRiesz.Frozen.Shared.densMeas
+public import KineticRiesz.Frozen.Shared.planeRotation
+public import KineticRiesz.Frozen.Shared.rieszForce
+public import KineticRiesz.Frozen.Shared.rieszTMax
+
+public import KineticRiesz.Impl.LaneA.LemEstAssembly
+public import KineticRiesz.Impl.LaneA.LemEstPicExp
+public import KineticRiesz.Impl.LaneJ.LemEst.Le19Final
+public import KineticRiesz.Impl.LaneP.LemEst.LE10g
+public import KineticRiesz.Pro.EstAverage
+public import KineticRiesz.Pro.LE20
+
+/-! Comparison estimates at all dyadic scales (manuscript lines 4109–4121).
+The window restriction is discharged inside the assembly by reducing the
+threshold for the initial radius before the partition is chosen. -/
+
+set_option autoImplicit false
+public section
+namespace KineticRiesz.Impl.LaneF
+open MeasureTheory Filter Topology Set KineticRiesz.LaneF
+open scoped ENNReal NNReal
+open Classical in
+theorem lem_est (d q : ℕ) (s : ℝ) (hd : 2 ≤ d) (hs0 : 0 ≤ s) (hs : s < (d : ℝ) - 1)
+    (hq : 2 * q ≤ d) (hp : 2 ≤ d - q) (horb : orbitExcess d q s < 1 / 4)
+    (hextra : 0 < q → 4 ≤ d - q → ExtraCond (d - q) (orbitExcess d q s))
+    (β η lam A A' A'' R θ : ℝ) (nG : ℕ → ℕ) (side : (N : ℕ) → Fin (nG N) → Fin q → ℕ)
+    (hgrid : 0 < q → PowersCond (d - q) q s (orbitExcess d q s) β η lam A A' A'' R θ ∧
+      ∃ m, IsGridFamily q β η lam nG m side)
+    (hgrid0 : q = 0 → ∀ N, nG N = N)
+    (f₀ : Phase d → ℝ) (c : ℝ) (h : Phase d → ℝ) (hbump : BumpWith q hq c h f₀)
+    (T : ℝ) (hT : ENNReal.ofReal T < rieszTMax s f₀) :
+    (∃ Tst : ℝ, T < Tst ∧ ENNReal.ofReal Tst < rieszTMax s f₀ ∧
+      ∃ ζ : Pos d → ℝ, IsCompCutoff s q hq f₀ Tst ζ) ∧
+    ∀ Tst : ℝ, T < Tst → ENNReal.ofReal Tst < rieszTMax s f₀ →
+    ∀ ζ : Pos d → ℝ, IsCompCutoff s q hq f₀ Tst ζ →
+    ∀ χ : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ → (∀ r : ℝ, r ≤ 1 / 2 → χ r = 0) →
+      (∀ r : ℝ, 1 ≤ r → χ r = 1) →
+    ∃ H₀ b₀ : ℝ, 0 < b₀ ∧ ∀ H : ℝ, H₀ ≤ H → ∀ bst : ℝ, 0 < bst → bst ≤ b₀ →
+    ∀ φ φfar : ℝ → ℝ, IsDyadicPartition bst φ φfar →
+    ∃ C : ℝ, ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+      (∃ Ψ : Fin (nG N) → ℝ → ℝ → Phase d → Phase d, IsCompFlow s q hq f₀ ζ N (side N) Tst Ψ) ∧
+      ∀ Ψ : Fin (nG N) → ℝ → ℝ → Phase d → Phase d, IsCompFlow s q hq f₀ ζ N (side N) Tst Ψ →
+      -- D-E1 (v2.2, R-4): the Bochner integrals and derivatives inside the defs are genuine
+      (∀ l : Fin (nG N), ∀ t' ∈ Icc (0 : ℝ) Tst, ∀ x : Pos d,
+        Integrable (fun y : Phase d => rieszForce s (x - y.1)) (densMeas (compDens f₀ Ψ l t')) ∧
+        (∀ k : ℕ, Integrable (fun y : Phase d => dyadicPiece s q hq φ (bst / 2 ^ k) x y.1)
+          (densMeas (compDens f₀ Ψ l t'))) ∧
+        ∀ z : Phase d, 0 < compDens f₀ Ψ l t' z →
+          DifferentiableAt ℝ (fun v : Pos d => Real.log (compDens f₀ Ψ l t' (z.1, v))) z.2) ∧
+      (∀ x x' : Pos d, 0 < gridDist q hq x x' →
+        IntegrableOn (fun α : Fin q → ℝ => rieszForce s (x - planeRotation q hq α x'))
+          (Set.pi univ (fun _ : Fin q => Icc (0 : ℝ) (2 * Real.pi)))) ∧
+      ∀ i j : Fin (nG N), i ≠ j → ∀ t ∈ Icc (0 : ℝ) T, ∀ k : ℕ,
+        -- D-E1 (v2.2, R-4), at this pair, time and scale
+        (∀ z z' : Phase d, 0 < compDens f₀ Ψ i t z → 0 < compDens f₀ Ψ j t z' →
+          IntervalIntegrable (fun u => transKernel s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t u z z')
+            volume 0 (Real.sqrt (bst / 2 ^ k)) ∧
+          DifferentiableAt ℝ (fun v : Pos d =>
+            avgU s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t (z.1, v) z') z.2) ∧
+        (∀ z : Phase d, 0 < compDens f₀ Ψ i t z →
+          Integrable (fun y : Phase d => angAvgForce s q hq z.1 y.1) (densMeas (compDens f₀ Ψ j t))) ∧
+        -- eq:avg
+        eLpNorm (fun p : Phase d × Phase d =>
+            avgV s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t p.1 p.2) 2
+            ((densMeas (compDens f₀ Ψ i t)).prod (densMeas (compDens f₀ Ψ j t))) +
+          eLpNorm (fun p : Phase d × Phase d =>
+            gradL s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t p.1 p.2) 2
+            ((densMeas (compDens f₀ Ψ i t)).prod (densMeas (compDens f₀ Ψ j t))) ≤
+          ENNReal.ofReal (C * (bst / 2 ^ k) ^ (1 / 4 - orbitExcess d q s)) ∧
+        eLpNorm (fun p : Phase d × Phase d =>
+            avgU s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t p.1 p.2) 2
+            ((densMeas (compDens f₀ Ψ i t)).prod (densMeas (compDens f₀ Ψ j t))) ≤
+          ENNReal.ofReal (C * (bst / 2 ^ k) ^ (1 / 2 + (1 / 4 - orbitExcess d q s))) ∧
+        -- eq:linfty
+        (∀ z z' : Phase d, 0 < compDens f₀ Ψ i t z → 0 < compDens f₀ Ψ j t z' →
+          |avgU s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z'| ≤
+            C * (1 + Real.log (nG N)) ^ C *
+              (bst / 2 ^ k) ^ (1 / 2 - (((d - q : ℕ) : ℝ) / 2 + orbitExcess d q s)) ∧
+          ‖gradL s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z'‖ ≤
+            C * (1 + Real.log (nG N)) ^ C *
+              (bst / 2 ^ k) ^ (-(((d - q : ℕ) : ℝ) / 2 + orbitExcess d q s))) ∧
+        -- eq:same
+        ∫⁻ p : Phase d × Phase d,
+            ENNReal.ofReal (‖centeredKernel f₀ N (side N) Ψ (angAvgForce s q hq) j t p.1 p.2‖ *
+              ‖gradL s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t p.1 p.2‖)
+            ∂((densMeas (compDens f₀ Ψ i t)).prod (densMeas (compDens f₀ Ψ j t))) ≤
+          ENNReal.ofReal (C * (bst / 2 ^ k) ^ (1 / 2 - 2 * orbitExcess d q s)) ∧
+        -- eq:avg with one argument fixed, at cost C_n
+        (∀ z' : Phase d, 0 < compDens f₀ Ψ j t z' →
+          eLpNorm (fun z => avgV s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z') 2
+              (densMeas (compDens f₀ Ψ i t)) +
+            eLpNorm (fun z => gradL s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z') 2
+              (densMeas (compDens f₀ Ψ i t)) ≤
+            ENNReal.ofReal (C * (1 + Real.log (nG N)) ^ C *
+              (bst / 2 ^ k) ^ (1 / 4 - orbitExcess d q s)) ∧
+          eLpNorm (fun z => avgU s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z') 2
+              (densMeas (compDens f₀ Ψ i t)) ≤
+            ENNReal.ofReal (C * (1 + Real.log (nG N)) ^ C *
+              (bst / 2 ^ k) ^ (1 / 2 + (1 / 4 - orbitExcess d q s)))) ∧
+        (∀ z : Phase d, 0 < compDens f₀ Ψ i t z →
+          eLpNorm (fun z' => avgV s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z') 2
+              (densMeas (compDens f₀ Ψ j t)) +
+            eLpNorm (fun z' => gradL s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z') 2
+              (densMeas (compDens f₀ Ψ j t)) ≤
+            ENNReal.ofReal (C * (1 + Real.log (nG N)) ^ C *
+              (bst / 2 ^ k) ^ (1 / 4 - orbitExcess d q s)) ∧
+          eLpNorm (fun z' => avgU s hq f₀ h χ H φ N (side N) Ψ (bst / 2 ^ k) i j t z z') 2
+              (densMeas (compDens f₀ Ψ j t)) ≤
+            ENNReal.ofReal (C * (1 + Real.log (nG N)) ^ C *
+              (bst / 2 ^ k) ^ (1 / 2 + (1 / 4 - orbitExcess d q s)))) :=
+  by
+    exact LaneA.LemEstAssembly.lem_est_of_providers
+      LaneA.LemEstPicExp.lemEst_exists LaneP.LemEst.le10g
+      KineticRiesz.Pro.Est.le18 LaneJ.LemEst.Le19Final.le19_eq_linfty
+      LaneP.LemEst.le20 d q s hd hs0 hs hq hp horb hextra β η lam A A' A'' R θ nG side hgrid hgrid0 f₀ c h hbump T hT
+
+end KineticRiesz.Impl.LaneF

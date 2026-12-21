@@ -1,0 +1,73 @@
+module
+public import KineticRiesz.Impl.LaneH.GibbsUltra.SlowCompose
+public import KineticRiesz.Frozen.LaneH.PrGibbsSlowPart1
+public import KineticRiesz.Frozen.LaneH.PrGibbsSlowPart2
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.MeasureTheory.Measure.GiryMonad
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Defs
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import KineticRiesz.Frozen.Shared.Config
+public import KineticRiesz.Frozen.Shared.EnergyCond
+public import KineticRiesz.Frozen.Shared.IsProbDensity
+public import KineticRiesz.Frozen.LaneH.EqGibbs
+public import KineticRiesz.Frozen.LaneH.InitEntropyCond
+public import KineticRiesz.Frozen.LaneH.IsSmoothSymCompactLaw
+public import KineticRiesz.Frozen.LaneH.IsUniqueSmoothSol
+public import KineticRiesz.Frozen.LaneH.LawSeq
+public import KineticRiesz.Frozen.LaneH.PhaseAtOne
+public import KineticRiesz.Frozen.Shared.Phase
+public import KineticRiesz.Frozen.Shared.prodLaw
+public import KineticRiesz.Frozen.LaneG.ExpectFirstAtOne
+public import KineticRiesz.Frozen.LaneG.TimeOne
+public import KineticRiesz.Frozen.LaneG.IsCcProbDensity
+public import KineticRiesz.Frozen.LaneG.DensLaw
+
+set_option autoImplicit false
+public section
+namespace KineticRiesz.Impl.LaneH
+open KineticRiesz.LaneH
+open MeasureTheory Filter Topology InformationTheory KineticRiesz
+open KineticRiesz.LaneG (densLaw IsCcProbDensity timeOne expectFirstAtOne)
+open scoped ENNReal NNReal ContDiff
+open KineticRiesz.LaneG (densLaw IsCcProbDensity timeOne expectFirstAtOne)
+
+/-- pr:gibbs for the laws of th:slow (headline) -/
+theorem pr_gibbs_slow (d : ℕ) (hd : 2 ≤ d) (s : ℝ) (hs : 0 < s) (hsd : s < d) :
+    ∃ f0 : Phase d → ℝ, ∃ f : ℝ → Phase d → ℝ, ∃ φ : Phase d → ℝ,
+      ContDiff ℝ ∞ f0 ∧ IsProbDensity f0 ∧ IsUniqueSmoothSol s f0 0 1 f ∧
+      ContDiff ℝ ∞ φ ∧ (∀ z, 0 ≤ φ z ∧ φ z ≤ 1) ∧
+      ∀ b : ℕ → ℝ, Tendsto b atTop atTop →
+        ∃ Q : (N : ℕ) → Config d N → ℝ,
+          (∀ N, IsSmoothSymCompactLaw (Q N)) ∧
+          InitEntropyCond f0 (lawSeq Q) ∧
+          EnergyCond s f0 (lawSeq Q) ∧
+          (∀ᶠ N : ℕ in atTop, klDiv (lawSeq Q N) (prodLaw f0 N) ≤ ENNReal.ofReal ((N : ℝ) * b N)) ∧
+          (∀ B : ℝ, EqGibbs s f0 (lawSeq Q) B) ∧
+          (∀ N, AEMeasurable (phaseAtOne (d := d) (N := N) s) (lawSeq Q N)) ∧
+          ∃ δ : ℝ, 0 < δ ∧ ∃ᶠ N : ℕ in atTop, ∃ h : 0 < N,
+            δ ≤ |(∫ Z, φ (phaseAtOne s Z ⟨0, h⟩) ∂(lawSeq Q N)) - ∫ z, φ z * f 1 z| :=
+  by exact KineticRiesz.Impl.LaneH.GibbsUltra.slow_from_parts (hd := hd) (hs := hs) (hsd := hsd) (fun hc => KineticRiesz.LaneH.pr_gibbs_slow_part1 d hd s hs hsd hc) (fun hc => KineticRiesz.LaneH.pr_gibbs_slow_part2 d hd s hs hsd hc)
+
+end KineticRiesz.Impl.LaneH
