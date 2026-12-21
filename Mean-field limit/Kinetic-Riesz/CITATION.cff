@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "For the mathematics, cite the manuscript below. For the Lean sources, also give the Git revision used."
+type: software
+title: "On the propagation of chaos for kinetic Riesz systems: Lean formalization"
+authors:
+  - family-names: Rosenzweig
+    given-names: Matthew
+repository-code: "https://github.com/matthewrosenzweigwork-max/Vlasov"
+url: "https://github.com/matthewrosenzweigwork-max/Vlasov/tree/main/Mean-field%20limit/Kinetic-Riesz"
+preferred-citation:
+  type: unpublished
+  title: "On the propagation of chaos for kinetic Riesz systems"
+  authors:
+    - family-names: Rosenzweig
+      given-names: Matthew
+  year: 2026
+  url: "https://hexagonmath.org/2612.02022v1"
+  notes: "Hexagon 2612.02022v1 (preprint)."

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "On the propagation of chaos for kinetic Riesz systems"
+  description: "Lean formalization of propagation of chaos for contiguous data and its failure for correlated data. It does not settle the i.i.d. three-dimensional Coulomb case."
+  authors: ["Matthew Rosenzweig (project direction; agent contributions in Lean/docs/CREDITS.md)"]
+  license: "No separate license declared for the original Lean code. See Lean/THIRD-PARTY.md for the individual notices."
+sources:
+  - title: "On the propagation of chaos for kinetic Riesz systems"
+    authors: ["Matthew Rosenzweig"]
+    id: "https://hexagonmath.org/2612.02022v1"
+    type: preprint
+    relationship: formalizes
+    location: "30 numbered results and the supporting formal statements listed in Lean/docs/STATEMENT_MAPPING.md"
+automation:
+  methods:
+    - method: agent
+      framework: "Claude Code"
+      models: ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5"]
+    - method: agent
+      prompting_notes: "External AI sessions supplied additional Lean code; model identities were not verified."
+status:
+  scope: "All 30 numbered results have entries. Some supporting claims are narrower; see the errata and deviations record."
+  main_results:
+    - declaration: KineticRiesz.LaneG.th_contrast
+      file: Lean/KineticRiesz/Frozen/LaneG/ThContrast.lean
+    - declaration: KineticRiesz.thm_main
+      file: Lean/KineticRiesz/Frozen/LaneC/ThmMain.lean
+    - declaration: KineticRiesz.LaneG.th_failure
+      file: Lean/KineticRiesz/Frozen/LaneG/ThFailure.lean
+fidelity:
+  divergences: "Lean/docs/ERRATA-AND-DEVIATIONS.md records 0 errata and 45 deviations, including narrower supporting claims."
+review:
+  status: agent-reviewed
+  notes: "The paper-to-Lean statement correspondence was reviewed independently of statement authors. Kernel verification does not validate prose. See Lean/docs/VERIFICATION.md for the scope and the public/private distinction."
