@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KRChallenge15",
+  "solution_module": "KRSolution15",
+  "theorem_names": [
+    "KineticRiesz.LaneG.lem_perturb"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

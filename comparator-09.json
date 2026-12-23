@@ -1,0 +1,14 @@
+{
+  "challenge_module": "KRChallenge09",
+  "solution_module": "KRSolution09",
+  "theorem_names": [
+    "KineticRiesz.LaneC.Sec2.prop_gradient",
+    "KineticRiesz.LaneC.Sec2.lem_fieldder_v2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

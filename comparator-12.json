@@ -1,0 +1,15 @@
+{
+  "challenge_module": "KRChallenge12",
+  "solution_module": "KRSolution12",
+  "theorem_names": [
+    "KineticRiesz.LaneH.th_round",
+    "KineticRiesz.LaneH.th_round_oddN_patch",
+    "KineticRiesz.cor_global"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

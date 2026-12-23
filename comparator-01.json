@@ -1,0 +1,19 @@
+{
+  "challenge_module": "KRChallenge01",
+  "solution_module": "KRSolution01",
+  "theorem_names": [
+    "KineticRiesz.thm_fluct",
+    "KineticRiesz.linBackward_existsUnique",
+    "KineticRiesz.kernel_locallyIntegrable",
+    "KineticRiesz.exists_isRadialCutoff",
+    "KineticRiesz.exists_isPhaseCutoff",
+    "KineticRiesz.exists_isTestFamily",
+    "KineticRiesz.prodLaw_isProbabilityMeasure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

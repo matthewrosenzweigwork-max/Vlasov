@@ -1,0 +1,131 @@
+name = "KineticRiesz"
+version = "0.1.0"
+defaultTargets = ["KineticRiesz"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "KineticRiesz"
+
+[[lean_lib]]
+name = "KRChallenge01"
+roots = ["KRChallenge01"]
+
+[[lean_lib]]
+name = "KRSolution01"
+roots = ["KRSolution01"]
+
+[[lean_lib]]
+name = "KRChallenge02"
+roots = ["KRChallenge02"]
+
+[[lean_lib]]
+name = "KRSolution02"
+roots = ["KRSolution02"]
+
+[[lean_lib]]
+name = "KRChallenge03"
+roots = ["KRChallenge03"]
+
+[[lean_lib]]
+name = "KRSolution03"
+roots = ["KRSolution03"]
+
+[[lean_lib]]
+name = "KRChallenge04"
+roots = ["KRChallenge04"]
+
+[[lean_lib]]
+name = "KRSolution04"
+roots = ["KRSolution04"]
+
+[[lean_lib]]
+name = "KRChallenge05"
+roots = ["KRChallenge05"]
+
+[[lean_lib]]
+name = "KRSolution05"
+roots = ["KRSolution05"]
+
+[[lean_lib]]
+name = "KRChallenge06"
+roots = ["KRChallenge06"]
+
+[[lean_lib]]
+name = "KRSolution06"
+roots = ["KRSolution06"]
+
+[[lean_lib]]
+name = "KRChallenge07"
+roots = ["KRChallenge07"]
+
+[[lean_lib]]
+name = "KRSolution07"
+roots = ["KRSolution07"]
+
+[[lean_lib]]
+name = "KRChallenge08"
+roots = ["KRChallenge08"]
+
+[[lean_lib]]
+name = "KRSolution08"
+roots = ["KRSolution08"]
+
+[[lean_lib]]
+name = "KRChallenge09"
+roots = ["KRChallenge09"]
+
+[[lean_lib]]
+name = "KRSolution09"
+roots = ["KRSolution09"]
+
+[[lean_lib]]
+name = "KRChallenge10"
+roots = ["KRChallenge10"]
+
+[[lean_lib]]
+name = "KRSolution10"
+roots = ["KRSolution10"]
+
+[[lean_lib]]
+name = "KRChallenge11"
+roots = ["KRChallenge11"]
+
+[[lean_lib]]
+name = "KRSolution11"
+roots = ["KRSolution11"]
+
+[[lean_lib]]
+name = "KRChallenge12"
+roots = ["KRChallenge12"]
+
+[[lean_lib]]
+name = "KRSolution12"
+roots = ["KRSolution12"]
+
+[[lean_lib]]
+name = "KRChallenge13"
+roots = ["KRChallenge13"]
+
+[[lean_lib]]
+name = "KRSolution13"
+roots = ["KRSolution13"]
+
+[[lean_lib]]
+name = "KRChallenge14"
+roots = ["KRChallenge14"]
+
+[[lean_lib]]
+name = "KRSolution14"
+roots = ["KRSolution14"]
+
+[[lean_lib]]
+name = "KRChallenge15"
+roots = ["KRChallenge15"]
+
+[[lean_lib]]
+name = "KRSolution15"
+roots = ["KRSolution15"]

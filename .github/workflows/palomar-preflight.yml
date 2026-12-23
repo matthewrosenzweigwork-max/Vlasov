@@ -1,0 +1,41 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: [palomar-kinetic-riesz]
+  workflow_dispatch:
+    inputs:
+      group:
+        description: Comparator configuration
+        required: true
+        type: choice
+        default: '11'
+        options:
+          - '01'
+          - '02'
+          - '03'
+          - '04'
+          - '05'
+          - '06'
+          - '07'
+          - '08'
+          - '09'
+          - '10'
+          - '11'
+          - '12'
+          - '13'
+          - '14'
+          - '15'
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
+      request_id: preflight0${{ inputs.group || '11' }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"comparator_config_path":"comparator-${{ inputs.group || '11' }}.json","formalization_metadata_path":"registrations/${{ inputs.group || '11' }}/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}

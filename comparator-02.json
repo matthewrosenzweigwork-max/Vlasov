@@ -1,0 +1,17 @@
+{
+  "challenge_module": "KRChallenge02",
+  "solution_module": "KRSolution02",
+  "theorem_names": [
+    "KineticRiesz.LaneH.pr_gibbs_round",
+    "KineticRiesz.LaneH.pr_gibbs_failure",
+    "KineticRiesz.LaneH.pr_gibbs_slow",
+    "KineticRiesz.LaneH.pr_gibbs_slow_part1",
+    "KineticRiesz.LaneG.th_failure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

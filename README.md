@@ -1,10 +1,38 @@
-# Vlasov
+# Kinetic Riesz: Palomar verification
 
-Lean formalizations of Vlasov equations and their mean-field limits.
+This candidate copies the verified Lean code from [the published Vlasov release](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz). It does not change that release or the manuscript. The Lean code in this repository is licensed under [Apache-2.0](LICENSE), with the original notices preserved. The manuscript is not redistributed here and its license is unchanged. This repository is prepared for Palomar verification; no new Comparator pass or registry registration is claimed.
 
-- [3D Vlasov–Poisson mean-field limit](Mean-field%20limit/Vlasov-Poisson/3D/): convergence from particles with the uncut repulsive Coulomb force and vanishing velocity diffusion. The release includes the Lean source, build instructions, theorem statements, and verification record.
-- [On the propagation of chaos for kinetic Riesz systems](Mean-field%20limit/Kinetic-Riesz/): manuscript, Lean proofs, and verification instructions for propagation of chaos and counterexamples from correlated data.
+## Source and checks
 
-## Manuscripts
+- Pin: `7d282e94a3e264c97d28530794416c5dd53e1373` (Lean 4.35.0).
+- [Source paper](https://hexagonmath.org/2612.02022v1).
+- [Statement correspondence](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/STATEMENT_MAPPING.md) and [deviations](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/ERRATA-AND-DEVIATIONS.md).
+- [Original verification](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/VERIFICATION.md) and [credits](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/CREDITS.md).
 
-- [On the failure of propagation of chaos for kinetic Riesz systems](Manuscripts/Kinetic-Riesz-Counterexamples/) — counterexamples on the torus from i.i.d. initial data.
+Each challenge is assembled from the released frozen definitions and statement heads. Only the named theorem proof bodies are replaced by deliberate holes. Each corresponding solution module imports the existing proved declarations. There are 59 manuscript-mapped theorem declarations and one additional smooth-truncation witness. Any repeated support declaration is explicitly included in the comparison. Independent statement review of the original frozen heads is distinct from the new challenge packaging.
+
+## Configurations
+
+| Config | Mathematical statements | Targets | Challenge lines |
+| --- | --- | ---: | ---: |
+| [comparator-01.json](comparator-01.json) | Theorem 3.1 · `thm:fluct` | 7 | 954 |
+| [comparator-02.json](comparator-02.json) | Proposition 6.5 · `pr:gibbs`; Theorem 1.6 · `th:failure` | 5 | 957 |
+| [comparator-03.json](comparator-03.json) | Corollary 4.8 · `cor:equal`; Proposition 4.6 · `pr:continuum` | 2 | 915 |
+| [comparator-04.json](comparator-04.json) | Proposition 6.5 · `pr:gibbs`; Theorem 1.8 · `th:slow` | 7 | 946 |
+| [comparator-05.json](comparator-05.json) | Lemma 6.3 · `lem:gavg`; Lemma 6.2 · `lem:packet`; Lemma B.1 · `lem:local` | 5 | 937 |
+| [comparator-06.json](comparator-06.json) | Corollary 1.7 · `cor:cov`; Theorem 1.1 · `th:contrast`; Lemma 2.2 · `lem:stats` | 3 | 931 |
+| [comparator-07.json](comparator-07.json) | Proposition 4.5 · `pr:many`; Theorem 4.1 · `th:class`; Lemma 4.2 · `lem:powers` | 3 | 934 |
+| [comparator-08.json](comparator-08.json) | Theorem 1.5 · `th:main`; Lemma 4.4 · `lem:restore` | 5 | 885 |
+| [comparator-09.json](comparator-09.json) | Proposition 2.7 · `prop:gradient`; Lemma 2.6 · `lem:fieldder` | 2 | 889 |
+| [comparator-10.json](comparator-10.json) | Lemma 4.3 · `lem:est`; Lemma 2.1 · `lem:mom` | 4 | 819 |
+| [comparator-11.json](comparator-11.json) | Theorem 3.3 · `thm:tagged`; Proposition 2.3 · `prop:criterion`; Theorem 1.2 · `thm:main` | 9 | 936 |
+| [comparator-12.json](comparator-12.json) | Theorem 6.1 · `th:round`; Corollary 1.3 · `cor:global` | 3 | 954 |
+| [comparator-13.json](comparator-13.json) | Lemma 2.5 · `lem:pair` | 1 | 660 |
+| [comparator-14.json](comparator-14.json) | Corollary 2.8 · `cor:contig`; Corollary 1.4 · `cor:weak` | 4 | 692 |
+| [comparator-15.json](comparator-15.json) | Lemma 5.1 · `lem:perturb` | 1 | 447 |
+
+The matching metadata is `registrations/NN/formalization.yaml`. Each configuration is intended for a separate Palomar entry; the proof tree is not duplicated. All 15 Challenge modules elaborated successfully with Lean 4.35.0 on December 23, 2026 (the named theorem holes are intentional). This does not verify the Solutions or constitute a new Comparator result.
+
+## Build and verification
+
+Use the pinned toolchain and unchanged `lake-manifest.json`; obtain Mathlib cache, then `lake build`. Run each challenge separately and compare with its matching configuration using the official pinned Comparator and independent kernels. The original release includes additional diagnostics documented at its verification link above; the diagnostic files in this copy have only a required module header added for registry intake.

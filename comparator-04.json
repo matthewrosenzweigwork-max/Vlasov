@@ -1,0 +1,19 @@
+{
+  "challenge_module": "KRChallenge04",
+  "solution_module": "KRSolution04",
+  "theorem_names": [
+    "KineticRiesz.LaneH.pr_gibbs_slow_part2",
+    "KineticRiesz.LaneH.pr_gibbs_slow_budget",
+    "KineticRiesz.LaneH.pr_gibbs_slow_budget_part1",
+    "KineticRiesz.LaneH.pr_gibbs_slow_budget_part2",
+    "KineticRiesz.LaneH.th_slow",
+    "KineticRiesz.LaneH.th_slow_part1",
+    "KineticRiesz.LaneH.th_slow_part2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

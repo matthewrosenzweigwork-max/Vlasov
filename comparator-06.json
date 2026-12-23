@@ -1,0 +1,15 @@
+{
+  "challenge_module": "KRChallenge06",
+  "solution_module": "KRSolution06",
+  "theorem_names": [
+    "KineticRiesz.LaneG.cor_cov",
+    "KineticRiesz.LaneG.th_contrast",
+    "KineticRiesz.lem_stats"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

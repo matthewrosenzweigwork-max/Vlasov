@@ -1,0 +1,17 @@
+{
+  "challenge_module": "KRChallenge05",
+  "solution_module": "KRSolution05",
+  "theorem_names": [
+    "KineticRiesz.LaneH.lem_gavg_v3",
+    "KineticRiesz.LaneH.lem_gavg_literal_v3",
+    "KineticRiesz.LaneH.lem_gavg_literal_of_forall_v3",
+    "KineticRiesz.LaneH.lem_packet",
+    "KineticRiesz.lem_local"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

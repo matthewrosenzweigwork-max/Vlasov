@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: On the propagation of chaos for kinetic Riesz systems — Proposition 6.5, Theorem 1.6
+  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Proposition 6.5 · `pr:gibbs`:
+    The failure constructions can be taken with modulated Gibbs reference laws. Selected declarations: KineticRiesz.LaneH.pr_gibbs_round,
+    KineticRiesz.LaneH.pr_gibbs_failure, KineticRiesz.LaneH.pr_gibbs_slow, KineticRiesz.LaneH.pr_gibbs_slow_part1.
+    Theorem 1.6 · `th:failure`: Correlated, compactly supported initial data satisfying the energy condition for
+    which chaos fails at time one, with the rate of the relative entropy and two-sided bounds in the logarithmic
+    case. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  authors:
+  - Matthew Rosenzweig
+  license: Apache-2.0
+  responsible_maintainers:
+  - Matthew Rosenzweig
+classification:
+  arxiv:
+  - math.AP
+  - math.PR
+  msc2020:
+  - 82C40
+sources:
+- title: On the propagation of chaos for kinetic Riesz systems
+  authors:
+  - Matthew Rosenzweig
+  id: https://hexagonmath.org/2612.02022v1
+  type: paper
+  relationship: formalizes
+  location: Proposition 6.5 · `pr:gibbs`; Theorem 1.6 · `th:failure`
+  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
+    configuration.
+related_formalizations:
+- id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
+  relationship: builds-on
+  note: The candidate copies the previously released substantive Lean proofs verbatim, pinning the original release
+    commit. This is a packaging adaptation, not new proof work.
+status:
+  scope: The submitted comparison covers only the listed theorem declarations. The repository contains the complete
+    checked Lean development from the published release, including all 59 manuscript-mapped declarations and the
+    additional tagged smooth-truncation witness; other configurations cover other claims. Some supporting statements
+    are narrower; see docs/ERRATA-AND-DEVIATIONS.md. No claim of human line-by-line proof review or Palomar registration
+    is made. The i.i.d. 3D Coulomb question remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.5
+    - Claude Sonnet 5.5
+    - Claude Haiku 5.5
+  - method: agent
+    prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
+  - method: agent
+    framework: ChatGPT
+    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
+      No mathematical proof bodies were changed.
+  notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
+    by AI. See docs/CREDITS.md.
+fidelity:
+  divergences: See the public release's docs/ERRATA-AND-DEVIATIONS.md and docs/STATEMENT_MAPPING.md, including all
+    45 documented deviations. This configuration selects only the declarations in the alignment.
+review:
+  status: agent-reviewed
+  notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
+    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
+    as new Palomar receipts.
+alignment:
+  namespace: KineticRiesz
+  statements:
+  - source: Proposition 6.5 · `pr:gibbs`
+    lean: KineticRiesz.LaneH.pr_gibbs_round
+    module: KineticRiesz.Frozen.LaneH.PrGibbsRound
+    status: proved
+    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
+      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
+      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
+      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+  - source: Proposition 6.5 · `pr:gibbs`
+    lean: KineticRiesz.LaneH.pr_gibbs_failure
+    module: KineticRiesz.Frozen.LaneH.PrGibbsFailure
+    status: proved
+    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
+      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
+      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
+      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+  - source: Proposition 6.5 · `pr:gibbs`
+    lean: KineticRiesz.LaneH.pr_gibbs_slow
+    module: KineticRiesz.Frozen.LaneH.PrGibbsSlow
+    status: proved
+    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
+      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
+      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
+      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+  - source: Proposition 6.5 · `pr:gibbs`
+    lean: KineticRiesz.LaneH.pr_gibbs_slow_part1
+    module: KineticRiesz.Frozen.LaneH.PrGibbsSlowPart1
+    status: proved
+    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
+      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
+      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
+      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+  - source: Theorem 1.6 · `th:failure`
+    lean: KineticRiesz.LaneG.th_failure
+    module: KineticRiesz.Frozen.LaneG.ThFailure
+    status: proved
+    note: All clauses share one set of witnesses. Survival and measurability conjuncts are added. The limsup bound
+      is written in an equivalent epsilon form.
+acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
+  notices remain in THIRD-PARTY.md.

@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: On the propagation of chaos for kinetic Riesz systems — Corollary 1.7, Theorem 1.1, Lemma 2.2
+  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Corollary 1.7 · `cor:cov`:
+    Extends the contrast theorem to further Riesz exponents, with two refinements: product initial data in the propagation
+    range, and convergence up to the maximal time in the orbit case. Theorem 1.1 · `th:contrast`: In dimensions
+    3 and 4 with Coulomb-type interaction, one smooth initial density admits two correlated symmetric initial laws,
+    one propagating chaos and one not, whose mixture keeps a nonzero covariance at time one. Lemma 2.2 · `lem:stats`:
+    L2, moment, tail and triple-sum bounds for degenerate U-statistics. The i.i.d. three-dimensional Coulomb case
+    is not resolved.'
+  authors:
+  - Matthew Rosenzweig
+  license: Apache-2.0
+  responsible_maintainers:
+  - Matthew Rosenzweig
+classification:
+  arxiv:
+  - math.AP
+  - math.PR
+  msc2020:
+  - 82C40
+sources:
+- title: On the propagation of chaos for kinetic Riesz systems
+  authors:
+  - Matthew Rosenzweig
+  id: https://hexagonmath.org/2612.02022v1
+  type: paper
+  relationship: formalizes
+  location: Corollary 1.7 · `cor:cov`; Theorem 1.1 · `th:contrast`; Lemma 2.2 · `lem:stats`
+  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
+    configuration.
+related_formalizations:
+- id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
+  relationship: builds-on
+  note: The candidate copies the previously released substantive Lean proofs verbatim, pinning the original release
+    commit. This is a packaging adaptation, not new proof work.
+status:
+  scope: The submitted comparison covers only the listed theorem declarations. The repository contains the complete
+    checked Lean development from the published release, including all 59 manuscript-mapped declarations and the
+    additional tagged smooth-truncation witness; other configurations cover other claims. Some supporting statements
+    are narrower; see docs/ERRATA-AND-DEVIATIONS.md. No claim of human line-by-line proof review or Palomar registration
+    is made. The i.i.d. 3D Coulomb question remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.5
+    - Claude Sonnet 5.5
+    - Claude Haiku 5.5
+  - method: agent
+    prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
+  - method: agent
+    framework: ChatGPT
+    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
+      No mathematical proof bodies were changed.
+  notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
+    by AI. See docs/CREDITS.md.
+fidelity:
+  divergences: See the public release's docs/ERRATA-AND-DEVIATIONS.md and docs/STATEMENT_MAPPING.md, including all
+    45 documented deviations. This configuration selects only the declarations in the alignment.
+review:
+  status: agent-reviewed
+  notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
+    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
+    as new Palomar receipts.
+alignment:
+  namespace: KineticRiesz
+  statements:
+  - source: Corollary 1.7 · `cor:cov`
+    lean: KineticRiesz.LaneG.cor_cov
+    module: KineticRiesz.Frozen.LaneG.CorCov
+    status: proved
+    note: The two refinements bind their own witnesses, following separate source sentences. The standing condition
+      s < d - 1 is not a premise; each case implies it.
+  - source: Theorem 1.1 · `th:contrast`
+    lean: KineticRiesz.LaneG.th_contrast
+    module: KineticRiesz.Frozen.LaneG.ThContrast
+    status: proved
+    note: 'Adds conclusion-side strengthenings: almost-sure unique collision-free survival, measurability of the
+      time-one particle map, and existence and uniqueness of the smooth solution and flow. Limsup and liminf bounds
+      are written in an equivalent epsilon/eventually form. The i.i.d. three-dimensional Coulomb question is not
+      claimed.'
+  - source: Lemma 2.2 · `lem:stats`
+    lean: KineticRiesz.lem_stats
+    module: KineticRiesz.Frozen.LaneB.LemStats
+    status: proved
+    note: Stated for an arbitrary probability law (a strengthening). A nonnegativity premise on a bound is a typing
+      artifact of the encoding, implied by the source's norm bound. The constant the source calls absolute is chosen
+      after the dimension, so it may depend on d; under the literal reading this is narrower (C14 in the errata-and-deviations
+      record).
+acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
+  notices remain in THIRD-PARTY.md.

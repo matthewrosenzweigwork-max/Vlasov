@@ -1,0 +1,16 @@
+{
+  "challenge_module": "KRChallenge10",
+  "solution_module": "KRSolution10",
+  "theorem_names": [
+    "KineticRiesz.LaneF.lem_est",
+    "KineticRiesz.LaneF.exists_smooth_step",
+    "KineticRiesz.LaneF.exists_dyadicPartition",
+    "KineticRiesz.lem_mom"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

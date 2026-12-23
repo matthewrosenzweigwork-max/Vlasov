@@ -1,0 +1,152 @@
+version: v0.4
+project:
+  name: On the propagation of chaos for kinetic Riesz systems — Theorem 3.1, Theorem 3.3, Proposition 2.3, Theorem
+    1.2
+  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Theorem 3.1 · `thm:fluct`:
+    Convergence of the fluctuation field in a negative Sobolev space to the linearized evolution of the initial
+    fluctuation, Gaussian for i.i.d. data, with a duality extension. Selected declarations: KineticRiesz.prodLaw_isProbabilityMeasure.
+    Theorem 3.3 · `thm:tagged`: Joint central limit theorem for tagged-particle deviations and the fluctuation field
+    for i.i.d. data, with a conditionally Gaussian structure. Proposition 2.3 · `prop:criterion`: A criterion: approximants
+    with controlled logarithmic gradients imply collision-free dynamics with high probability, path convergence,
+    contiguity and total-variation convergence of marginals. Theorem 1.2 · `thm:main`: Propagation of chaos for
+    kinetic systems with Riesz-type singular forces and weighted admissible data, before the existence time of the
+    limit, for initial laws contiguous to the product law. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  authors:
+  - Matthew Rosenzweig
+  license: Apache-2.0
+  responsible_maintainers:
+  - Matthew Rosenzweig
+classification:
+  arxiv:
+  - math.AP
+  - math.PR
+  msc2020:
+  - 82C40
+sources:
+- title: On the propagation of chaos for kinetic Riesz systems
+  authors:
+  - Matthew Rosenzweig
+  id: https://hexagonmath.org/2612.02022v1
+  type: paper
+  relationship: formalizes
+  location: Theorem 3.1 · `thm:fluct`; Theorem 3.3 · `thm:tagged`; Proposition 2.3 · `prop:criterion`; Theorem 1.2
+    · `thm:main`
+  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
+    configuration.
+related_formalizations:
+- id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
+  relationship: builds-on
+  note: The candidate copies the previously released substantive Lean proofs verbatim, pinning the original release
+    commit. This is a packaging adaptation, not new proof work.
+status:
+  scope: The submitted comparison covers only the listed theorem declarations. The repository contains the complete
+    checked Lean development from the published release, including all 59 manuscript-mapped declarations and the
+    additional tagged smooth-truncation witness; other configurations cover other claims. Some supporting statements
+    are narrower; see docs/ERRATA-AND-DEVIATIONS.md. No claim of human line-by-line proof review or Palomar registration
+    is made. The i.i.d. 3D Coulomb question remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.5
+    - Claude Sonnet 5.5
+    - Claude Haiku 5.5
+  - method: agent
+    prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
+  - method: agent
+    framework: ChatGPT
+    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
+      No mathematical proof bodies were changed.
+  notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
+    by AI. See docs/CREDITS.md.
+fidelity:
+  divergences: See the public release's docs/ERRATA-AND-DEVIATIONS.md and docs/STATEMENT_MAPPING.md, including all
+    45 documented deviations. This configuration selects only the declarations in the alignment.
+review:
+  status: agent-reviewed
+  notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
+    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
+    as new Palomar receipts.
+alignment:
+  namespace: KineticRiesz
+  statements:
+  - source: Theorem 3.1 · `thm:fluct`
+    lean: KineticRiesz.prodLaw_isProbabilityMeasure
+    module: KineticRiesz.Frozen.LaneE.ProdLawIsProbabilityMeasure
+    status: proved
+    note: Uses the 1/(N-1) normalization of the numbered statement; the remark on the 1/N normalization lies outside
+      it and is not formalized. The duality clause uses definitions transcribed from two cited preprints. The six
+      supporting declarations are existence, integrability and well-definedness facts used by this row and the next.
+  - source: Theorem 3.3 · `thm:tagged`
+    lean: KineticRiesz.Fluct.standardBorel_tagSpace
+    module: KineticRiesz.Frozen.LaneE.StandardBorelTagSpace
+    status: proved
+    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
+      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
+      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
+      facts about the tag space are separate declarations. See the note on non-vacuity below.
+  - source: Theorem 3.3 · `thm:tagged`
+    lean: KineticRiesz.Fluct.borelSpace_tagSpace
+    module: KineticRiesz.Frozen.LaneE.BorelSpaceTagSpace
+    status: proved
+    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
+      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
+      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
+      facts about the tag space are separate declarations. See the note on non-vacuity below.
+  - source: Theorem 3.3 · `thm:tagged`
+    lean: KineticRiesz.Fluct.secondCountable_tagSpace
+    module: KineticRiesz.Frozen.LaneE.SecondCountableTagSpace
+    status: proved
+    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
+      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
+      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
+      facts about the tag space are separate declarations. See the note on non-vacuity below.
+  - source: Theorem 3.3 · `thm:tagged`
+    lean: KineticRiesz.thm_tagged
+    module: KineticRiesz.Frozen.LaneE.ThmTagged
+    status: proved
+    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
+      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
+      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
+      facts about the tag space are separate declarations. See the note on non-vacuity below.
+  - source: Theorem 3.3 · `thm:tagged`
+    lean: KineticRiesz.exists_isSmoothTruncation
+    module: KineticRiesz.Frozen.LaneE.ExistsIsSmoothTruncation
+    status: proved
+    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
+      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
+      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
+      facts about the tag space are separate declarations. See the note on non-vacuity below. Additional witness
+      to the nonvacuity of the tagged theorem; not a numbered claim.
+  - source: Proposition 2.3 · `prop:criterion`
+    lean: KineticRiesz.prop_criterion
+    module: KineticRiesz.Frozen.LaneB.PropCriterion
+    status: proved
+    note: The criterion's index m ranges over positive integers and Lipschitz regularity is required only on the
+      time interval; both weaken the hypothesis and so strengthen the result. Measurability conjuncts are added.
+  - source: Theorem 1.2 · `thm:main`
+    lean: KineticRiesz.thm_main
+    module: KineticRiesz.Frozen.LaneC.ThmMain
+    status: proved
+    note: Split into the main theorem and a helper showing that the simpler sufficient condition implies the length
+      condition; together they cover the in-particular clause. Uniqueness of the solution and flow on the time interval,
+      and a measurability conjunct, are added as conclusions. Total variation is the unhalved distance, which does
+      not affect limits equal to zero.
+  - source: Theorem 1.2 · `thm:main`
+    lean: KineticRiesz.thm_main_easy_implies_length
+    module: KineticRiesz.Frozen.LaneC.ThmMainEasyImpliesLength
+    status: proved
+    note: Split into the main theorem and a helper showing that the simpler sufficient condition implies the length
+      condition; together they cover the in-particular clause. Uniqueness of the solution and flow on the time interval,
+      and a measurability conjunct, are added as conclusions. Total variation is the unhalved distance, which does
+      not affect limits equal to zero.
+acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
+  notices remain in THIRD-PARTY.md.

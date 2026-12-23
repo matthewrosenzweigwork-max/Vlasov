@@ -1,0 +1,15 @@
+{
+  "challenge_module": "KRChallenge07",
+  "solution_module": "KRSolution07",
+  "theorem_names": [
+    "KineticRiesz.LaneF.pr_many",
+    "KineticRiesz.LaneF.th_class",
+    "KineticRiesz.LaneF.lem_powers"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

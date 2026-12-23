@@ -1,0 +1,14 @@
+{
+  "challenge_module": "KRChallenge03",
+  "solution_module": "KRSolution03",
+  "theorem_names": [
+    "KineticRiesz.LaneF.cor_equal",
+    "KineticRiesz.LaneF.pr_continuum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

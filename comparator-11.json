@@ -1,0 +1,21 @@
+{
+  "challenge_module": "KRChallenge11",
+  "solution_module": "KRSolution11",
+  "theorem_names": [
+    "KineticRiesz.prodLaw_isProbabilityMeasure",
+    "KineticRiesz.Fluct.standardBorel_tagSpace",
+    "KineticRiesz.Fluct.borelSpace_tagSpace",
+    "KineticRiesz.Fluct.secondCountable_tagSpace",
+    "KineticRiesz.thm_tagged",
+    "KineticRiesz.exists_isSmoothTruncation",
+    "KineticRiesz.prop_criterion",
+    "KineticRiesz.thm_main",
+    "KineticRiesz.thm_main_easy_implies_length"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

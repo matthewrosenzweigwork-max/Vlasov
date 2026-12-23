@@ -1,0 +1,106 @@
+version: v0.4
+project:
+  name: On the propagation of chaos for kinetic Riesz systems — Theorem 1.5, Lemma 4.4
+  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Theorem 1.5 · `th:main`:
+    For rotation-admissible initial data satisfying the orbit conditions, construction of symmetric N-particle initial
+    laws for which path convergence, fixed-label laws and tracking hold before the maximal time, with transfer of
+    regularity. Lemma 4.4 · `lem:restore`: Prescribing the first marginal by mixing with a product law, with control
+    of relative entropy and energy. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  authors:
+  - Matthew Rosenzweig
+  license: Apache-2.0
+  responsible_maintainers:
+  - Matthew Rosenzweig
+classification:
+  arxiv:
+  - math.AP
+  - math.PR
+  msc2020:
+  - 82C40
+sources:
+- title: On the propagation of chaos for kinetic Riesz systems
+  authors:
+  - Matthew Rosenzweig
+  id: https://hexagonmath.org/2612.02022v1
+  type: paper
+  relationship: formalizes
+  location: Theorem 1.5 · `th:main`; Lemma 4.4 · `lem:restore`
+  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
+    configuration.
+related_formalizations:
+- id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
+  relationship: builds-on
+  note: The candidate copies the previously released substantive Lean proofs verbatim, pinning the original release
+    commit. This is a packaging adaptation, not new proof work.
+status:
+  scope: The submitted comparison covers only the listed theorem declarations. The repository contains the complete
+    checked Lean development from the published release, including all 59 manuscript-mapped declarations and the
+    additional tagged smooth-truncation witness; other configurations cover other claims. Some supporting statements
+    are narrower; see docs/ERRATA-AND-DEVIATIONS.md. No claim of human line-by-line proof review or Palomar registration
+    is made. The i.i.d. 3D Coulomb question remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.5
+    - Claude Sonnet 5.5
+    - Claude Haiku 5.5
+  - method: agent
+    prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
+  - method: agent
+    framework: ChatGPT
+    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
+      No mathematical proof bodies were changed.
+  notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
+    by AI. See docs/CREDITS.md.
+fidelity:
+  divergences: See the public release's docs/ERRATA-AND-DEVIATIONS.md and docs/STATEMENT_MAPPING.md, including all
+    45 documented deviations. This configuration selects only the declarations in the alignment.
+review:
+  status: agent-reviewed
+  notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
+    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
+    as new Palomar receipts.
+alignment:
+  namespace: KineticRiesz
+  statements:
+  - source: Theorem 1.5 · `th:main`
+    lean: KineticRiesz.LaneF.th_main
+    module: KineticRiesz.Frozen.LaneF.ThMain
+    status: proved
+    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
+      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+  - source: Theorem 1.5 · `th:main`
+    lean: KineticRiesz.LaneF.extra_iff_poly
+    module: KineticRiesz.Frozen.LaneF.ExtraIffPoly
+    status: proved
+    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
+      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+  - source: Theorem 1.5 · `th:main`
+    lean: KineticRiesz.LaneF.extra_of_lt_two_div
+    module: KineticRiesz.Frozen.LaneF.ExtraOfLtTwoDiv
+    status: proved
+    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
+      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+  - source: Theorem 1.5 · `th:main`
+    lean: KineticRiesz.LaneF.extra_four_iff
+    module: KineticRiesz.Frozen.LaneF.ExtraFourIff
+    status: proved
+    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
+      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+  - source: Lemma 4.4 · `lem:restore`
+    lean: KineticRiesz.LaneF.lem_restore
+    module: KineticRiesz.Frozen.LaneF.LemRestore
+    status: proved
+    note: Entropy inequalities are stated in the extended nonnegative reals. Truncation 'at any fixed level' is
+      stated for all real levels.
+acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
+  notices remain in THIRD-PARTY.md.
