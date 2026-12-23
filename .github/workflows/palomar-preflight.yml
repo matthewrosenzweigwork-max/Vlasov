@@ -8,7 +8,7 @@ on:
         description: Comparator configuration
         required: true
         type: choice
-        default: '11'
+        default: '16'
         options:
           - '01'
           - '02'
@@ -25,6 +25,7 @@ on:
           - '13'
           - '14'
           - '15'
+          - '16'
 permissions:
   contents: read
 jobs:
@@ -34,8 +35,8 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
-      request_id: preflight0${{ inputs.group || '11' }}
+      request_id: preflight0${{ inputs.group || '16' }}
       mode: full
       execution_profile: palomar-standard-v1
       options: >-
-        {"comparator_config_path":"comparator-${{ inputs.group || '11' }}.json","formalization_metadata_path":"registrations/${{ inputs.group || '11' }}/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}
+        {"comparator_config_path":"comparator-${{ inputs.group || '16' }}.json","formalization_metadata_path":"registrations/${{ inputs.group || '16' }}/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}

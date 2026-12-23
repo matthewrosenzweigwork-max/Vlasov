@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KRChallenge16",
+  "solution_module": "KRSolution16",
+  "theorem_names": [
+    "PalomarKineticRiesz.thm_main"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

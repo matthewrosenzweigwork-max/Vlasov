@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: On the propagation of chaos for kinetic Riesz systems — Theorem 1.2
+  description: Lean formalization of Theorem 1.2 (propagation of chaos) for kinetic systems with Riesz-type
+    singular forces and weighted admissible data, before the existence time of the limit, for initial laws
+    contiguous to the product law. This comparison covers the principal positive propagation-of-chaos statement
+    only (excluding its separate easy-implies-length helper), including both normalizations, path convergence,
+    contiguity and total-variation convergence of sublinear marginals. The i.i.d. three-dimensional Coulomb
+    case remains open.
+  authors:
+  - Matthew Rosenzweig
+  license: Apache-2.0
+  responsible_maintainers:
+  - Matthew Rosenzweig
+classification:
+  arxiv:
+  - math.AP
+  - math.PR
+  msc2020:
+  - 82C40
+sources:
+- title: On the propagation of chaos for kinetic Riesz systems
+  authors:
+  - Matthew Rosenzweig
+  id: https://hexagonmath.org/2612.02022v1
+  type: paper
+  relationship: formalizes
+  location: Theorem 1.2 · thm:main
+  note: The comparison selects PalomarKineticRiesz.thm_main; the Solution transports the original KineticRiesz.thm_main
+    from the unchanged release to an independently copied mathematical statement in a disjoint namespace.
+related_formalizations:
+- id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
+  relationship: builds-on
+  note: The candidate copies the previously released substantive Lean proofs verbatim, pinning the original
+    release commit. This is a packaging adaptation, not new proof work.
+status:
+  scope: This configuration covers only the principal statement of manuscript Theorem 1.2 (not the separate
+    helper for the easier sufficient condition). All original 59 manuscript-mapped declarations and the extra
+    smooth-truncation witness remain in the repository; the other configurations are preserved and are not
+    claimed Palomar-verified by this configuration.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.5
+    - Claude Sonnet 5.5
+    - Claude Haiku 5.5
+  - method: agent
+    prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
+  - method: agent
+    framework: ChatGPT
+    prompting_notes: Constructed the independent statement surface and a transport wrapper from the unchanged
+      release. No original mathematical proof body is modified.
+  notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was
+    performed by AI. See docs/CREDITS.md.
+fidelity:
+  divergences: See docs/ERRATA-AND-DEVIATIONS.md and docs/STATEMENT_MAPPING.md in the original release. Namespace
+    changes do not change the mathematical statement; the Solution explicitly transports the original theorem
+    through equal definitions and a structure equivalence. Only Theorem 1.2 is compared here.
+review:
+  status: agent-reviewed
+  notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The
+    released proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This
+    packaging uses a separate namespace for the statement surface; the Solution contains a checked transport
+    from the original theorem if the Comparator verification succeeds. No Palomar registration is claimed.
+alignment:
+  namespace: PalomarKineticRiesz
+  statements:
+  - source: Theorem 1.2 (main statement) · thm:main
+    lean: PalomarKineticRiesz.thm_main
+    module: KRSolution16
+    status: proved
+    note: The Solution imports the exact published declaration KineticRiesz.thm_main and transports it to independently
+      copied statement definitions using explicit checked equalities and an equivalence for the weighted characteristic-solution
+      structure. The helper KineticRiesz.thm_main_easy_implies_length is retained but not compared in this
+      entry.
+acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party
+  source notices remain in THIRD-PARTY.md.

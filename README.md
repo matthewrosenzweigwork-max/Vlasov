@@ -9,7 +9,7 @@ This candidate copies the verified Lean code from [the published Vlasov release]
 - [Statement correspondence](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/STATEMENT_MAPPING.md) and [deviations](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/ERRATA-AND-DEVIATIONS.md).
 - [Original verification](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/VERIFICATION.md) and [credits](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/CREDITS.md).
 
-Each challenge is assembled from the released frozen definitions and statement heads. Only the named theorem proof bodies are replaced by deliberate holes. Each corresponding solution module imports the existing proved declarations. There are 59 manuscript-mapped theorem declarations and one additional smooth-truncation witness. Any repeated support declaration is explicitly included in the comparison. Independent statement review of the original frozen heads is distinct from the new challenge packaging.
+The original 15 Challenges are assembled from the released frozen definitions and statement heads with deliberate holes for the selected proofs. Configuration 16 is a separate pilot for the principal propagation theorem, with independently copied statement definitions in namespace `PalomarKineticRiesz`, and a Solution that imports and transports the original proved theorem. There are 59 manuscript-mapped theorem declarations and one additional smooth-truncation witness. Any repeated support declaration is explicitly included in the comparison. Independent statement review of the original frozen heads is distinct from the new challenge packaging.
 
 ## Configurations
 
@@ -30,8 +30,11 @@ Each challenge is assembled from the released frozen definitions and statement h
 | [comparator-13.json](comparator-13.json) | Lemma 2.5 · `lem:pair` | 1 | 660 |
 | [comparator-14.json](comparator-14.json) | Corollary 2.8 · `cor:contig`; Corollary 1.4 · `cor:weak` | 4 | 692 |
 | [comparator-15.json](comparator-15.json) | Lemma 5.1 · `lem:perturb` | 1 | 447 |
+| [comparator-16.json](comparator-16.json) | Theorem 1.2 · `thm:main` (principal statement only) | 1 | 389 |
 
-The matching metadata is `registrations/NN/formalization.yaml`. Each configuration is intended for a separate Palomar entry; the proof tree is not duplicated. All 15 Challenge modules elaborated successfully with Lean 4.35.0 on December 23, 2026 (the named theorem holes are intentional). This does not verify the Solutions or constitute a new Comparator result.
+The matching metadata is `registrations/NN/formalization.yaml`. Each configuration is intended for a separate Palomar entry; the proof tree is not duplicated. All 15 Challenge modules elaborated successfully with Lean 4.35.0 on December 23, 2026 (the named theorem holes are intentional). This does not verify the Solutions or constitute a new Comparator result. The initial official configuration 11 preflight rejected a strict syntactic discrepancy caused by generated nested-proof names in the flattened Challenge; it is not a successful comparison.
+
+Configuration 16 keeps both the original proof tree and all 15 earlier configurations. Its exact statement and definition closure passed a local invocation of the pinned Comparison routine against a proof-free diagnostic of the original statement. The diagnostic deliberately had a proof hole and does not certify any proof. It is not part of this repository. The proof-bearing Solution imports the original theorem and supplies a transport through definitional equalities and a direct equivalence of the two characteristic-solution structures. The official preflight must verify the actual proof-bearing Solution. No other declarations are claimed verified by configuration 16.
 
 ## Build and verification
 
