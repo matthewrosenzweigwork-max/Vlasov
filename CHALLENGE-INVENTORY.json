@@ -1052,13 +1052,13 @@
       "Lemma 5.1 \u00b7 `lem:perturb`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneG.lem_perturb"
+      "PalomarKR15.LaneG.lem_perturb"
     ],
     "declared_targets": [
       "KineticRiesz.LaneG.lem_perturb"
     ],
-    "lines": 447,
-    "bytes": 18660,
+    "lines": 451,
+    "bytes": 18802,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -1088,6 +1088,9 @@
       "KineticRiesz/Frozen/Shared/odeField.lean",
       "KineticRiesz/Frozen/LaneG/LemPerturb.lean"
     ],
-    "challenge_sha256": "f46f7c3842f8ee0fdc6563a805b531ab8d8ac4480c001967fe0cacbb9313f3ca"
+    "challenge_sha256": "cbd7f4197e807718e9e8ea1cc9c38a4e92119ebe01046d1ffe98460b6e3baa09",
+    "original_theorem_names": [
+      "KineticRiesz.LaneG.lem_perturb"
+    ]
   }
 }

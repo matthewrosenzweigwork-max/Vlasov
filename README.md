@@ -9,7 +9,7 @@ This candidate copies the verified Lean code from [the published Vlasov release]
 - [Statement correspondence](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/STATEMENT_MAPPING.md) and [deviations](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/ERRATA-AND-DEVIATIONS.md).
 - [Original verification](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/VERIFICATION.md) and [credits](https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz/Lean/docs/CREDITS.md).
 
-The original 15 Challenges are assembled from the released frozen definitions and statement heads with deliberate holes for the selected proofs. Configuration 16 is a separate pilot for the principal propagation theorem, with independently copied statement definitions in namespace `PalomarKineticRiesz`, and a Solution that imports and transports the original proved theorem. There are 59 manuscript-mapped theorem declarations and one additional smooth-truncation witness. Any repeated support declaration is explicitly included in the comparison. Independent statement review of the original frozen heads is distinct from the new challenge packaging.
+The original Challenges are assembled from the released frozen definitions and statement heads with deliberate holes for the selected proofs. Configuration 16 is a separate pilot for the principal propagation theorem, with independently copied statement definitions in namespace `PalomarKineticRiesz`, and a Solution that imports and transports the original proved theorem. There are 59 manuscript-mapped theorem declarations and one additional smooth-truncation witness. Any repeated support declaration is explicitly included in the comparison. Independent statement review of the original frozen heads is distinct from the new challenge packaging.
 
 ## Configurations
 
@@ -29,7 +29,7 @@ The original 15 Challenges are assembled from the released frozen definitions an
 | [comparator-12.json](comparator-12.json) | Theorem 6.1 · `th:round`; Corollary 1.3 · `cor:global` | 3 | 954 |
 | [comparator-13.json](comparator-13.json) | Lemma 2.5 · `lem:pair` | 1 | 660 |
 | [comparator-14.json](comparator-14.json) | Corollary 2.8 · `cor:contig`; Corollary 1.4 · `cor:weak` | 4 | 692 |
-| [comparator-15.json](comparator-15.json) | Lemma 5.1 · `lem:perturb` | 1 | 447 |
+| [comparator-15.json](comparator-15.json) | Lemma 5.1 · `lem:perturb` (independent copied statement, proof transport) | 1 | 451 |
 | [comparator-16.json](comparator-16.json) | Theorem 1.2 · `thm:main` (principal statement only) | 1 | 389 |
 
 The matching metadata is `registrations/NN/formalization.yaml`. Each configuration is intended for a separate Palomar entry; the proof tree is not duplicated. All 15 Challenge modules elaborated successfully with Lean 4.35.0 on December 23, 2026 (the named theorem holes are intentional). This does not verify the Solutions or constitute a new Comparator result. The initial official configuration 11 preflight rejected a strict syntactic discrepancy caused by generated nested-proof names in the flattened Challenge; it is not a successful comparison.
@@ -39,3 +39,5 @@ Configuration 16 keeps both the original proof tree and all 15 earlier configura
 ## Build and verification
 
 Use the pinned toolchain and unchanged `lake-manifest.json`; obtain Mathlib cache, then `lake build`. Run each challenge separately and compare with its matching configuration using the official pinned Comparator and independent kernels. The original release includes additional diagnostics documented at its verification link above; the diagnostic files in this copy have only a required module header added for registry intake.
+
+Configuration 15 now uses the independently copied statements in `PalomarKR15`. Its Solution imports the unchanged original `KineticRiesz.LaneG.lem_perturb` and transports its proof to the equivalent copied proposition. The prior flattened Challenge comparison rejected a constant-identity discrepancy at `IsGroupOrbit`, not a mathematical proof; fresh full verification is required for this revision.

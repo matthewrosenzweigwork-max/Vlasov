@@ -23,8 +23,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Lemma 5.1 · `lem:perturb`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: The independent copied statement is compared against the Solution, which imports and transports the unchanged
+    released Lean theorem KineticRiesz.LaneG.lem_perturb.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -54,8 +54,8 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations,
+      with an independently copied statement surface and transport from the unchanged original proof.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -68,15 +68,17 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR15
   statements:
   - source: Lemma 5.1 · `lem:perturb`
-    lean: KineticRiesz.LaneG.lem_perturb
-    module: KineticRiesz.Frozen.LaneG.LemPerturb
+    lean: PalomarKR15.LaneG.lem_perturb
+    module: KRSolution15
     status: proved
-    note: The coupling, the exponents, the radii and the other allowed-set parameters are universally quantified
-      (strengthenings). Existence and uniqueness of the exact trajectory are added as conclusions. The bounds are
-      asserted for all sufficiently large N, and for triples on the line the small neighbourhood of the reference
-      triple is existential; under a literal 'every N' reading this is narrower (S10).
+    note: The original target is KineticRiesz.LaneG.lem_perturb; the Solution transports it to the independently
+      copied mathematical statement in a distinct namespace. The coupling, the exponents, the radii and the other
+      allowed-set parameters are universally quantified (strengthenings). Existence and uniqueness of the exact
+      trajectory are added as conclusions. The bounds are asserted for all sufficiently large N, and for triples
+      on the line the small neighbourhood of the reference triple is existential; under a literal 'every N' reading
+      this is narrower (S10).
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.
