@@ -2,13 +2,13 @@
   "challenge_module": "KRChallenge01",
   "solution_module": "KRSolution01",
   "theorem_names": [
-    "KineticRiesz.thm_fluct",
-    "KineticRiesz.linBackward_existsUnique",
-    "KineticRiesz.kernel_locallyIntegrable",
-    "KineticRiesz.exists_isRadialCutoff",
-    "KineticRiesz.exists_isPhaseCutoff",
-    "KineticRiesz.exists_isTestFamily",
-    "KineticRiesz.prodLaw_isProbabilityMeasure"
+    "PalomarKR01.thm_fluct",
+    "PalomarKR01.linBackward_existsUnique",
+    "PalomarKR01.kernel_locallyIntegrable",
+    "PalomarKR01.exists_isRadialCutoff",
+    "PalomarKR01.exists_isPhaseCutoff",
+    "PalomarKR01.exists_isTestFamily",
+    "PalomarKR01.prodLaw_isProbabilityMeasure"
   ],
   "definition_names": [],
   "permitted_axioms": [

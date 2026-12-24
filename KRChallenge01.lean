@@ -35,21 +35,21 @@ public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory
 /-- Position space `ℝ^d` (R-1). -/
 abbrev Pos (d : ℕ) := EuclideanSpace ℝ (Fin d)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory
 /-- Phase space `𝔻 = ℝ^d × ℝ^d`, `z = (x, v)` (L119). Product (max) norm, R-2 / W-2. -/
 abbrev Phase (d : ℕ) := Pos d × Pos d
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -57,10 +57,10 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Configurations `𝐙 = (Z_1, …, Z_N) ∈ 𝔻^N` (𝔻 at l.119). -/
 abbrev Config (d N : ℕ) := Fin N → Phase d
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -68,31 +68,31 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Contiguity (l.166-169); plain measures, so subprobabilities are allowed (l.170). -/
 def ContiguousTo {d : ℕ} (G P : (N : ℕ) → Measure (Config d N)) : Prop :=
   ∀ A : (N : ℕ) → Set (Config d N), (∀ N, MeasurableSet (A N)) →
     Tendsto (fun N => P N (A N)) atTop (𝓝 0) → Tendsto (fun N => G N (A N)) atTop (𝓝 0)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory
 /-- `eq:range` (L241-246), lane D's literal form. `d ≥ 2` (L234) and `s ≥ 0` (L240) are separate
 premises at every use; for `d < 2` this predicate is `False`. -/
 @[expose] def EqRange (d : ℕ) (s : ℝ) : Prop :=
   (d = 2 ∧ s < 5 - Real.sqrt 22) ∨ (d = 3 ∧ s ≤ 0.902) ∨ (d = 4 ∧ s ≤ 1.455) ∨
     (5 ≤ d ∧ s < ((d : ℝ) - 1) / 2)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `eq:weight` (L183-188): positive `C²` weight, `|∇w| + |∇²w| ≤ C w`, `∫ (1+|v|²) w < ∞`. -/
@@ -100,24 +100,24 @@ open scoped ENNReal NNReal
   (∀ z, 0 < w z) ∧ ContDiff ℝ 2 w ∧
   (∃ C : ℝ, ∀ z, ‖fderiv ℝ w z‖ + ‖iteratedFDeriv ℝ 2 w z‖ ≤ C * w z) ∧
   Integrable (fun z : Phase d => (1 + ‖z.2‖ ^ 2) * w z)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory
 /-- Probability density on phase space. -/
 @[expose] def IsProbDensity {d : ℕ} (f₀ : Phase d → ℝ) : Prop :=
   (∀ z, 0 ≤ f₀ z) ∧ Integrable f₀ ∧ ∫ z, f₀ z = 1
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `eq:length` (L211-218): `f₀` is a `C^{1,1}_loc` probability density (L210-211, R-E6), second
@@ -130,7 +130,7 @@ derivatives a.e. -/
     (∀ᵐ z, 0 < f₀ z →
       a₀ z * ‖fderiv ℝ f₀ z‖ + a₀ z ^ 2 * ‖fderiv ℝ (fderiv ℝ f₀) z‖ ≤ C * f₀ z) ∧
     IntegrableOn (fun z => f₀ z * a₀ z ^ (-(5 / 2 : ℝ))) {z | 0 < f₀ z}
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -138,11 +138,11 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Pair field `𝐙 ↦ (v_i, c ∑_{j ≠ i} K(x_i - x_j))_i`. -/
 noncomputable def pairField {d N : ℕ} (c : ℝ) (K : Pos d → Pos d) (Z : Config d N) : Config d N :=
   fun i => ((Z i).2, c • ∑ j ∈ Finset.univ.filter (· ≠ i), K ((Z i).1 - (Z j).1))
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -150,11 +150,11 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- eq:newton (l.158-160): normalization `1/(N-1)`, general force `K`. -/
 noncomputable def newtonField {d N : ℕ} (K : Pos d → Pos d) : Config d N → Config d N :=
   pairField ((N : ℝ) - 1)⁻¹ K
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -163,7 +163,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- [BDJ26, Def. A.1(i)], `α = 0`: given `T` and `ΦT ∈ L^∞(D^N)`, `Φ` is a global bounded weak
 solution on `(-∞,T]` of the backward Liouville equation (A.1) with the `1/(N-1)` normalization and
 final data `ΦT`: `Φ ∈ L^∞((-∞,T] × D^N) ∩ C_{w*}(-∞,T; L^∞(D^N))`,
@@ -185,7 +185,7 @@ def IsBackwardWeakSol {d N : ℕ} {𝕜 : Type*} [RCLike 𝕜] (K : Pos d → Po
       ((volume.restrict (Iic T)).prod volume) ∧
     (∫ p, (fderiv ℝ G p (1, newtonField K p.2) : 𝕜) * Φ p.1 p.2
         ∂((volume.restrict (Iic T)).prod volume)) - ∫ Z, (G (T, Z) : 𝕜) * ΦT Z = 0
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -195,11 +195,11 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `h` is symmetric under permutations of the particle labels (as an a.e. class). -/
 def IsSymmFn {d N : ℕ} {β : Type*} (h : Config d N → β) : Prop :=
   ∀ σ : Equiv.Perm (Fin N), (fun Z => h (Z ∘ σ)) =ᵐ[volume] h
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -209,7 +209,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- [BDJ26, Def. A.1(ii)], `α = 0`: `F ∈ L^∞_loc(ℝ_+; L¹(D^N))` is a global weak duality solution of the
 Liouville equation with initial data `F0 ∈ L¹(D^N)`: `F ∈ C(ℝ_+; wL¹_loc(D^N))` and for every `T > 0`
 and `ΦT ∈ L^∞(D^N)` there is a global bounded weak backward solution with final data `ΦT` such that
@@ -225,7 +225,7 @@ def IsWeakDualitySol {d N : ℕ} (K : Pos d → Pos d) (F0 : Config d N → ℝ)
     eLpNorm ΦT ∞ volume < ∞ →
     ∃ Φ : ℝ → Config d N → ℝ, IsBackwardWeakSol K T ΦT Φ ∧
       ∫ Z, ΦT Z * F T Z = ∫ Z, Φ 0 Z * F0 Z
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -235,7 +235,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- [BDJ26, after Def. A.1]: for symmetric `F0`, `F` is a symmetric weak duality solution if `F(t)` is
 symmetric for all `t` and for every `T` and symmetric final data the dual solution in (ii) can be
 chosen symmetric. -/
@@ -246,7 +246,7 @@ def IsSymmWeakDualitySol {d N : ℕ} (K : Pos d → Pos d) (F0 : Config d N → 
     eLpNorm ΦT ∞ volume < ∞ → IsSymmFn ΦT →
     ∃ Φ : ℝ → Config d N → ℝ, IsBackwardWeakSol K T ΦT Φ ∧ (∀ t ∈ Iic T, IsSymmFn (Φ t)) ∧
       ∫ Z, ΦT Z * F T Z = ∫ Z, Φ 0 Z * F0 Z
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -256,7 +256,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- [DJ26b, Def. B.1], standing data: `F ∈ L^∞(ℝ_+; L¹_+(D^N))` is a symmetric global weak duality
 solution in the sense of [BDJ26, App. A] with initial condition `F0 ∈ P ∩ L¹(D^N)`. -/
 def IsDJBaseSol {d N : ℕ} (K : Pos d → Pos d) (F0 : Config d N → ℝ)
@@ -265,7 +265,7 @@ def IsDJBaseSol {d N : ℕ} (K : Pos d → Pos d) (F0 : Config d N → ℝ)
   (∀ t ∈ Ici (0 : ℝ), 0 ≤ᵐ[volume] F t) ∧
   (∃ C : ℝ≥0∞, C < ∞ ∧ ∀ t ∈ Ici (0 : ℝ), eLpNorm (F t) 1 volume ≤ C) ∧
   0 ≤ᵐ[volume] F0 ∧ ∫ Z, F0 Z = 1
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -275,7 +275,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- [DJ26b, Def. B.1]: `Γ` is a consistent multi-time weak-duality extension of `F`: nonnegative
 finite measures `Γ^{t_1..t_m}` on `(D^N)^m`, `0 ≤ t_1 < … < t_m`, `m ≥ 1` (`Γ m t` is constrained only
 for such `m, t`), with (i) one-time laws, (ii) exchangeability, (iii) consistency (B.1), and
@@ -303,27 +303,27 @@ def IsMultiTimeExtension {d N : ℕ} (K : Pos d → Pos d) (F0 : Config d N → 
         (fun Z => if hj : (j : ℕ) + 1 < m then h j Z * Φ ⟨(j : ℕ) + 1, hj⟩ (t j) Z else h j Z)
         (Φ j)) ∧
       ∫ Y, ∏ j, h j (Y j) ∂(Γ m t) = ∫ Z, Φ ⟨0, hm⟩ 0 Z * (F0 Z : ℂ)
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `eq:vlasov` (L162-164): `F(x) = ∫_𝔻 K(x - y) f(y, w) dy dw`. -/
 @[expose] noncomputable def vlasovForce {d : ℕ} (K : Pos d → Pos d) (f : Phase d → ℝ)
     (x : Pos d) : Pos d :=
   ∫ p, f p • K (x - p.1)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- Two-time flow `Z_{u,t}` (`u, t ∈ [0,T]`, phase at time `u` of the characteristic through `z` at
@@ -334,25 +334,25 @@ time `t`) of the field `(v, K * ρ_{f_r}(x))`, for a solution `f` given on `[0,T
   ∀ t : Icc (0 : ℝ) T, ∀ z : Phase d, Z t t z = z ∧
     ∀ u : Icc (0 : ℝ) T, HasDerivWithinAt (fun r : ℝ => Z (projIcc 0 (T : ℝ) T.2 r) t z)
       ((Z u t z).2, vlasovForce K (f u) (Z u t z).1) (Icc 0 (T : ℝ)) u
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- Sheared weight `w_t(x, v) = w(x - t v, v)` (L228). -/
 @[expose] def shearWeight {d : ℕ} (w : Phase d → ℝ) (t : ℝ) (z : Phase d) : ℝ :=
   w (z.1 - t • z.2, z.2)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- The `T_*` class (L228-232) on `[0,T]`: characteristic solution of eq:vlasov with
@@ -373,13 +373,13 @@ structure IsWeightedCharSol {d : ℕ} (K : Pos d → Pos d) (w f₀ : Phase d �
     (∀ z, f t z ≤ C * shearWeight w t z) ∧
     (∀ z, ‖fderiv ℝ (f t) z‖ ≤ C * shearWeight w t z) ∧
     (∀ᵐ z, ‖fderiv ℝ (fderiv ℝ (f t)) z‖ ≤ C * shearWeight w t z)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory
 /-- `eq:K` (L236-239): for `j = 0,1,2`, `|∇^j K(y)| ≤ C_K |y|^{-1-s-j}` for `0 < |y| ≤ 1`, and
 `sup_{|y| ≥ 1} |∇^j K(y)| ≤ C_K`. The regularity `K ∈ C²(ℝ^d∖{0})` is a separate premise. -/
@@ -388,7 +388,7 @@ open MeasureTheory
     (∀ y : Pos d, 0 < ‖y‖ → ‖y‖ ≤ 1 →
       ‖iteratedFDeriv ℝ j K y‖ ≤ CK * ‖y‖ ^ (-(1 + s + j))) ∧
     (∀ y : Pos d, 1 ≤ ‖y‖ → ‖iteratedFDeriv ℝ j K y‖ ≤ CK)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -396,11 +396,11 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- The measure with density `f` (identification of l.119). -/
 noncomputable def densMeas {d : ℕ} (f : Phase d → ℝ) : Measure (Phase d) :=
   volume.withDensity fun z => ENNReal.ofReal (f z)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -408,17 +408,17 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `f^{⊗N}` as a measure on `𝔻^N` (`P_t = f_t^{⊗N}`, l.166). -/
 noncomputable def prodLaw {d : ℕ} (f : Phase d → ℝ) (N : ℕ) : Measure (Config d N) :=
   Measure.pi fun _ : Fin N => densMeas f
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `T_*` (L228-232): sup of the horizons `T` carrying a class solution on `[0,T]`.
@@ -426,7 +426,7 @@ The supremum ranges over solutions `IsWeightedCharSol` with these initial data. 
 @[expose] noncomputable def vlasovTStar {d : ℕ} (K : Pos d → Pos d) (w f₀ : Phase d → ℝ) :
     ℝ≥0∞ :=
   ⨆ (T : ℝ≥0) (_ : ∃ f Φ, IsWeightedCharSol K w f₀ T f Φ), (T : ℝ≥0∞)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -435,10 +435,10 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Euclidean `ℝ^{2d}`, the carrier of `H^{-q}(𝔻)`. -/
 abbrev Fluct.PhaseE (d : ℕ) := EuclideanSpace ℝ (Fin (d + d))
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -448,17 +448,17 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `H^{-q}(𝔻)` (l.3214). -/
 abbrev Fluct.Hq (d : ℕ) (q : ℝ) := H^{-q}(PhaseE d)
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR01
 open MeasureTheory
 /-- R-E4: the canonical linear isometric equivalence between phase space with its Euclidean
 `ℝ^{2d}` structure, `WithLp 2 (Phase d)` (the norm `(|x|² + |v|²)^{1/2}`), and
@@ -470,7 +470,7 @@ isometry is stated on `WithLp 2 (Phase d)`. As a linear map it is the identity o
     WithLp 2 (Phase d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (d + d)) :=
   (PiLp.sumPiLpEquivProdLpPiLp (𝕜 := ℝ) 2 (fun _ : Fin d ⊕ Fin d => ℝ)).symm.trans
     (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ finSumFinEquiv)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -479,12 +479,12 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Linear identification `𝔻 → ℝ^{2d}` (`phaseEuclidEquiv` composed with `WithLp.toLp`). -/
 def Fluct.toE (d : ℕ) : Phase d ≃L[ℝ] PhaseE d :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ (Pos d) (Pos d)).symm.trans
     (phaseEuclidEquiv d).toContinuousLinearEquiv
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -494,13 +494,13 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- A real `C_c^∞` test on `𝔻`, as a complex Schwartz function on `ℝ^{2d}`. -/
 def Fluct.realTest {d : ℕ} (g : Phase d → ℝ) (hg : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g)
     (hc : HasCompactSupport g) : 𝓢(PhaseE d, ℂ) :=
   ((hc.comp_homeomorph (toE d).symm.toHomeomorph).comp_left Complex.ofReal_zero).toSchwartzMap
     (Complex.ofRealCLM.contDiff.comp (hg.comp (toE d).symm.contDiff))
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -510,10 +510,10 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Real pairing of a tempered distribution with a test (A8). -/
 def Fluct.pairing {d : ℕ} (u : 𝓢'(PhaseE d, ℂ)) (φ : 𝓢(PhaseE d, ℂ)) : ℝ := (u φ).re
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -523,11 +523,11 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `[0,t]`-valued clamp of a real time (identity on `[0,t]`). -/
 def Fluct.clampSub {T : ℝ≥0} (t : Icc (0 : ℝ) T) (b : ℝ) : Icc (0 : ℝ) t :=
   projIcc (0 : ℝ) (t : ℝ) t.2.1 b
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -537,10 +537,10 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `[0,T]`-valued clamp of a real time (identity on `[0,T]`). -/
 def Fluct.clampT (T : ℝ≥0) (b : ℝ) : Icc (0 : ℝ) T := projIcc (0 : ℝ) (T : ℝ) T.2 b
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -550,11 +550,11 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `B_a h(z) = -∫ K(x'-x)·∇_{v'} f_a(z') h(z') dz'`. -/
 def Fluct.linSource {d : ℕ} (K : Pos d → Pos d) (fa h : Phase d → ℝ) (z : Phase d) : ℝ :=
   -∫ z', fderiv ℝ fa z' (0, K (z'.1 - z.1)) * h z'
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -564,7 +564,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Duhamel characterization (A9) of `a ↦ U_{a,t} g` on `[0,t]`, for a solution `f` and its two-time
 flow `Zf` (`Zf b a z = Z_{b,a}(z)`) on `[0,T]`. -/
 def Fluct.BackwardSolves {d : ℕ} (K : Pos d → Pos d) (T : ℝ≥0) (f : Icc (0 : ℝ) T → Phase d → ℝ)
@@ -583,7 +583,7 @@ def Fluct.BackwardSolves {d : ℕ} (K : Pos d → Pos d) (T : ℝ≥0) (f : Icc 
     G a z = g (Zf t (clampT T a) z) +
       ∫ b in (a : ℝ)..t, linSource K (f (clampT T b)) (G (clampSub t b))
         (Zf (clampT T b) (clampT T a) z)
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -592,11 +592,11 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Distinct positions (`Ω_N`, l.971). -/
 def NoCollision {d N : ℕ} (Z : Config d N) : Prop :=
   ∀ i j, i ≠ j → (Z i).1 ≠ (Z j).1
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -604,13 +604,13 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `z` is a classical collision-free solution of `ż = F(z)` on `[0,T]` with `z 0 = Z₀`. -/
 def IsCFSolution {d N : ℕ} (F : Config d N → Config d N) (T : ℝ) (Z₀ : Config d N)
     (z : ℝ → Config d N) : Prop :=
   z 0 = Z₀ ∧ (∀ t ∈ Icc (0 : ℝ) T, NoCollision (z t)) ∧
     ∀ t ∈ Icc (0 : ℝ) T, HasDerivWithinAt z (F (z t)) (Icc 0 T) t
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -618,13 +618,13 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Existence together with uniqueness on `[0,T]` (the guard of `particlePath`).
 For fields locally Lipschitz on `Ω_N` it is equivalent to `SurvivesOn`
 (admission obligation `survivesUniquelyOn_iff_survivesOn`). -/
 def SurvivesUniquelyOn {d N : ℕ} (F : Config d N → Config d N) (T : ℝ) (Z₀ : Config d N) : Prop :=
   ∃ z, IsCFSolution F T Z₀ z ∧ ∀ z', IsCFSolution F T Z₀ z' → EqOn z z' (Icc 0 T)
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -632,14 +632,14 @@ set_option autoImplicit false
 @[expose] public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- The particle path on `[0,T]`: the unique collision-free solution, and the whole path equal to
 zero otherwise (l.268, ruling R-B1). -/
 noncomputable def particlePath {d N : ℕ} (F : Config d N → Config d N) (T : ℝ)
     (Z₀ : Config d N) : Icc (0 : ℝ) T → Config d N :=
   open Classical in
   if h : SurvivesUniquelyOn F T Z₀ then fun t => Classical.choose h t else fun _ => 0
-end KineticRiesz
+end PalomarKR01
 end
 end
 section
@@ -648,7 +648,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- `ζ_N(t)` tested against `φ`, along the `1/(N-1)` particle path; whole path zero on breakdown
 (l.3208-3209). -/
 def Fluct.empFluct {d : ℕ} (K : Pos d → Pos d) (f : ℝ → Phase d → ℝ) (T : ℝ≥0) (N : ℕ)
@@ -658,7 +658,7 @@ def Fluct.empFluct {d : ℕ} (K : Pos d → Pos d) (f : ℝ → Phase d → ℝ)
     ((Real.sqrt N)⁻¹ : ℂ) * ∑ i, (φ (toE d (particlePath (newtonField K) T Z t i)) -
       ∫ y, φ (toE d y) * (f t y : ℂ))
   else 0
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -668,12 +668,12 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Fixed-time fluctuation `N^{-1/2} ∑_i (δ_{Z_i} - f_t)` of a configuration, tested against `φ`. -/
 def Fluct.configFluct {d : ℕ} (f : ℝ → Phase d → ℝ) (N : ℕ) (t : ℝ) (Z : Config d N)
     (φ : 𝓢(PhaseE d, ℂ)) : ℂ :=
   ((Real.sqrt N)⁻¹ : ℂ) * ∑ i, (φ (toE d (Z i)) - ∫ y, φ (toE d y) * (f t y : ℂ))
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -683,11 +683,11 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Initial fluctuation at the original points (l.3210). -/
 def Fluct.initFluct {d : ℕ} (f₀ : Phase d → ℝ) (N : ℕ) (g : Phase d → ℝ) (Z : Config d N) : ℝ :=
   (Real.sqrt N)⁻¹ * ∑ i, (g (Z i) - ∫ y, g y * f₀ y)
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -697,11 +697,11 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Covariance of the i.i.d. limit (l.3221-3222). -/
 def Fluct.fluctCov {d : ℕ} (f₀ u u' : Phase d → ℝ) : ℝ :=
   (∫ z, u z * u' z * f₀ z) - (∫ z, u z * f₀ z) * (∫ z, u' z * f₀ z)
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -711,7 +711,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 open Fluct
 theorem thm_fluct {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (hK2 : ContDiffOn ℝ 2 K {0}ᶜ)
     (s CK : ℝ) (hs : 0 ≤ s) (hKb : KernelBounds s CK K) (hr : EqRange d s)
@@ -780,7 +780,7 @@ theorem thm_fluct {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (hK2 : ContDiff
             Tendsto (fun N => ∫ Y, φ (fun j => ηN N (t j) (Y j)) ∂(Γ N m (fun j => (t j : ℝ))))
               atTop (𝓝 (∫ ω, φ (fun j => ζ ω (t j)) ∂P))) :=
   by sorry
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -790,7 +790,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 open Fluct
 /-- Internal node (well-posedness of eq:backlin, proof l.3237-3265). -/
 theorem linBackward_existsUnique {d : ℕ} (hd : 2 ≤ d) {K : Pos d → Pos d}
@@ -803,7 +803,7 @@ theorem linBackward_existsUnique {d : ℕ} (hd : 2 ≤ d) {K : Pos d → Pos d}
     (hg : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g) (hgc : HasCompactSupport g) :
     ∃! G : Icc (0 : ℝ) t → Phase d → ℝ, BackwardSolves K T (fun t => f t) Zf t g G :=
   by sorry
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -813,13 +813,13 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- X2 node: `K ∈ L¹_loc` under eq:K and eq:range (`1 + s < d`). -/
 theorem kernel_locallyIntegrable {d : ℕ} (hd : 2 ≤ d) {K : Pos d → Pos d}
     (hK2 : ContDiffOn ℝ 2 K {0}ᶜ) {s CK : ℝ} (hs : 0 ≤ s) (hKb : KernelBounds s CK K)
     (hr : EqRange d s) : LocallyIntegrable K :=
   by sorry
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -829,14 +829,14 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Smooth radial nonincreasing cutoff, one on the unit ball, zero outside the ball of radius two
 (l.1165-1166). -/
 def Fluct.IsRadialCutoff {d : ℕ} (χ : Pos d → ℝ) : Prop :=
   ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ ∧
   (∃ χr : ℝ → ℝ, AntitoneOn χr (Ici 0) ∧ ∀ y, χ y = χr ‖y‖) ∧
   (∀ y, ‖y‖ ≤ 1 → χ y = 1) ∧ (∀ y, 2 < ‖y‖ → χ y = 0)
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -846,12 +846,12 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 open Fluct
 /-- N1 node. -/
 theorem exists_isRadialCutoff (d : ℕ) : ∃ χ : Pos d → ℝ, IsRadialCutoff χ :=
   by sorry
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -861,14 +861,14 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Smooth phase-space cutoff `0 ≤ ψ ≤ 1`, one on the unit ball, supported in the ball of radius two
 (l.3468-3470); radii in the Euclidean norm `(|x|² + |v|²)^{1/2}` (R-E11, W-2). -/
 def Fluct.IsPhaseCutoff {d : ℕ} (ψ : Phase d → ℝ) : Prop :=
   ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ ∧ (∀ z, 0 ≤ ψ z ∧ ψ z ≤ 1) ∧
   (∀ z : Phase d, Real.sqrt (‖z.1‖ ^ 2 + ‖z.2‖ ^ 2) ≤ 1 → ψ z = 1) ∧
   tsupport ψ ⊆ {z : Phase d | Real.sqrt (‖z.1‖ ^ 2 + ‖z.2‖ ^ 2) ≤ 2}
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -878,12 +878,12 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 open Fluct
 /-- N1 node. -/
 theorem exists_isPhaseCutoff (d : ℕ) : ∃ ψ : Phase d → ℝ, IsPhaseCutoff ψ :=
   by sorry
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -893,7 +893,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- Smooth approximants `K^{(λ)}`, `λ = 2^{-n}`, of the truncation `K(1 - χ(·/λ))` (telescoped
 `K_far + ∑_{r>λ} K_r`, T-A4), uniformly within `λ`, with bounded derivatives of all orders
 (l.3464-3467). Broad class (R-E7); `n : ℕ` (R-E9). -/
@@ -902,7 +902,7 @@ def Fluct.IsSmoothTruncation {d : ℕ} (K : Pos d → Pos d) (χ : Pos d → ℝ
   ∀ n, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (Kl n) ∧
     (∀ j : ℕ, ∃ C : ℝ, ∀ y, ‖iteratedFDeriv ℝ j (Kl n) y‖ ≤ C) ∧
     ∀ y, ‖Kl n y - (1 - χ ((2 : ℝ) ^ n • y)) • K y‖ ≤ (1 / 2 : ℝ) ^ n
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -912,13 +912,13 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 /-- The test family `z ↦ ψ(z/R) K^{(λ_n)}(y - x)_c` as Schwartz functions (pinning predicate). -/
 def Fluct.IsTestFamily {d : ℕ} (ψ : Phase d → ℝ) (Kl : ℕ → Pos d → Pos d)
     (φ : ℕ → ℝ → Pos d → Fin d → 𝓢(PhaseE d, ℂ)) : Prop :=
   ∀ n (R : ℝ), 0 < R → ∀ (y : Pos d) (c : Fin d) (z : Phase d),
     φ n R y c (toE d z) = ((ψ (R⁻¹ • z) * (Kl n (y - z.1)).ofLp c : ℝ) : ℂ)
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -928,7 +928,7 @@ set_option autoImplicit false
 noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
-namespace KineticRiesz
+namespace PalomarKR01
 open Fluct
 /-- N1 node (φ-pinning family). -/
 theorem exists_isTestFamily {d : ℕ} {ψ : Phase d → ℝ} (hψ : IsPhaseCutoff ψ)
@@ -936,7 +936,7 @@ theorem exists_isTestFamily {d : ℕ} {ψ : Phase d → ℝ} (hψ : IsPhaseCutof
     (hKl : IsSmoothTruncation K χ Kl) :
     ∃ φ : ℕ → ℝ → Pos d → Fin d → 𝓢(PhaseE d, ℂ), IsTestFamily ψ Kl φ :=
   by sorry
-end KineticRiesz
+end PalomarKR01
 end
 end
 end
@@ -944,11 +944,11 @@ section
 set_option autoImplicit false
 public section
 open MeasureTheory
-namespace KineticRiesz
+namespace PalomarKR01
 /-- R-E6: `P_0 = f₀^{⊗N}` is a probability measure (proved from eq:length's "probability density"). -/
 theorem prodLaw_isProbabilityMeasure {d : ℕ} {f₀ : Phase d → ℝ} (hf : IsProbDensity f₀)
     (N : ℕ) : IsProbabilityMeasure (prodLaw f₀ N) :=
   by sorry
-end KineticRiesz
+end PalomarKR01
 end
 end

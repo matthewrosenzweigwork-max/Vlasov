@@ -43,3 +43,9 @@ Use the pinned toolchain and unchanged `lake-manifest.json`; obtain Mathlib cach
 Configuration 15 now uses the independently copied statements in `PalomarKR15`. Its Solution imports the unchanged original `KineticRiesz.LaneG.lem_perturb` and transports its proof to the equivalent copied proposition. The prior flattened Challenge comparison rejected a constant-identity discrepancy at `IsGroupOrbit`, not a mathematical proof; fresh full verification is required for this revision.
 
 Configuration 13 now uses independent copied definitions in `PalomarKR13`; the Solution transports the original released theorem(s) to the copied statements. A fresh official proof-bearing verification is required.
+
+Configuration 01 uses independently copied statements in `PalomarKR01` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.
+
+Configuration 09 uses independently copied statements in `PalomarKR09` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.
+
+Configuration 14 uses independently copied statements in `PalomarKR14` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.

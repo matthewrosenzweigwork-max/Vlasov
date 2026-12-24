@@ -2,10 +2,10 @@
   "challenge_module": "KRChallenge14",
   "solution_module": "KRSolution14",
   "theorem_names": [
-    "KineticRiesz.cor_contig",
-    "KineticRiesz.cor_weak",
-    "KineticRiesz.cor_weak_L2",
-    "KineticRiesz.cor_weak_conclusions"
+    "PalomarKR14.cor_contig",
+    "PalomarKR14.cor_weak",
+    "PalomarKR14.cor_weak_L2",
+    "PalomarKR14.cor_weak_conclusions"
   ],
   "definition_names": [],
   "permitted_axioms": [

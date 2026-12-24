@@ -4,13 +4,13 @@
       "Theorem 3.1 \u00b7 `thm:fluct`"
     ],
     "theorem_names": [
-      "KineticRiesz.thm_fluct",
-      "KineticRiesz.linBackward_existsUnique",
-      "KineticRiesz.kernel_locallyIntegrable",
-      "KineticRiesz.exists_isRadialCutoff",
-      "KineticRiesz.exists_isPhaseCutoff",
-      "KineticRiesz.exists_isTestFamily",
-      "KineticRiesz.prodLaw_isProbabilityMeasure"
+      "PalomarKR01.thm_fluct",
+      "PalomarKR01.linBackward_existsUnique",
+      "PalomarKR01.kernel_locallyIntegrable",
+      "PalomarKR01.exists_isRadialCutoff",
+      "PalomarKR01.exists_isPhaseCutoff",
+      "PalomarKR01.exists_isTestFamily",
+      "PalomarKR01.prodLaw_isProbabilityMeasure"
     ],
     "declared_targets": [
       "KineticRiesz.thm_fluct",
@@ -22,7 +22,7 @@
       "KineticRiesz.prodLaw_isProbabilityMeasure"
     ],
     "lines": 954,
-    "bytes": 41059,
+    "bytes": 40953,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -78,7 +78,16 @@
       "KineticRiesz/Frozen/LaneE/ExistsIsTestFamily.lean",
       "KineticRiesz/Frozen/LaneE/ProdLawIsProbabilityMeasure.lean"
     ],
-    "challenge_sha256": "90bbad5477035747d47bdaad297e34207619255b40509d2b26dce557d46ee660"
+    "challenge_sha256": "35464482887510fbbe1134d94805a790fca892bdb41c9c1baabc4e09f0b5eec9",
+    "original_theorem_names": [
+      "KineticRiesz.thm_fluct",
+      "KineticRiesz.linBackward_existsUnique",
+      "KineticRiesz.kernel_locallyIntegrable",
+      "KineticRiesz.exists_isRadialCutoff",
+      "KineticRiesz.exists_isPhaseCutoff",
+      "KineticRiesz.exists_isTestFamily",
+      "KineticRiesz.prodLaw_isProbabilityMeasure"
+    ]
   },
   "02": {
     "rows": [
@@ -644,15 +653,15 @@
       "Lemma 2.6 \u00b7 `lem:fieldder`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneC.Sec2.prop_gradient",
-      "KineticRiesz.LaneC.Sec2.lem_fieldder_v2"
+      "PalomarKR09.LaneC.Sec2.prop_gradient",
+      "PalomarKR09.LaneC.Sec2.lem_fieldder_v2"
     ],
     "declared_targets": [
       "KineticRiesz.LaneC.Sec2.prop_gradient",
       "KineticRiesz.LaneC.Sec2.lem_fieldder_v2"
     ],
     "lines": 889,
-    "bytes": 42503,
+    "bytes": 42365,
     "source_modules": [
       "KineticRiesz/Exponents/Defs.lean",
       "KineticRiesz/Frozen/Shared/Pos.lean",
@@ -696,7 +705,11 @@
       "KineticRiesz/Frozen/LaneC/Sec2/VDeriv.lean",
       "KineticRiesz/Frozen/LaneC/Sec2/LemFieldderV2.lean"
     ],
-    "challenge_sha256": "77de79092dad307c09d2aba989a96d2c8162ec85979740d1a78aba8119fff36e"
+    "challenge_sha256": "f69d51893a2aca17206c94cf3bad0d7433c56c33c6fd1880e20e35a3a2c4feb9",
+    "original_theorem_names": [
+      "KineticRiesz.LaneC.Sec2.prop_gradient",
+      "KineticRiesz.LaneC.Sec2.lem_fieldder_v2"
+    ]
   },
   "10": {
     "rows": [
@@ -990,10 +1003,10 @@
       "Corollary 1.4 \u00b7 `cor:weak`"
     ],
     "theorem_names": [
-      "KineticRiesz.cor_contig",
-      "KineticRiesz.cor_weak",
-      "KineticRiesz.cor_weak_L2",
-      "KineticRiesz.cor_weak_conclusions"
+      "PalomarKR14.cor_contig",
+      "PalomarKR14.cor_weak",
+      "PalomarKR14.cor_weak_L2",
+      "PalomarKR14.cor_weak_conclusions"
     ],
     "declared_targets": [
       "KineticRiesz.cor_contig",
@@ -1002,7 +1015,7 @@
       "KineticRiesz.cor_weak_conclusions"
     ],
     "lines": 692,
-    "bytes": 27572,
+    "bytes": 27485,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -1048,7 +1061,13 @@
       "KineticRiesz/Frozen/LaneA/CorWeakL2.lean",
       "KineticRiesz/Frozen/LaneA/CorWeakConclusions.lean"
     ],
-    "challenge_sha256": "8681d503cb2318e9593a2f2e6f1fbbde305bf460a4a2226c1058cf5ef699e637"
+    "challenge_sha256": "caac9092cf19e1d189cfebaa9e05bbb99fa2fb3eafee887f9d1b39d1fbc7a731",
+    "original_theorem_names": [
+      "KineticRiesz.cor_contig",
+      "KineticRiesz.cor_weak",
+      "KineticRiesz.cor_weak_L2",
+      "KineticRiesz.cor_weak_conclusions"
+    ]
   },
   "15": {
     "rows": [

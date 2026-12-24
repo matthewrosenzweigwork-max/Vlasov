@@ -24,8 +24,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Proposition 2.7 · `prop:gradient`; Lemma 2.6 · `lem:fieldder`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -55,8 +55,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -69,19 +68,22 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR09
   statements:
   - source: Proposition 2.7 · `prop:gradient`
-    lean: KineticRiesz.LaneC.Sec2.prop_gradient
-    module: KineticRiesz.Frozen.LaneC.Sec2.PropGradient
+    lean: PalomarKR09.LaneC.Sec2.prop_gradient
+    module: KRSolution09
     status: proved
-    note: A bounded deterministic matrix is taken with operator norm at most one, which is equivalent by linearity.
-      Constants are chosen after the cutoff radius. Stated for 3 <= d <= 5, the standing range of Section 2.
+    note: Transported from the unchanged original `KineticRiesz.LaneC.Sec2.prop_gradient` to the independent copied
+      statement. A bounded deterministic matrix is taken with operator norm at most one, which is equivalent by
+      linearity. Constants are chosen after the cutoff radius. Stated for 3 <= d <= 5, the standing range of Section
+      2.
   - source: Lemma 2.6 · `lem:fieldder`
-    lean: KineticRiesz.LaneC.Sec2.lem_fieldder_v2
-    module: KineticRiesz.Frozen.LaneC.Sec2.LemFieldderV2
+    lean: PalomarKR09.LaneC.Sec2.lem_fieldder_v2
+    module: KRSolution09
     status: proved
-    note: The position-shift case is allowed only in the third range, following the source's use. The conclusion
+    note: Transported from the unchanged original `KineticRiesz.LaneC.Sec2.lem_fieldder_v2` to the independent copied
+      statement. The position-shift case is allowed only in the third range, following the source's use. The conclusion
       is unconditional where the source works on a good event, so it is stronger. The constant may depend on the
       cutoff radius and on the parameters h0, delta and kappa (C14). The lemma is stated for 3 <= d <= 5, the standing
       range of Section 2 in which the displacements are used.
