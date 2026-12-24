@@ -27,7 +27,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz.Exponents
+namespace PalomarKR13.Exponents
 /-- `α = d/2 + e` (l.1137, after the increase of the exponent; `α = 1 + s`). -/
 @[expose] noncomputable def alpha (d : ℕ) (e : ℝ) : ℝ := (d : ℝ) / 2 + e
 /-- `x_* = 1/2 - e` (l.1139). -/
@@ -97,7 +97,7 @@ of thm:main. -/
 /-- eq:table (l.1186-1195), literal, as a relation. Free inputs: `e₂` (the `e` of the `d = 2` row,
 l.1196), `xs` (the `x_*` of the `d ≥ 5` rows, l.1197), `ε` (l.1198). Output `(e, a, c₀, c₁, c₂)`.
 Dimensions `d < 2` have no row (the relation is `False`). Definitionally equal to lane C v2
-`KineticRiesz.LaneC.Sec2.IsTableRow`. -/
+`PalomarKR13.LaneC.Sec2.IsTableRow`. -/
 @[expose] def IsTableRow (d : ℕ) (e₂ xs ε : ℝ) (e a c₀ c₁ c₂ : ℝ) : Prop :=
   (d = 2 ∧ e = e₂ ∧ a = 2 * xStar e₂ - ε ∧ c₀ = 1 / rho d e₂ + ε ∧ c₁ = c₀ ∧ c₂ = c₀) ∨
   (d = 3 ∧ e = 0.402 ∧ a = 0.19598 ∧ c₀ = 0.38 ∧ c₁ = 0.703 ∧ c₂ = 0.915) ∨
@@ -106,7 +106,7 @@ Dimensions `d < 2` have no row (the relation is `False`). Definitionally equal t
   (6 ≤ d ∧ e = 1 / 2 - xs ∧ a = xs ∧ c₀ = 1 / rho d (1 / 2 - xs) + ε ∧ c₁ = c₀ ∧ c₂ = c₀)
 /-- eq:params (l.1837-1844), literal: `(q, m₀)` at scale exponent `c` in the second range (affine
 interpolation between the `c = c₀` and `c = c₁` columns), and `m₀` in the third range.
-Definitionally equal to lane C v2 `KineticRiesz.LaneC.Sec2.IsParamsRow`. -/
+Definitionally equal to lane C v2 `PalomarKR13.LaneC.Sec2.IsParamsRow`. -/
 @[expose] def IsParamsRow (d : ℕ) (xs c₀ c₁ c : ℝ) (q m₀ : ℝ) : Prop :=
   (c₀ ≤ c ∧ c ≤ c₁ ∧
     ((d = 3 ∧ q = interp c₀ c₁ 0.441 0.178 c ∧ m₀ = interp c₀ c₁ 0.742 0.598 c) ∨
@@ -127,46 +127,46 @@ Definitionally equal to lane C v2 `KineticRiesz.LaneC.Sec2.IsParamsRow`. -/
   min (beta e * c) (2 / 3 * (1 - (alpha d e - 1 + κ) * c))
 theorem zExpK_zero (d : ℕ) (e c : ℝ) : zExpK d e 0 c = zExp d e c := by
   simp [zExpK, zExp]
-end KineticRiesz.Exponents
+end PalomarKR13.Exponents
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory
 /-- `eq:range` (L241-246), lane D's literal form. `d ≥ 2` (L234) and `s ≥ 0` (L240) are separate
 premises at every use; for `d < 2` this predicate is `False`. -/
 @[expose] def EqRange (d : ℕ) (s : ℝ) : Prop :=
   (d = 2 ∧ s < 5 - Real.sqrt 22) ∨ (d = 3 ∧ s ≤ 0.902) ∨ (d = 4 ∧ s ≤ 1.455) ∨
     (5 ≤ d ∧ s < ((d : ℝ) - 1) / 2)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory
 /-- Position space `ℝ^d` (R-1). -/
 abbrev Pos (d : ℕ) := EuclideanSpace ℝ (Fin d)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory
 /-- Phase space `𝔻 = ℝ^d × ℝ^d`, `z = (x, v)` (L119). Product (max) norm, R-2 / W-2. -/
 abbrev Phase (d : ℕ) := Pos d × Pos d
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `eq:weight` (L183-188): positive `C²` weight, `|∇w| + |∇²w| ≤ C w`, `∫ (1+|v|²) w < ∞`. -/
@@ -174,24 +174,24 @@ open scoped ENNReal NNReal
   (∀ z, 0 < w z) ∧ ContDiff ℝ 2 w ∧
   (∃ C : ℝ, ∀ z, ‖fderiv ℝ w z‖ + ‖iteratedFDeriv ℝ 2 w z‖ ≤ C * w z) ∧
   Integrable (fun z : Phase d => (1 + ‖z.2‖ ^ 2) * w z)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory
 /-- Probability density on phase space. -/
 @[expose] def IsProbDensity {d : ℕ} (f₀ : Phase d → ℝ) : Prop :=
   (∀ z, 0 ≤ f₀ z) ∧ Integrable f₀ ∧ ∫ z, f₀ z = 1
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `eq:length` (L211-218): `f₀` is a `C^{1,1}_loc` probability density (L210-211, R-E6), second
@@ -204,26 +204,26 @@ derivatives a.e. -/
     (∀ᵐ z, 0 < f₀ z →
       a₀ z * ‖fderiv ℝ f₀ z‖ + a₀ z ^ 2 * ‖fderiv ℝ (fderiv ℝ f₀) z‖ ≤ C * f₀ z) ∧
     IntegrableOn (fun z => f₀ z * a₀ z ^ (-(5 / 2 : ℝ))) {z | 0 < f₀ z}
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `eq:vlasov` (L162-164): `F(x) = ∫_𝔻 K(x - y) f(y, w) dy dw`. -/
 @[expose] noncomputable def vlasovForce {d : ℕ} (K : Pos d → Pos d) (f : Phase d → ℝ)
     (x : Pos d) : Pos d :=
   ∫ p, f p • K (x - p.1)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- Two-time flow `Z_{u,t}` (`u, t ∈ [0,T]`, phase at time `u` of the characteristic through `z` at
@@ -234,25 +234,25 @@ time `t`) of the field `(v, K * ρ_{f_r}(x))`, for a solution `f` given on `[0,T
   ∀ t : Icc (0 : ℝ) T, ∀ z : Phase d, Z t t z = z ∧
     ∀ u : Icc (0 : ℝ) T, HasDerivWithinAt (fun r : ℝ => Z (projIcc 0 (T : ℝ) T.2 r) t z)
       ((Z u t z).2, vlasovForce K (f u) (Z u t z).1) (Icc 0 (T : ℝ)) u
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- Sheared weight `w_t(x, v) = w(x - t v, v)` (L228). -/
 @[expose] def shearWeight {d : ℕ} (w : Phase d → ℝ) (t : ℝ) (z : Phase d) : ℝ :=
   w (z.1 - t • z.2, z.2)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- The `T_*` class (L228-232) on `[0,T]`: characteristic solution of eq:vlasov with
@@ -273,13 +273,13 @@ structure IsWeightedCharSol {d : ℕ} (K : Pos d → Pos d) (w f₀ : Phase d �
     (∀ z, f t z ≤ C * shearWeight w t z) ∧
     (∀ z, ‖fderiv ℝ (f t) z‖ ≤ C * shearWeight w t z) ∧
     (∀ᵐ z, ‖fderiv ℝ (fderiv ℝ (f t)) z‖ ≤ C * shearWeight w t z)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory
 /-- `eq:K` (L236-239): for `j = 0,1,2`, `|∇^j K(y)| ≤ C_K |y|^{-1-s-j}` for `0 < |y| ≤ 1`, and
 `sup_{|y| ≥ 1} |∇^j K(y)| ≤ C_K`. The regularity `K ∈ C²(ℝ^d∖{0})` is a separate premise. -/
@@ -288,7 +288,7 @@ open MeasureTheory
     (∀ y : Pos d, 0 < ‖y‖ → ‖y‖ ≤ 1 →
       ‖iteratedFDeriv ℝ j K y‖ ≤ CK * ‖y‖ ^ (-(1 + s + j))) ∧
     (∀ y : Pos d, 1 ≤ ‖y‖ → ‖iteratedFDeriv ℝ j K y‖ ≤ CK)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
@@ -296,14 +296,14 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `K^{[R]}(y) = K(y)(1 - χ(y/R))` in dimension two, `0` in other dimensions (eq:partner,
 l.1278-1283). -/
 @[expose] noncomputable def KR (K : Pos d → Pos d) (χ : Pos d → ℝ) (R : ℝ) (y : Pos d) : Pos d :=
   if d = 2 then (1 - χ (R⁻¹ • y)) • K y else 0
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -311,8 +311,8 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- The pair of characteristics on `[u₀,t]` with prescribed endpoint at `t` (l.1278-1285):
 accelerations `F_u(x_i) + K^{[R]}(x_i - x_j)/(N-1)`, `{i,j} = {1,2}`. For `d ≥ 3`, `K^{[R]} = 0` and
@@ -326,7 +326,7 @@ these are the Vlasov characteristics `Z_{u,t}(z_i)`. -/
        ((P zz u).2.2, vlasovForce K (f u) (P zz u).2.1 +
           ((N : ℝ) - 1)⁻¹ • KR K χ R ((P zz u).2.1 - (P zz u).1.1)))
       (Icc u₀ t) u
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -334,8 +334,8 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `χ` (l.1171-1172): smooth radial nonincreasing cutoff, one in the unit ball, zero outside the
 ball of radius two. -/
@@ -343,7 +343,7 @@ ball of radius two. -/
   ContDiff ℝ ∞ χ ∧ (∀ x y : Pos d, ‖x‖ = ‖y‖ → χ x = χ y) ∧
     (∀ x y : Pos d, ‖x‖ ≤ ‖y‖ → χ y ≤ χ x) ∧ (∀ x : Pos d, ‖x‖ < 1 → χ x = 1) ∧
     (∀ x : Pos d, 2 < ‖x‖ → χ x = 0)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -351,14 +351,14 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `ψ` (l.917-918): smooth nondecreasing on `[0,∞)`, zero on `[0,1]`, one on `[2,∞)`. -/
 @[expose] def IsScoreCutoff (ψ : ℝ → ℝ) : Prop :=
   ContDiffOn ℝ ∞ ψ (Ici 0) ∧ MonotoneOn ψ (Ici 0) ∧ (∀ x ∈ Icc (0 : ℝ) 1, ψ x = 0) ∧
     (∀ x : ℝ, 2 ≤ x → ψ x = 1)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -366,13 +366,13 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `K_r = K (χ(·/r) - χ(2·/r))`, extended by zero at zero (l.1172-1174). -/
 @[expose] noncomputable def Kr (K : Pos d → Pos d) (χ : Pos d → ℝ) (r : ℝ) (y : Pos d) : Pos d :=
   if y = 0 then 0 else (χ (r⁻¹ • y) - χ ((2 / r) • y)) • K y
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -380,14 +380,14 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `a_u = a₀ ∘ Z_{0,u}` (l.903), for `u` read in `[0,T]` through `projIcc`. -/
 @[expose] noncomputable def aAt (a₀ : Phase d → ℝ) {T : ℝ≥0}
     (Z : Icc (0 : ℝ) T → Icc (0 : ℝ) T → Phase d → Phase d) (u : ℝ) (z : Phase d) : ℝ :=
   a₀ (Z ⟨0, left_mem_Icc.2 T.2⟩ (projIcc 0 (T : ℝ) T.2 u) z)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -395,14 +395,14 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 open Classical in
 /-- Phase-space measure `f_t dz`. -/
 @[expose] noncomputable def densAt (f : ℝ → Phase d → ℝ) (t : ℝ) : Measure (Phase d) :=
   volume.withDensity fun z => ENNReal.ofReal (f t z)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -410,13 +410,13 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 open Classical in
 /-- First range indicator `c ≤ c₀`, i.e. `N^{-c₀} ≤ r` (C-2: stated through `r`, `N ≥ 2`). -/
 @[expose] noncomputable def inRange1 (N : ℕ) (c₀ r : ℝ) : Bool := decide ((N : ℝ) ^ (-c₀) ≤ r)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -424,13 +424,13 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- Velocity score `ℓ = ∇_v g / g` on `{g > 0}`, zero elsewhere (l.908-910). -/
 @[expose] noncomputable def velScore (g : Phase d → ℝ) (z : Phase d) : Pos d :=
   if 0 < g z then (g z)⁻¹ • gradient (fun v : Pos d => g (z.1, v)) z.2 else 0
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -438,8 +438,8 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `G_u` (eq:G, l.1288-1291): with the velocity cutoff if `cutoff` (first range), without it
 otherwise (second range). `ℓ_u[b] = ℓ_u ψ(a_u/b)` and `σ_u[b] = (a_u + b)⁻¹` (eq:regscore). -/
@@ -447,7 +447,7 @@ otherwise (second range). `ℓ_u[b] = ℓ_u ψ(a_u/b)` and `σ_u[b] = (a_u + b)�
     (cutoff : Bool) (g a : Phase d → ℝ) (z₁ z₂ : Phase d) : ℝ :=
   inner ℝ (Kr K χ r (z₁.1 - z₂.1)) (ψ (a z₁ / b) • velScore g z₁) *
     (if cutoff then 1 - χ ((lam * (a z₁ + b)⁻¹)⁻¹ • (z₁.2 - z₂.2)) else 1)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -455,15 +455,15 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `A_t` (eq:BA, l.1295). -/
 @[expose] noncomputable def pairA (K : Pos d → Pos d) (χ : Pos d → ℝ) (ψ : ℝ → ℝ)
     (f a : ℝ → Phase d → ℝ) (r b lam h u₀ t : ℝ) (cutoff : Bool)
     (P : Phase d × Phase d → ℝ → Phase d × Phase d) (zz : Phase d × Phase d) : ℝ :=
   h⁻¹ * ∫ u in u₀..t, pairG K χ ψ r b lam cutoff (f u) (a u) (P zz u).1 (P zz u).2
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -471,15 +471,15 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `B_t` (eq:BA, l.1293-1296). -/
 @[expose] noncomputable def pairB (K : Pos d → Pos d) (χ : Pos d → ℝ) (ψ : ℝ → ℝ)
     (f a : ℝ → Phase d → ℝ) (r b lam h u₀ t : ℝ) (cutoff : Bool)
     (P : Phase d × Phase d → ℝ → Phase d × Phase d) (zz : Phase d × Phase d) : ℝ :=
   ∫ u in u₀..t, (1 - (t - u) / h) * pairG K χ ψ r b lam cutoff (f u) (a u) (P zz u).1 (P zz u).2
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -487,13 +487,13 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- Endpoint velocities replaced by `vv` (positions kept). -/
 @[expose] def withVel (zz : Phase d × Phase d) (vv : Pos d × Pos d) : Phase d × Phase d :=
   ((zz.1.1, vv.1), (zz.2.1, vv.2))
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -501,8 +501,8 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- "only differentiating the score" (l.1317-1318, second range, no cutoff): the endpoint-velocity
 derivative applied to the factor `ℓ_u[b](z₁(u))` alone; the force factor is frozen at `zz`. -/
@@ -514,7 +514,7 @@ derivative applied to the factor `ℓ_u[b](z₁(u))` alone; the force factor is 
       inner ℝ (Kr K χ r ((P zz u).1.1 - (P zz u).2.1))
         (ψ (a u (P (withVel zz vv) u).1 / b) • velScore (f u) (P (withVel zz vv) u).1))
     (zz.1.2, zz.2.2)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
@@ -522,8 +522,8 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 /-- `∇_{v₁,v₂} B_t` at `zz` (l.1314). -/
 @[expose] noncomputable def pairBVelDeriv (K : Pos d → Pos d) (χ : Pos d → ℝ) (ψ : ℝ → ℝ)
@@ -531,13 +531,13 @@ variable {d : ℕ}
     (P : Phase d × Phase d → ℝ → Phase d × Phase d) (zz : Phase d × Phase d) :
     Pos d × Pos d →L[ℝ] ℝ :=
   fderiv ℝ (fun vv => pairB K χ ψ f a r b lam h u₀ t cutoff P (withVel zz vv)) (zz.1.2, zz.2.2)
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end
 section
 set_option autoImplicit false
 public section
-namespace KineticRiesz
+namespace PalomarKR13
 open MeasureTheory Set
 open scoped ENNReal NNReal
 /-- `T_*` (L228-232): sup of the horizons `T` carrying a class solution on `[0,T]`.
@@ -545,7 +545,7 @@ The supremum ranges over solutions `IsWeightedCharSol` with these initial data. 
 @[expose] noncomputable def vlasovTStar {d : ℕ} (K : Pos d → Pos d) (w f₀ : Phase d → ℝ) :
     ℝ≥0∞ :=
   ⨆ (T : ℝ≥0) (_ : ∃ f Φ, IsWeightedCharSol K w f₀ T f Φ), (T : ℝ≥0∞)
-end KineticRiesz
+end PalomarKR13
 end
 end
 section
@@ -553,8 +553,8 @@ set_option autoImplicit false
 public section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ContDiff
-namespace KineticRiesz.LaneC.Sec2
-open KineticRiesz KineticRiesz.Exponents
+namespace PalomarKR13.LaneC.Sec2
+open PalomarKR13 PalomarKR13.Exponents
 variable {d : ℕ}
 open Classical in
 /-- lem:pair (l.1308-1321). Standing hypotheses: those of thm:main (l.233-252) with the witness
@@ -655,6 +655,6 @@ theorem lem_pair (hd : 2 ≤ d) (K : Pos d → Pos d) (s : ℝ) (hs0 : 0 ≤ s)
             (h₀ * ((2 : ℝ) ^ (-(n : ℝ))) ^ a) ^ (1 / p) *
             bb d e κ N ((2 : ℝ) ^ (-(n : ℝ))) ^ (-(max (2 - 5 / (2 * p)) 0)))) :=
   by sorry
-end KineticRiesz.LaneC.Sec2
+end PalomarKR13.LaneC.Sec2
 end
 end

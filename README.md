@@ -41,3 +41,5 @@ Configuration 16 keeps both the original proof tree and all 15 earlier configura
 Use the pinned toolchain and unchanged `lake-manifest.json`; obtain Mathlib cache, then `lake build`. Run each challenge separately and compare with its matching configuration using the official pinned Comparator and independent kernels. The original release includes additional diagnostics documented at its verification link above; the diagnostic files in this copy have only a required module header added for registry intake.
 
 Configuration 15 now uses the independently copied statements in `PalomarKR15`. Its Solution imports the unchanged original `KineticRiesz.LaneG.lem_perturb` and transports its proof to the equivalent copied proposition. The prior flattened Challenge comparison rejected a constant-identity discrepancy at `IsGroupOrbit`, not a mathematical proof; fresh full verification is required for this revision.
+
+Configuration 13 now uses independent copied definitions in `PalomarKR13`; the Solution transports the original released theorem(s) to the copied statements. A fresh official proof-bearing verification is required.

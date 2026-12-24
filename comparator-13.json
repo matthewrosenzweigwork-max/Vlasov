@@ -2,7 +2,7 @@
   "challenge_module": "KRChallenge13",
   "solution_module": "KRSolution13",
   "theorem_names": [
-    "KineticRiesz.LaneC.Sec2.lem_pair"
+    "PalomarKR13.LaneC.Sec2.lem_pair"
   ],
   "definition_names": [],
   "permitted_axioms": [

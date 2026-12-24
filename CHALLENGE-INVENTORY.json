@@ -941,13 +941,13 @@
       "Lemma 2.5 \u00b7 `lem:pair`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneC.Sec2.lem_pair"
+      "PalomarKR13.LaneC.Sec2.lem_pair"
     ],
     "declared_targets": [
       "KineticRiesz.LaneC.Sec2.lem_pair"
     ],
     "lines": 660,
-    "bytes": 33342,
+    "bytes": 33250,
     "source_modules": [
       "KineticRiesz/Exponents/Defs.lean",
       "KineticRiesz/Frozen/Shared/EqRange.lean",
@@ -979,7 +979,10 @@
       "KineticRiesz/Frozen/Shared/vlasovTStar.lean",
       "KineticRiesz/Frozen/LaneC/Sec2/LemPair.lean"
     ],
-    "challenge_sha256": "f09d1e421a4075fba45ab9e54d7a0718798dd198e8b99f7f397aef933957f963"
+    "challenge_sha256": "d9f8f3f2736a2e205deac06df156e1bf428dfcfcb3be84e5a5d0104ea8cd1eec",
+    "original_theorem_names": [
+      "KineticRiesz.LaneC.Sec2.lem_pair"
+    ]
   },
   "14": {
     "rows": [
