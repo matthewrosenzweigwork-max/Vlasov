@@ -95,11 +95,11 @@
       "Theorem 1.6 \u00b7 `th:failure`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneH.pr_gibbs_round",
-      "KineticRiesz.LaneH.pr_gibbs_failure",
-      "KineticRiesz.LaneH.pr_gibbs_slow",
-      "KineticRiesz.LaneH.pr_gibbs_slow_part1",
-      "KineticRiesz.LaneG.th_failure"
+      "PalomarKR02.LaneH.pr_gibbs_round",
+      "PalomarKR02.LaneH.pr_gibbs_failure",
+      "PalomarKR02.LaneH.pr_gibbs_slow",
+      "PalomarKR02.LaneH.pr_gibbs_slow_part1",
+      "PalomarKR02.LaneG.th_failure"
     ],
     "declared_targets": [
       "KineticRiesz.LaneH.pr_gibbs_round",
@@ -109,7 +109,7 @@
       "KineticRiesz.LaneG.th_failure"
     ],
     "lines": 957,
-    "bytes": 41189,
+    "bytes": 40999,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -171,7 +171,14 @@
       "KineticRiesz/Frozen/LaneH/PrGibbsSlowPart1.lean",
       "KineticRiesz/Frozen/LaneG/ThFailure.lean"
     ],
-    "challenge_sha256": "447069afc2cc7773d58aff1e942bdaca0c973fa1fcc253e86c28e9df772c0fc0"
+    "challenge_sha256": "e097565a75711032993814de5e38565dd8b878006ecfa247e6016b982074f4ff",
+    "original_theorem_names": [
+      "KineticRiesz.LaneH.pr_gibbs_round",
+      "KineticRiesz.LaneH.pr_gibbs_failure",
+      "KineticRiesz.LaneH.pr_gibbs_slow",
+      "KineticRiesz.LaneH.pr_gibbs_slow_part1",
+      "KineticRiesz.LaneG.th_failure"
+    ]
   },
   "03": {
     "rows": [
@@ -260,13 +267,13 @@
       "Theorem 1.8 \u00b7 `th:slow`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneH.pr_gibbs_slow_part2",
-      "KineticRiesz.LaneH.pr_gibbs_slow_budget",
-      "KineticRiesz.LaneH.pr_gibbs_slow_budget_part1",
-      "KineticRiesz.LaneH.pr_gibbs_slow_budget_part2",
-      "KineticRiesz.LaneH.th_slow",
-      "KineticRiesz.LaneH.th_slow_part1",
-      "KineticRiesz.LaneH.th_slow_part2"
+      "PalomarKR04.LaneH.pr_gibbs_slow_part2",
+      "PalomarKR04.LaneH.pr_gibbs_slow_budget",
+      "PalomarKR04.LaneH.pr_gibbs_slow_budget_part1",
+      "PalomarKR04.LaneH.pr_gibbs_slow_budget_part2",
+      "PalomarKR04.LaneH.th_slow",
+      "PalomarKR04.LaneH.th_slow_part1",
+      "PalomarKR04.LaneH.th_slow_part2"
     ],
     "declared_targets": [
       "KineticRiesz.LaneH.pr_gibbs_slow_part2",
@@ -278,7 +285,7 @@
       "KineticRiesz.LaneH.th_slow_part2"
     ],
     "lines": 946,
-    "bytes": 41442,
+    "bytes": 41265,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -337,7 +344,16 @@
       "KineticRiesz/Frozen/LaneH/ThSlowPart1.lean",
       "KineticRiesz/Frozen/LaneH/ThSlowPart2.lean"
     ],
-    "challenge_sha256": "6c19d35dd531e0292b89fc80c207e927e7b0022ad33b58ebceffddf504ee3da8"
+    "challenge_sha256": "c36b0058625740bdbbfdabad9ecaff9eea1acf033bc236b15f94cb595eceba73",
+    "original_theorem_names": [
+      "KineticRiesz.LaneH.pr_gibbs_slow_part2",
+      "KineticRiesz.LaneH.pr_gibbs_slow_budget",
+      "KineticRiesz.LaneH.pr_gibbs_slow_budget_part1",
+      "KineticRiesz.LaneH.pr_gibbs_slow_budget_part2",
+      "KineticRiesz.LaneH.th_slow",
+      "KineticRiesz.LaneH.th_slow_part1",
+      "KineticRiesz.LaneH.th_slow_part2"
+    ]
   },
   "05": {
     "rows": [
@@ -346,11 +362,11 @@
       "Lemma B.1 \u00b7 `lem:local`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneH.lem_gavg_v3",
-      "KineticRiesz.LaneH.lem_gavg_literal_v3",
-      "KineticRiesz.LaneH.lem_gavg_literal_of_forall_v3",
-      "KineticRiesz.LaneH.lem_packet",
-      "KineticRiesz.lem_local"
+      "PalomarKR05.LaneH.lem_gavg_v3",
+      "PalomarKR05.LaneH.lem_gavg_literal_v3",
+      "PalomarKR05.LaneH.lem_gavg_literal_of_forall_v3",
+      "PalomarKR05.LaneH.lem_packet",
+      "PalomarKR05.lem_local"
     ],
     "declared_targets": [
       "KineticRiesz.LaneH.lem_gavg_v3",
@@ -360,7 +376,7 @@
       "KineticRiesz.lem_local"
     ],
     "lines": 937,
-    "bytes": 45877,
+    "bytes": 45737,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -411,7 +427,14 @@
       "KineticRiesz/Frozen/Shared/smoothLifespanFwd.lean",
       "KineticRiesz/Frozen/LaneA/LemLocal.lean"
     ],
-    "challenge_sha256": "9df48f98cec0a2f1e48030d52d1ac75b487e3238c66b94c203fa8dfc67d193fa"
+    "challenge_sha256": "e34c2c86b84e54bf63599034fe2c1d5ab4f6cc67b9b03ee7b777cf972b77d36a",
+    "original_theorem_names": [
+      "KineticRiesz.LaneH.lem_gavg_v3",
+      "KineticRiesz.LaneH.lem_gavg_literal_v3",
+      "KineticRiesz.LaneH.lem_gavg_literal_of_forall_v3",
+      "KineticRiesz.LaneH.lem_packet",
+      "KineticRiesz.lem_local"
+    ]
   },
   "06": {
     "rows": [
@@ -420,9 +443,9 @@
       "Lemma 2.2 \u00b7 `lem:stats`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneG.cor_cov",
-      "KineticRiesz.LaneG.th_contrast",
-      "KineticRiesz.lem_stats"
+      "PalomarKR06.LaneG.cor_cov",
+      "PalomarKR06.LaneG.th_contrast",
+      "PalomarKR06.lem_stats"
     ],
     "declared_targets": [
       "KineticRiesz.LaneG.cor_cov",
@@ -430,7 +453,7 @@
       "KineticRiesz.lem_stats"
     ],
     "lines": 931,
-    "bytes": 41707,
+    "bytes": 41602,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -485,7 +508,12 @@
       "KineticRiesz/Frozen/Shared/ustat.lean",
       "KineticRiesz/Frozen/LaneB/LemStats.lean"
     ],
-    "challenge_sha256": "3cef74af1c69f602652b8ade7261ef18cbf90ea50a6e86239d911e238025cf17"
+    "challenge_sha256": "d0655cdd67d7fdf8085466523f79d640824e90b1e01f2dd4b5df498ce806946e",
+    "original_theorem_names": [
+      "KineticRiesz.LaneG.cor_cov",
+      "KineticRiesz.LaneG.th_contrast",
+      "KineticRiesz.lem_stats"
+    ]
   },
   "07": {
     "rows": [
@@ -808,15 +836,15 @@
       "Theorem 1.2 \u00b7 `thm:main`"
     ],
     "theorem_names": [
-      "KineticRiesz.prodLaw_isProbabilityMeasure",
-      "KineticRiesz.Fluct.standardBorel_tagSpace",
-      "KineticRiesz.Fluct.borelSpace_tagSpace",
-      "KineticRiesz.Fluct.secondCountable_tagSpace",
-      "KineticRiesz.thm_tagged",
-      "KineticRiesz.exists_isSmoothTruncation",
-      "KineticRiesz.prop_criterion",
-      "KineticRiesz.thm_main",
-      "KineticRiesz.thm_main_easy_implies_length"
+      "PalomarKR11.prodLaw_isProbabilityMeasure",
+      "PalomarKR11.Fluct.standardBorel_tagSpace",
+      "PalomarKR11.Fluct.borelSpace_tagSpace",
+      "PalomarKR11.Fluct.secondCountable_tagSpace",
+      "PalomarKR11.thm_tagged",
+      "PalomarKR11.exists_isSmoothTruncation",
+      "PalomarKR11.prop_criterion",
+      "PalomarKR11.thm_main",
+      "PalomarKR11.thm_main_easy_implies_length"
     ],
     "declared_targets": [
       "KineticRiesz.thm_tagged",
@@ -829,7 +857,7 @@
       "KineticRiesz.thm_main_easy_implies_length"
     ],
     "lines": 936,
-    "bytes": 39346,
+    "bytes": 39238,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -886,7 +914,18 @@
       "KineticRiesz/Frozen/LaneC/EasyHyp.lean",
       "KineticRiesz/Frozen/LaneC/ThmMainEasyImpliesLength.lean"
     ],
-    "challenge_sha256": "f505fd8da18e834a074f5900945ef7f7c15a4d6acd24b2a2e7805d1b8a4fc67f"
+    "challenge_sha256": "3785df6d234b582273a22748fedb73a05600d9cc580f4135de8c2d958c9c1799",
+    "original_theorem_names": [
+      "KineticRiesz.prodLaw_isProbabilityMeasure",
+      "KineticRiesz.Fluct.standardBorel_tagSpace",
+      "KineticRiesz.Fluct.borelSpace_tagSpace",
+      "KineticRiesz.Fluct.secondCountable_tagSpace",
+      "KineticRiesz.thm_tagged",
+      "KineticRiesz.exists_isSmoothTruncation",
+      "KineticRiesz.prop_criterion",
+      "KineticRiesz.thm_main",
+      "KineticRiesz.thm_main_easy_implies_length"
+    ]
   },
   "12": {
     "rows": [
@@ -894,9 +933,9 @@
       "Corollary 1.3 \u00b7 `cor:global`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneH.th_round",
-      "KineticRiesz.LaneH.th_round_oddN_patch",
-      "KineticRiesz.cor_global"
+      "PalomarKR12.LaneH.th_round",
+      "PalomarKR12.LaneH.th_round_oddN_patch",
+      "PalomarKR12.cor_global"
     ],
     "declared_targets": [
       "KineticRiesz.LaneH.th_round",
@@ -904,7 +943,7 @@
       "KineticRiesz.cor_global"
     ],
     "lines": 954,
-    "bytes": 38367,
+    "bytes": 38208,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -969,7 +1008,12 @@
       "KineticRiesz/Frozen/Shared/SpatialL2Lp.lean",
       "KineticRiesz/Frozen/LaneA/CorGlobal.lean"
     ],
-    "challenge_sha256": "fa5a39fe01b187e07f1bbb321f2e2bae65cdcccfbbd5507736dff64376ee9863"
+    "challenge_sha256": "23d72e58b59843ebe443c440993a2d0c9f6fc2ff0e10283f7e80e63e10b8645b",
+    "original_theorem_names": [
+      "KineticRiesz.LaneH.th_round",
+      "KineticRiesz.LaneH.th_round_oddN_patch",
+      "KineticRiesz.cor_global"
+    ]
   },
   "13": {
     "rows": [

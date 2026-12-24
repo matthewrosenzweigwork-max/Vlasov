@@ -25,8 +25,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Theorem 6.1 · `th:round`; Corollary 1.3 · `cor:global`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -56,8 +56,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -70,13 +69,14 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR12
   statements:
   - source: Theorem 6.1 · `th:round`
-    lean: KineticRiesz.LaneH.th_round
-    module: KineticRiesz.Frozen.LaneH.ThRound
+    lean: PalomarKR12.LaneH.th_round
+    module: KRSolution12
     status: proved
-    note: The statement takes its own witnesses and restates every property needed instead of reusing those of th:failure.
+    note: Transported from the unchanged original `KineticRiesz.LaneH.th_round` to the independent copied statement.
+      The statement takes its own witnesses and restates every property needed instead of reusing those of th:failure.
       Rounding uses a fixed sign at zero (a null set). 'Along the even sizes' scopes only the gap clause. A helper
       declaration shows that at every size the product law has the first-marginal and zero-relative-entropy properties
       (for its marginals and for itself) needed for eq:init, zero observed entropy, symmetry, a density, and smoothness
@@ -85,22 +85,24 @@ alignment:
       and the probability-density property is proved separately. The even-size gap clause is not claimed for the
       product law.
   - source: Theorem 6.1 · `th:round`
-    lean: KineticRiesz.LaneH.th_round_oddN_patch
-    module: KineticRiesz.Frozen.LaneH.ThRoundOddNPatch
+    lean: PalomarKR12.LaneH.th_round_oddN_patch
+    module: KRSolution12
     status: proved
-    note: The statement takes its own witnesses and restates every property needed instead of reusing those of th:failure.
-      Rounding uses a fixed sign at zero (a null set). 'Along the even sizes' scopes only the gap clause. A helper
-      declaration shows that at every size the product law has the first-marginal and zero-relative-entropy properties
-      (for its marginals and for itself) needed for eq:init, zero observed entropy, symmetry, a density, and smoothness
-      of that density for smooth f0. eq:energy for the product law comes from the i.i.d. energy argument (P5 in
-      the errata record); measurability of the time-one map comes from a general fact about laws with densities,
+    note: Transported from the unchanged original `KineticRiesz.LaneH.th_round_oddN_patch` to the independent copied
+      statement. The statement takes its own witnesses and restates every property needed instead of reusing those
+      of th:failure. Rounding uses a fixed sign at zero (a null set). 'Along the even sizes' scopes only the gap
+      clause. A helper declaration shows that at every size the product law has the first-marginal and zero-relative-entropy
+      properties (for its marginals and for itself) needed for eq:init, zero observed entropy, symmetry, a density,
+      and smoothness of that density for smooth f0. eq:energy for the product law comes from the i.i.d. energy argument
+      (P5 in the errata record); measurability of the time-one map comes from a general fact about laws with densities,
       and the probability-density property is proved separately. The even-size gap clause is not claimed for the
       product law.
   - source: Corollary 1.3 · `cor:global`
-    lean: KineticRiesz.cor_global
-    module: KineticRiesz.Frozen.LaneA.CorGlobal
+    lean: PalomarKR12.cor_global
+    module: KRSolution12
     status: proved
-    note: The force is c times the Riesz force with c nonzero. The conclusions are the main theorem's conclusions
-      verbatim; its strengthenings are inherited.
+    note: Transported from the unchanged original `KineticRiesz.cor_global` to the independent copied statement.
+      The force is c times the Riesz force with c nonzero. The conclusions are the main theorem's conclusions verbatim;
+      its strengthenings are inherited.
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.

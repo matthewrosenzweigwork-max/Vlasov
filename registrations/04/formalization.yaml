@@ -25,8 +25,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Proposition 6.5 · `pr:gibbs`; Theorem 1.8 · `th:slow`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -56,8 +56,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -70,61 +69,68 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR04
   statements:
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_slow_part2
-    module: KineticRiesz.Frozen.LaneH.PrGibbsSlowPart2
+    lean: PalomarKR04.LaneH.pr_gibbs_slow_part2
+    module: KRSolution04
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow_part2` to the independent copied
+      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
+      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_slow_budget
-    module: KineticRiesz.Frozen.LaneH.PrGibbsSlowBudget
+    lean: PalomarKR04.LaneH.pr_gibbs_slow_budget
+    module: KRSolution04
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow_budget` to the independent
+      copied statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement
+      and its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_slow_budget_part1
-    module: KineticRiesz.Frozen.LaneH.PrGibbsSlowBudgetPart1
+    lean: PalomarKR04.LaneH.pr_gibbs_slow_budget_part1
+    module: KRSolution04
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow_budget_part1` to the independent
+      copied statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement
+      and its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_slow_budget_part2
-    module: KineticRiesz.Frozen.LaneH.PrGibbsSlowBudgetPart2
+    lean: PalomarKR04.LaneH.pr_gibbs_slow_budget_part2
+    module: KRSolution04
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow_budget_part2` to the independent
+      copied statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement
+      and its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Theorem 1.8 · `th:slow`
-    lean: KineticRiesz.LaneH.th_slow
-    module: KineticRiesz.Frozen.LaneH.ThSlow
+    lean: PalomarKR04.LaneH.th_slow
+    module: KRSolution04
     status: proved
-    note: Split into the main statement and the two cases of "More precisely". Part 1 assumes the range of eq:range,
+    note: Transported from the unchanged original `KineticRiesz.LaneH.th_slow` to the independent copied statement.
+      Split into the main statement and the two cases of "More precisely". Part 1 assumes the range of eq:range,
       or d ≥ 3 with s in the range of eq:life; part 2 assumes the negation of that condition, the manuscript's "remaining
       cases". The two premises are complementary, so together they cover every case. Part 2's conclusion is the
       manuscript's disjunction; "product law" is read as the N-fold product of f0.
   - source: Theorem 1.8 · `th:slow`
-    lean: KineticRiesz.LaneH.th_slow_part1
-    module: KineticRiesz.Frozen.LaneH.ThSlowPart1
+    lean: PalomarKR04.LaneH.th_slow_part1
+    module: KRSolution04
     status: proved
-    note: Split into the main statement and the two cases of "More precisely". Part 1 assumes the range of eq:range,
+    note: Transported from the unchanged original `KineticRiesz.LaneH.th_slow_part1` to the independent copied statement.
+      Split into the main statement and the two cases of "More precisely". Part 1 assumes the range of eq:range,
       or d ≥ 3 with s in the range of eq:life; part 2 assumes the negation of that condition, the manuscript's "remaining
       cases". The two premises are complementary, so together they cover every case. Part 2's conclusion is the
       manuscript's disjunction; "product law" is read as the N-fold product of f0.
   - source: Theorem 1.8 · `th:slow`
-    lean: KineticRiesz.LaneH.th_slow_part2
-    module: KineticRiesz.Frozen.LaneH.ThSlowPart2
+    lean: PalomarKR04.LaneH.th_slow_part2
+    module: KRSolution04
     status: proved
-    note: Split into the main statement and the two cases of "More precisely". Part 1 assumes the range of eq:range,
+    note: Transported from the unchanged original `KineticRiesz.LaneH.th_slow_part2` to the independent copied statement.
+      Split into the main statement and the two cases of "More precisely". Part 1 assumes the range of eq:range,
       or d ≥ 3 with s in the range of eq:life; part 2 assumes the negation of that condition, the manuscript's "remaining
       cases". The two premises are complementary, so together they cover every case. Part 2's conclusion is the
       manuscript's disjunction; "product law" is read as the N-fold product of f0.

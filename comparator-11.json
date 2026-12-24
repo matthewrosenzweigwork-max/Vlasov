@@ -2,15 +2,15 @@
   "challenge_module": "KRChallenge11",
   "solution_module": "KRSolution11",
   "theorem_names": [
-    "KineticRiesz.prodLaw_isProbabilityMeasure",
-    "KineticRiesz.Fluct.standardBorel_tagSpace",
-    "KineticRiesz.Fluct.borelSpace_tagSpace",
-    "KineticRiesz.Fluct.secondCountable_tagSpace",
-    "KineticRiesz.thm_tagged",
-    "KineticRiesz.exists_isSmoothTruncation",
-    "KineticRiesz.prop_criterion",
-    "KineticRiesz.thm_main",
-    "KineticRiesz.thm_main_easy_implies_length"
+    "PalomarKR11.prodLaw_isProbabilityMeasure",
+    "PalomarKR11.Fluct.standardBorel_tagSpace",
+    "PalomarKR11.Fluct.borelSpace_tagSpace",
+    "PalomarKR11.Fluct.secondCountable_tagSpace",
+    "PalomarKR11.thm_tagged",
+    "PalomarKR11.exists_isSmoothTruncation",
+    "PalomarKR11.prop_criterion",
+    "PalomarKR11.thm_main",
+    "PalomarKR11.thm_main_easy_implies_length"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -2,9 +2,9 @@
   "challenge_module": "KRChallenge12",
   "solution_module": "KRSolution12",
   "theorem_names": [
-    "KineticRiesz.LaneH.th_round",
-    "KineticRiesz.LaneH.th_round_oddN_patch",
-    "KineticRiesz.cor_global"
+    "PalomarKR12.LaneH.th_round",
+    "PalomarKR12.LaneH.th_round_oddN_patch",
+    "PalomarKR12.cor_global"
   ],
   "definition_names": [],
   "permitted_axioms": [

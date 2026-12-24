@@ -2,9 +2,9 @@
   "challenge_module": "KRChallenge06",
   "solution_module": "KRSolution06",
   "theorem_names": [
-    "KineticRiesz.LaneG.cor_cov",
-    "KineticRiesz.LaneG.th_contrast",
-    "KineticRiesz.lem_stats"
+    "PalomarKR06.LaneG.cor_cov",
+    "PalomarKR06.LaneG.th_contrast",
+    "PalomarKR06.lem_stats"
   ],
   "definition_names": [],
   "permitted_axioms": [

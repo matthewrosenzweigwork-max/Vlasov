@@ -31,8 +31,8 @@ sources:
   relationship: formalizes
   location: Theorem 3.1 · `thm:fluct`; Theorem 3.3 · `thm:tagged`; Proposition 2.3 · `prop:criterion`; Theorem 1.2
     · `thm:main`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -62,8 +62,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -76,77 +75,87 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR11
   statements:
   - source: Theorem 3.1 · `thm:fluct`
-    lean: KineticRiesz.prodLaw_isProbabilityMeasure
-    module: KineticRiesz.Frozen.LaneE.ProdLawIsProbabilityMeasure
+    lean: PalomarKR11.prodLaw_isProbabilityMeasure
+    module: KRSolution11
     status: proved
-    note: Uses the 1/(N-1) normalization of the numbered statement; the remark on the 1/N normalization lies outside
-      it and is not formalized. The duality clause uses definitions transcribed from two cited preprints. The six
-      supporting declarations are existence, integrability and well-definedness facts used by this row and the next.
+    note: Transported from the unchanged original `KineticRiesz.prodLaw_isProbabilityMeasure` to the independent
+      copied statement. Uses the 1/(N-1) normalization of the numbered statement; the remark on the 1/N normalization
+      lies outside it and is not formalized. The duality clause uses definitions transcribed from two cited preprints.
+      The six supporting declarations are existence, integrability and well-definedness facts used by this row and
+      the next.
   - source: Theorem 3.3 · `thm:tagged`
-    lean: KineticRiesz.Fluct.standardBorel_tagSpace
-    module: KineticRiesz.Frozen.LaneE.StandardBorelTagSpace
+    lean: PalomarKR11.Fluct.standardBorel_tagSpace
+    module: KRSolution11
     status: proved
-    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
-      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
-      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
-      facts about the tag space are separate declarations. See the note on non-vacuity below.
+    note: Transported from the unchanged original `KineticRiesz.Fluct.standardBorel_tagSpace` to the independent
+      copied statement. The admissible truncation class is broader than 'by convolution', which is a strengthening.
+      The scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent
+      to the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
+      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below.
   - source: Theorem 3.3 · `thm:tagged`
-    lean: KineticRiesz.Fluct.borelSpace_tagSpace
-    module: KineticRiesz.Frozen.LaneE.BorelSpaceTagSpace
+    lean: PalomarKR11.Fluct.borelSpace_tagSpace
+    module: KRSolution11
     status: proved
-    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
-      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
-      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
-      facts about the tag space are separate declarations. See the note on non-vacuity below.
+    note: Transported from the unchanged original `KineticRiesz.Fluct.borelSpace_tagSpace` to the independent copied
+      statement. The admissible truncation class is broader than 'by convolution', which is a strengthening. The
+      scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to
+      the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
+      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below.
   - source: Theorem 3.3 · `thm:tagged`
-    lean: KineticRiesz.Fluct.secondCountable_tagSpace
-    module: KineticRiesz.Frozen.LaneE.SecondCountableTagSpace
+    lean: PalomarKR11.Fluct.secondCountable_tagSpace
+    module: KRSolution11
     status: proved
-    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
-      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
-      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
-      facts about the tag space are separate declarations. See the note on non-vacuity below.
+    note: Transported from the unchanged original `KineticRiesz.Fluct.secondCountable_tagSpace` to the independent
+      copied statement. The admissible truncation class is broader than 'by convolution', which is a strengthening.
+      The scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent
+      to the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
+      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below.
   - source: Theorem 3.3 · `thm:tagged`
-    lean: KineticRiesz.thm_tagged
-    module: KineticRiesz.Frozen.LaneE.ThmTagged
+    lean: PalomarKR11.thm_tagged
+    module: KRSolution11
     status: proved
-    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
-      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
-      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
-      facts about the tag space are separate declarations. See the note on non-vacuity below.
+    note: Transported from the unchanged original `KineticRiesz.thm_tagged` to the independent copied statement.
+      The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale parameter
+      is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's dyadic
+      scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class facts
+      about the tag space are separate declarations. See the note on non-vacuity below.
   - source: Theorem 3.3 · `thm:tagged`
-    lean: KineticRiesz.exists_isSmoothTruncation
-    module: KineticRiesz.Frozen.LaneE.ExistsIsSmoothTruncation
+    lean: PalomarKR11.exists_isSmoothTruncation
+    module: KRSolution11
     status: proved
-    note: The admissible truncation class is broader than 'by convolution', which is a strengthening. The scale
-      parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's
-      dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class
-      facts about the tag space are separate declarations. See the note on non-vacuity below. Additional witness
-      to the nonvacuity of the tagged theorem; not a numbered claim.
+    note: Transported from the unchanged original `KineticRiesz.exists_isSmoothTruncation` to the independent copied
+      statement. The admissible truncation class is broader than 'by convolution', which is a strengthening. The
+      scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to
+      the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
+      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below. Additional
+      witness to the nonvacuity of the tagged theorem; not a numbered claim.
   - source: Proposition 2.3 · `prop:criterion`
-    lean: KineticRiesz.prop_criterion
-    module: KineticRiesz.Frozen.LaneB.PropCriterion
+    lean: PalomarKR11.prop_criterion
+    module: KRSolution11
     status: proved
-    note: The criterion's index m ranges over positive integers and Lipschitz regularity is required only on the
-      time interval; both weaken the hypothesis and so strengthen the result. Measurability conjuncts are added.
+    note: Transported from the unchanged original `KineticRiesz.prop_criterion` to the independent copied statement.
+      The criterion's index m ranges over positive integers and Lipschitz regularity is required only on the time
+      interval; both weaken the hypothesis and so strengthen the result. Measurability conjuncts are added.
   - source: Theorem 1.2 · `thm:main`
-    lean: KineticRiesz.thm_main
-    module: KineticRiesz.Frozen.LaneC.ThmMain
+    lean: PalomarKR11.thm_main
+    module: KRSolution11
     status: proved
-    note: Split into the main theorem and a helper showing that the simpler sufficient condition implies the length
-      condition; together they cover the in-particular clause. Uniqueness of the solution and flow on the time interval,
-      and a measurability conjunct, are added as conclusions. Total variation is the unhalved distance, which does
-      not affect limits equal to zero.
+    note: Transported from the unchanged original `KineticRiesz.thm_main` to the independent copied statement. Split
+      into the main theorem and a helper showing that the simpler sufficient condition implies the length condition;
+      together they cover the in-particular clause. Uniqueness of the solution and flow on the time interval, and
+      a measurability conjunct, are added as conclusions. Total variation is the unhalved distance, which does not
+      affect limits equal to zero.
   - source: Theorem 1.2 · `thm:main`
-    lean: KineticRiesz.thm_main_easy_implies_length
-    module: KineticRiesz.Frozen.LaneC.ThmMainEasyImpliesLength
+    lean: PalomarKR11.thm_main_easy_implies_length
+    module: KRSolution11
     status: proved
-    note: Split into the main theorem and a helper showing that the simpler sufficient condition implies the length
-      condition; together they cover the in-particular clause. Uniqueness of the solution and flow on the time interval,
-      and a measurability conjunct, are added as conclusions. Total variation is the unhalved distance, which does
-      not affect limits equal to zero.
+    note: Transported from the unchanged original `KineticRiesz.thm_main_easy_implies_length` to the independent
+      copied statement. Split into the main theorem and a helper showing that the simpler sufficient condition implies
+      the length condition; together they cover the in-particular clause. Uniqueness of the solution and flow on
+      the time interval, and a measurability conjunct, are added as conclusions. Total variation is the unhalved
+      distance, which does not affect limits equal to zero.
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.

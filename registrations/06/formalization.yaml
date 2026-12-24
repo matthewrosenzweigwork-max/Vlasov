@@ -27,8 +27,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Corollary 1.7 · `cor:cov`; Theorem 1.1 · `th:contrast`; Lemma 2.2 · `lem:stats`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -58,8 +58,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -72,27 +71,29 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR06
   statements:
   - source: Corollary 1.7 · `cor:cov`
-    lean: KineticRiesz.LaneG.cor_cov
-    module: KineticRiesz.Frozen.LaneG.CorCov
+    lean: PalomarKR06.LaneG.cor_cov
+    module: KRSolution06
     status: proved
-    note: The two refinements bind their own witnesses, following separate source sentences. The standing condition
+    note: Transported from the unchanged original `KineticRiesz.LaneG.cor_cov` to the independent copied statement.
+      The two refinements bind their own witnesses, following separate source sentences. The standing condition
       s < d - 1 is not a premise; each case implies it.
   - source: Theorem 1.1 · `th:contrast`
-    lean: KineticRiesz.LaneG.th_contrast
-    module: KineticRiesz.Frozen.LaneG.ThContrast
+    lean: PalomarKR06.LaneG.th_contrast
+    module: KRSolution06
     status: proved
-    note: 'Adds conclusion-side strengthenings: almost-sure unique collision-free survival, measurability of the
-      time-one particle map, and existence and uniqueness of the smooth solution and flow. Limsup and liminf bounds
-      are written in an equivalent epsilon/eventually form. The i.i.d. three-dimensional Coulomb question is not
-      claimed.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneG.th_contrast` to the independent copied statement.
+      Adds conclusion-side strengthenings: almost-sure unique collision-free survival, measurability of the time-one
+      particle map, and existence and uniqueness of the smooth solution and flow. Limsup and liminf bounds are written
+      in an equivalent epsilon/eventually form. The i.i.d. three-dimensional Coulomb question is not claimed.'
   - source: Lemma 2.2 · `lem:stats`
-    lean: KineticRiesz.lem_stats
-    module: KineticRiesz.Frozen.LaneB.LemStats
+    lean: PalomarKR06.lem_stats
+    module: KRSolution06
     status: proved
-    note: Stated for an arbitrary probability law (a strengthening). A nonnegativity premise on a bound is a typing
+    note: Transported from the unchanged original `KineticRiesz.lem_stats` to the independent copied statement.
+      Stated for an arbitrary probability law (a strengthening). A nonnegativity premise on a bound is a typing
       artifact of the encoding, implied by the source's norm bound. The constant the source calls absolute is chosen
       after the dimension, so it may depend on d; under the literal reading this is narrower (C14 in the errata-and-deviations
       record).

@@ -26,8 +26,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Proposition 6.5 · `pr:gibbs`; Theorem 1.6 · `th:failure`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -57,8 +57,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -71,45 +70,50 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR02
   statements:
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_round
-    module: KineticRiesz.Frozen.LaneH.PrGibbsRound
+    lean: PalomarKR02.LaneH.pr_gibbs_round
+    module: KRSolution02
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_round` to the independent copied
+      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
+      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_failure
-    module: KineticRiesz.Frozen.LaneH.PrGibbsFailure
+    lean: PalomarKR02.LaneH.pr_gibbs_failure
+    module: KRSolution02
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_failure` to the independent copied
+      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
+      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_slow
-    module: KineticRiesz.Frozen.LaneH.PrGibbsSlow
+    lean: PalomarKR02.LaneH.pr_gibbs_slow
+    module: KRSolution02
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow` to the independent copied
+      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
+      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Proposition 6.5 · `pr:gibbs`
-    lean: KineticRiesz.LaneH.pr_gibbs_slow_part1
-    module: KineticRiesz.Frozen.LaneH.PrGibbsSlowPart1
+    lean: PalomarKR02.LaneH.pr_gibbs_slow_part1
+    module: KRSolution02
     status: proved
-    note: 'Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and its two
-      parts) and three for the entropy-budget clause. In the budget declarations the order is: for every B and every
-      sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from the slow declarations
-      applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+    note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow_part1` to the independent copied
+      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
+      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
+      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Theorem 1.6 · `th:failure`
-    lean: KineticRiesz.LaneG.th_failure
-    module: KineticRiesz.Frozen.LaneG.ThFailure
+    lean: PalomarKR02.LaneG.th_failure
+    module: KRSolution02
     status: proved
-    note: All clauses share one set of witnesses. Survival and measurability conjuncts are added. The limsup bound
-      is written in an equivalent epsilon form.
+    note: Transported from the unchanged original `KineticRiesz.LaneG.th_failure` to the independent copied statement.
+      All clauses share one set of witnesses. Survival and measurability conjuncts are added. The limsup bound is
+      written in an equivalent epsilon form.
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.
