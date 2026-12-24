@@ -5,8 +5,8 @@ project:
     singular forces and weighted admissible data, before the existence time of the limit, for initial laws
     contiguous to the product law. This comparison covers the principal positive propagation-of-chaos statement
     only (excluding its separate easy-implies-length helper), including both normalizations, path convergence,
-    contiguity and total-variation convergence of sublinear marginals. The i.i.d. three-dimensional Coulomb
-    case remains open.
+    contiguity and, when the initial law is invariant under particle permutations at every system size,
+    total-variation convergence of sublinear marginals. The i.i.d. three-dimensional Coulomb case remains open.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
