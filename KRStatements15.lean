@@ -409,7 +409,7 @@ open MeasureTheory Filter Topology Set
     -- triples (d = 1, 0 < s < 1)
     -- (P-1) the neighbourhood depends only on s (sec:triple); λ, D, H and the allowed-set
     -- parameters are chosen after it
-    (∀ hd : d = 1, ∃ U ∈ 𝓝 (tripleRef (⟨0, by omega⟩ : Fin d)),
+    (∀ hd : d = 1, ∃ U ∈ 𝓝 (tripleRef (⟨0, hd.symm ▸ Nat.zero_lt_one⟩ : Fin d)),
       ∀ lam : ℝ, 0 < lam → ∀ D H : ℝ,
       ((0 < s → 1 / (d : ℝ) < D ∧ D < H ∧ H < 1 / s) ∧ (s = 0 → D = 3 ∧ H = 1000)) →
       ∀ ρC ρP C₀ R₀ r ρ₄ c : ℝ, 0 < ρC → 0 < ρP → 0 < C₀ → 2 * ρC < R₀ →

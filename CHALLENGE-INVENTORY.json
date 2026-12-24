@@ -1080,7 +1080,7 @@
       "KineticRiesz.LaneG.lem_perturb"
     ],
     "lines": 451,
-    "bytes": 18802,
+    "bytes": 18821,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -1110,7 +1110,7 @@
       "KineticRiesz/Frozen/Shared/odeField.lean",
       "KineticRiesz/Frozen/LaneG/LemPerturb.lean"
     ],
-    "challenge_sha256": "cbd7f4197e807718e9e8ea1cc9c38a4e92119ebe01046d1ffe98460b6e3baa09",
+    "challenge_sha256": "9b34c16cfe64ceba5ea0e4499dceb69fcb1805d30a6b1996ba89d2a8de958720",
     "original_theorem_names": [
       "KineticRiesz.LaneG.lem_perturb"
     ]
