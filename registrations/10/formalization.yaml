@@ -24,8 +24,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Lemma 4.3 · `lem:est`; Lemma 2.1 · `lem:mom`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -55,8 +55,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -69,37 +68,40 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR10
   statements:
   - source: Lemma 4.3 · `lem:est`
-    lean: KineticRiesz.LaneF.lem_est
-    module: KineticRiesz.Frozen.LaneF.LemEst
+    lean: PalomarKR10.LaneF.lem_est
+    module: KRSolution10
     status: proved
-    note: The statement quantifies over every grid family satisfying the conclusions of lem:powers. Two existence
+    note: Transported from the unchanged original `KineticRiesz.LaneF.lem_est` to the independent copied statement.
+      The statement quantifies over every grid family satisfying the conclusions of lem:powers. Two existence declarations
+      show that the step-function and dyadic-partition premises are satisfiable. The bounds are asserted for all
+      sufficiently large N, where the printed lemma has no size restriction; under the literal reading this is narrower
+      (S7). Conjuncts that exclude default values are added in conclusion position.
+  - source: Lemma 4.3 · `lem:est`
+    lean: PalomarKR10.LaneF.exists_smooth_step
+    module: KRSolution10
+    status: proved
+    note: Transported from the unchanged original `KineticRiesz.LaneF.exists_smooth_step` to the independent copied
+      statement. The statement quantifies over every grid family satisfying the conclusions of lem:powers. Two existence
       declarations show that the step-function and dyadic-partition premises are satisfiable. The bounds are asserted
       for all sufficiently large N, where the printed lemma has no size restriction; under the literal reading this
       is narrower (S7). Conjuncts that exclude default values are added in conclusion position.
   - source: Lemma 4.3 · `lem:est`
-    lean: KineticRiesz.LaneF.exists_smooth_step
-    module: KineticRiesz.Frozen.LaneF.ExistsSmoothStep
+    lean: PalomarKR10.LaneF.exists_dyadicPartition
+    module: KRSolution10
     status: proved
-    note: The statement quantifies over every grid family satisfying the conclusions of lem:powers. Two existence
-      declarations show that the step-function and dyadic-partition premises are satisfiable. The bounds are asserted
-      for all sufficiently large N, where the printed lemma has no size restriction; under the literal reading this
-      is narrower (S7). Conjuncts that exclude default values are added in conclusion position.
-  - source: Lemma 4.3 · `lem:est`
-    lean: KineticRiesz.LaneF.exists_dyadicPartition
-    module: KineticRiesz.Frozen.LaneF.ExistsDyadicPartition
-    status: proved
-    note: The statement quantifies over every grid family satisfying the conclusions of lem:powers. Two existence
-      declarations show that the step-function and dyadic-partition premises are satisfiable. The bounds are asserted
-      for all sufficiently large N, where the printed lemma has no size restriction; under the literal reading this
-      is narrower (S7). Conjuncts that exclude default values are added in conclusion position.
+    note: Transported from the unchanged original `KineticRiesz.LaneF.exists_dyadicPartition` to the independent
+      copied statement. The statement quantifies over every grid family satisfying the conclusions of lem:powers.
+      Two existence declarations show that the step-function and dyadic-partition premises are satisfiable. The
+      bounds are asserted for all sufficiently large N, where the printed lemma has no size restriction; under the
+      literal reading this is narrower (S7). Conjuncts that exclude default values are added in conclusion position.
   - source: Lemma 2.1 · `lem:mom`
-    lean: KineticRiesz.lem_mom
-    module: KineticRiesz.Frozen.LemMom.LemMom
+    lean: PalomarKR10.lem_mom
+    module: KRSolution10
     status: proved
-    note: Uniformity of the constants is stated explicitly. The 'absolute' constant is chosen once per universe
-      level.
+    note: Transported from the unchanged original `KineticRiesz.lem_mom` to the independent copied statement. Uniformity
+      of the constants is stated explicitly. The 'absolute' constant is chosen once per universe level.
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.

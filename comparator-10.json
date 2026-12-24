@@ -2,10 +2,10 @@
   "challenge_module": "KRChallenge10",
   "solution_module": "KRSolution10",
   "theorem_names": [
-    "KineticRiesz.LaneF.lem_est",
-    "KineticRiesz.LaneF.exists_smooth_step",
-    "KineticRiesz.LaneF.exists_dyadicPartition",
-    "KineticRiesz.lem_mom"
+    "PalomarKR10.LaneF.lem_est",
+    "PalomarKR10.LaneF.exists_smooth_step",
+    "PalomarKR10.LaneF.exists_dyadicPartition",
+    "PalomarKR10.lem_mom"
   ],
   "definition_names": [],
   "permitted_axioms": [

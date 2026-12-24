@@ -26,8 +26,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Proposition 4.5 · `pr:many`; Theorem 4.1 · `th:class`; Lemma 4.2 · `lem:powers`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -57,8 +57,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -71,26 +70,29 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR07
   statements:
   - source: Proposition 4.5 · `pr:many`
-    lean: KineticRiesz.LaneF.pr_many
-    module: KineticRiesz.Frozen.LaneF.PrMany
+    lean: PalomarKR07.LaneF.pr_many
+    module: KRSolution07
     status: proved
-    note: The procedure is existentially quantified; 'uniformly in these choices' is rendered as 'for every admissible
+    note: Transported from the unchanged original `KineticRiesz.LaneF.pr_many` to the independent copied statement.
+      The procedure is existentially quantified; 'uniformly in these choices' is rendered as 'for every admissible
       selection'. Total variation is unhalved. The statement assumes 0 < T, so the degenerate case T = 0 is not
       asserted (S7).
   - source: Theorem 4.1 · `th:class`
-    lean: KineticRiesz.LaneF.th_class
-    module: KineticRiesz.Frozen.LaneF.ThClass
+    lean: PalomarKR07.LaneF.th_class
+    module: KRSolution07
     status: proved
-    note: Grids and exponents are existentially quantified before the data, as the source fixes them once and for
-      all; their cardinality is forced, so the witness cannot trivialize. There is no T > 0 premise.
+    note: Transported from the unchanged original `KineticRiesz.LaneF.th_class` to the independent copied statement.
+      Grids and exponents are existentially quantified before the data, as the source fixes them once and for all;
+      their cardinality is forced, so the witness cannot trivialize. There is no T > 0 premise.
   - source: Lemma 4.2 · `lem:powers`
-    lean: KineticRiesz.LaneF.lem_powers
-    module: KineticRiesz.Frozen.LaneF.LemPowers
+    lean: PalomarKR07.LaneF.lem_powers
+    module: KRSolution07
     status: proved
-    note: Equal angular spacing is built into the angle definition. A positivity conjunct on side lengths is a harmless
+    note: Transported from the unchanged original `KineticRiesz.LaneF.lem_powers` to the independent copied statement.
+      Equal angular spacing is built into the angle definition. A positivity conjunct on side lengths is a harmless
       addition.
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.

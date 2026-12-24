@@ -25,8 +25,8 @@ sources:
   type: paper
   relationship: formalizes
   location: Theorem 1.5 · `th:main`; Lemma 4.4 · `lem:restore`
-  note: Original preprint. This entry compares only the selected declarations listed in the alignment and Comparator
-    configuration.
+  note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
+    released proofs.
 related_formalizations:
 - id: https://github.com/matthewrosenzweigwork-max/Vlasov/tree/7d282e94a3e264c97d28530794416c5dd53e1373/Mean-field%20limit/Kinetic-Riesz
   relationship: builds-on
@@ -56,8 +56,7 @@ automation:
     prompting_notes: External AI sessions supplied additional Lean proof code; model identities were not verified.
   - method: agent
     framework: ChatGPT
-    prompting_notes: Constructed this Comparator packaging from the prior independently reviewed frozen declarations.
-      No mathematical proof bodies were changed.
+    prompting_notes: Independent copied statement surface and proof transport from the unchanged matched declarations.
   notes: Matthew Rosenzweig directed the project; the technical formalization and statement-review work was performed
     by AI. See docs/CREDITS.md.
 fidelity:
@@ -70,37 +69,42 @@ review:
     a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
     as new Palomar receipts.
 alignment:
-  namespace: KineticRiesz
+  namespace: PalomarKR08
   statements:
   - source: Theorem 1.5 · `th:main`
-    lean: KineticRiesz.LaneF.th_main
-    module: KineticRiesz.Frozen.LaneF.ThMain
+    lean: PalomarKR08.LaneF.th_main
+    module: KRSolution08
     status: proved
-    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
-      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+    note: Transported from the unchanged original `KineticRiesz.LaneF.th_main` to the independent copied statement.
+      A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be chosen'.
+      Three auxiliary declarations check algebraic reformulations of the extra condition.
   - source: Theorem 1.5 · `th:main`
-    lean: KineticRiesz.LaneF.extra_iff_poly
-    module: KineticRiesz.Frozen.LaneF.ExtraIffPoly
+    lean: PalomarKR08.LaneF.extra_iff_poly
+    module: KRSolution08
     status: proved
-    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
-      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+    note: Transported from the unchanged original `KineticRiesz.LaneF.extra_iff_poly` to the independent copied
+      statement. A single initial sequence carries all clauses jointly, which is a strengthening of the source's
+      'may be chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
   - source: Theorem 1.5 · `th:main`
-    lean: KineticRiesz.LaneF.extra_of_lt_two_div
-    module: KineticRiesz.Frozen.LaneF.ExtraOfLtTwoDiv
+    lean: PalomarKR08.LaneF.extra_of_lt_two_div
+    module: KRSolution08
     status: proved
-    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
-      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+    note: Transported from the unchanged original `KineticRiesz.LaneF.extra_of_lt_two_div` to the independent copied
+      statement. A single initial sequence carries all clauses jointly, which is a strengthening of the source's
+      'may be chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
   - source: Theorem 1.5 · `th:main`
-    lean: KineticRiesz.LaneF.extra_four_iff
-    module: KineticRiesz.Frozen.LaneF.ExtraFourIff
+    lean: PalomarKR08.LaneF.extra_four_iff
+    module: KRSolution08
     status: proved
-    note: A single initial sequence carries all clauses jointly, which is a strengthening of the source's 'may be
-      chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
+    note: Transported from the unchanged original `KineticRiesz.LaneF.extra_four_iff` to the independent copied
+      statement. A single initial sequence carries all clauses jointly, which is a strengthening of the source's
+      'may be chosen'. Three auxiliary declarations check algebraic reformulations of the extra condition.
   - source: Lemma 4.4 · `lem:restore`
-    lean: KineticRiesz.LaneF.lem_restore
-    module: KineticRiesz.Frozen.LaneF.LemRestore
+    lean: PalomarKR08.LaneF.lem_restore
+    module: KRSolution08
     status: proved
-    note: Entropy inequalities are stated in the extended nonnegative reals. Truncation 'at any fixed level' is
-      stated for all real levels.
+    note: Transported from the unchanged original `KineticRiesz.LaneF.lem_restore` to the independent copied statement.
+      Entropy inequalities are stated in the extended nonnegative reals. Truncation 'at any fixed level' is stated
+      for all real levels.
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.

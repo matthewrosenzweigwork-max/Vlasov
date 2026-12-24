@@ -2,11 +2,11 @@
   "challenge_module": "KRChallenge08",
   "solution_module": "KRSolution08",
   "theorem_names": [
-    "KineticRiesz.LaneF.th_main",
-    "KineticRiesz.LaneF.extra_iff_poly",
-    "KineticRiesz.LaneF.extra_of_lt_two_div",
-    "KineticRiesz.LaneF.extra_four_iff",
-    "KineticRiesz.LaneF.lem_restore"
+    "PalomarKR08.LaneF.th_main",
+    "PalomarKR08.LaneF.extra_iff_poly",
+    "PalomarKR08.LaneF.extra_of_lt_two_div",
+    "PalomarKR08.LaneF.extra_four_iff",
+    "PalomarKR08.LaneF.lem_restore"
   ],
   "definition_names": [],
   "permitted_axioms": [

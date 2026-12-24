@@ -49,3 +49,11 @@ Configuration 01 uses independently copied statements in `PalomarKR01` with proo
 Configuration 09 uses independently copied statements in `PalomarKR09` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.
 
 Configuration 14 uses independently copied statements in `PalomarKR14` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.
+
+Configuration 03 uses independently copied statements in `PalomarKR03` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.
+
+Configuration 07 uses independently copied statements in `PalomarKR07` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.
+
+Configuration 08 uses independently copied statements in `PalomarKR08` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.
+
+Configuration 10 uses independently copied statements in `PalomarKR10` with proof transport from the released mathematical results. Fresh proof-bearing verification is required.

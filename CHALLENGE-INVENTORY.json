@@ -179,15 +179,15 @@
       "Proposition 4.6 \u00b7 `pr:continuum`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneF.cor_equal",
-      "KineticRiesz.LaneF.pr_continuum"
+      "PalomarKR03.LaneF.cor_equal",
+      "PalomarKR03.LaneF.pr_continuum"
     ],
     "declared_targets": [
       "KineticRiesz.LaneF.cor_equal",
       "KineticRiesz.LaneF.pr_continuum"
     ],
     "lines": 915,
-    "bytes": 38108,
+    "bytes": 37992,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -248,7 +248,11 @@
       "KineticRiesz/Frozen/LaneF/CorEqual.lean",
       "KineticRiesz/Frozen/LaneF/PrContinuum.lean"
     ],
-    "challenge_sha256": "5a4d710b15ee1bb5d4a81a5b63773b7c5c2f5d14a35358e205fb815f57d5d53b"
+    "challenge_sha256": "63acfd09bce71e6e986c17f0498f0095fe871772b3b13cfd2357e62c4f17d641",
+    "original_theorem_names": [
+      "KineticRiesz.LaneF.cor_equal",
+      "KineticRiesz.LaneF.pr_continuum"
+    ]
   },
   "04": {
     "rows": [
@@ -490,9 +494,9 @@
       "Lemma 4.2 \u00b7 `lem:powers`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneF.pr_many",
-      "KineticRiesz.LaneF.th_class",
-      "KineticRiesz.LaneF.lem_powers"
+      "PalomarKR07.LaneF.pr_many",
+      "PalomarKR07.LaneF.th_class",
+      "PalomarKR07.LaneF.lem_powers"
     ],
     "declared_targets": [
       "KineticRiesz.LaneF.pr_many",
@@ -500,7 +504,7 @@
       "KineticRiesz.LaneF.lem_powers"
     ],
     "lines": 934,
-    "bytes": 38589,
+    "bytes": 38471,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -562,7 +566,12 @@
       "KineticRiesz/Frozen/LaneF/ThClass.lean",
       "KineticRiesz/Frozen/LaneF/LemPowers.lean"
     ],
-    "challenge_sha256": "5ceb96d00a505328b15e7a328970ed30462236b3663c4e03370910ea8ab0ac8c"
+    "challenge_sha256": "c1e931552b073c95de5467623162f6327be2b3589cc482982872f69dc6582a79",
+    "original_theorem_names": [
+      "KineticRiesz.LaneF.pr_many",
+      "KineticRiesz.LaneF.th_class",
+      "KineticRiesz.LaneF.lem_powers"
+    ]
   },
   "08": {
     "rows": [
@@ -570,11 +579,11 @@
       "Lemma 4.4 \u00b7 `lem:restore`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneF.th_main",
-      "KineticRiesz.LaneF.extra_iff_poly",
-      "KineticRiesz.LaneF.extra_of_lt_two_div",
-      "KineticRiesz.LaneF.extra_four_iff",
-      "KineticRiesz.LaneF.lem_restore"
+      "PalomarKR08.LaneF.th_main",
+      "PalomarKR08.LaneF.extra_iff_poly",
+      "PalomarKR08.LaneF.extra_of_lt_two_div",
+      "PalomarKR08.LaneF.extra_four_iff",
+      "PalomarKR08.LaneF.lem_restore"
     ],
     "declared_targets": [
       "KineticRiesz.LaneF.th_main",
@@ -584,7 +593,7 @@
       "KineticRiesz.LaneF.lem_restore"
     ],
     "lines": 885,
-    "bytes": 35122,
+    "bytes": 35006,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -645,7 +654,14 @@
       "KineticRiesz/Frozen/LaneF/VlasovEnergyTrunc.lean",
       "KineticRiesz/Frozen/LaneF/LemRestore.lean"
     ],
-    "challenge_sha256": "a026795197cfb75373a06f497d4fc977a98491bfdea6848fcbc722dfe5118a29"
+    "challenge_sha256": "a19dd127ac461672233da7869101c03d3a7ea503f8a0326957b0982c87eb6134",
+    "original_theorem_names": [
+      "KineticRiesz.LaneF.th_main",
+      "KineticRiesz.LaneF.extra_iff_poly",
+      "KineticRiesz.LaneF.extra_of_lt_two_div",
+      "KineticRiesz.LaneF.extra_four_iff",
+      "KineticRiesz.LaneF.lem_restore"
+    ]
   },
   "09": {
     "rows": [
@@ -717,10 +733,10 @@
       "Lemma 2.1 \u00b7 `lem:mom`"
     ],
     "theorem_names": [
-      "KineticRiesz.LaneF.lem_est",
-      "KineticRiesz.LaneF.exists_smooth_step",
-      "KineticRiesz.LaneF.exists_dyadicPartition",
-      "KineticRiesz.lem_mom"
+      "PalomarKR10.LaneF.lem_est",
+      "PalomarKR10.LaneF.exists_smooth_step",
+      "PalomarKR10.LaneF.exists_dyadicPartition",
+      "PalomarKR10.lem_mom"
     ],
     "declared_targets": [
       "KineticRiesz.LaneF.lem_est",
@@ -729,7 +745,7 @@
       "KineticRiesz.lem_mom"
     ],
     "lines": 819,
-    "bytes": 37315,
+    "bytes": 37225,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -777,7 +793,13 @@
       "KineticRiesz/Frozen/LemMom/KernelL.lean",
       "KineticRiesz/Frozen/LemMom/LemMom.lean"
     ],
-    "challenge_sha256": "306cf640bcb50cfeb7302a65aaab90f98e3fc536c2938d9b989f12878cbf9068"
+    "challenge_sha256": "6b6db5de4515b02531be9df4e0a11f85f16d0532a8e0f97336e3adde789a063f",
+    "original_theorem_names": [
+      "KineticRiesz.LaneF.lem_est",
+      "KineticRiesz.LaneF.exists_smooth_step",
+      "KineticRiesz.LaneF.exists_dyadicPartition",
+      "KineticRiesz.lem_mom"
+    ]
   },
   "11": {
     "rows": [
