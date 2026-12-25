@@ -1,10 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Theorem 3.1
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Theorem 3.1 · `thm:fluct`:
-    Convergence of the fluctuation field in a negative Sobolev space to the linearized evolution of the initial
-    fluctuation, Gaussian for i.i.d. data, with a duality extension. The i.i.d. three-dimensional Coulomb case is
-    not resolved.'
+  description: >-
+    Theorem 3.1 and six supporting declarations. For d≥2, a kernel C² away from zero with derivatives of orders j≤2 bounded by C_K|x|^(−1−s−j) for 0<|x|≤1 and by C_K outside the unit ball, s≥0 in the range d=2: s<5−√22; d=3: s≤0.902; d=4: s≤1.455; d≥5: s<(d−1)/2, a positive C² weight with first and second derivatives bounded by a constant times the weight and integrable velocity second moment, and a C¹ probability density f₀ with locally Lipschitz derivative, a Lipschitz length a₀ in [0,1] positive exactly on {f₀>0}, f₀≤Cwa₀², weighted first/second derivative bounds a₀|Df₀|+a₀²|D²f₀|≤Cf₀ a.e. there, and integrable f₀a₀^(−5/2) there, and positive T before the maximal Vlasov lifespan, assume the probability laws are contiguous to the initial product laws and all finite collections of initial smooth compactly supported test fluctuations converge in distribution. For every q>d, the empirical fluctuation for the 1/(N−1) normalization converges in continuous negative Sobolev path space; backward duality identifies the limit via L² approximation in the initial law. For i.i.d. initial laws, its finite-dimensional test distributions are centered Gaussian with the specified covariance. The multi-time duality extension applies to the stated compatible extensions. The six other selected declarations give backward well-posedness, local kernel integrability, radial and phase cutoffs, test-family existence conditional on a smooth truncation, and product-law normalization. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -64,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51700291984; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR01
   statements:
