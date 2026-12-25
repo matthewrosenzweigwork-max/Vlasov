@@ -1,11 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Proposition 6.5, Theorem 1.8
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Proposition 6.5 · `pr:gibbs`:
-    The failure constructions can be taken with modulated Gibbs reference laws. Selected declarations: KineticRiesz.LaneH.pr_gibbs_slow_part2,
-    KineticRiesz.LaneH.pr_gibbs_slow_budget, KineticRiesz.LaneH.pr_gibbs_slow_budget_part1, KineticRiesz.LaneH.pr_gibbs_slow_budget_part2.
-    Theorem 1.8 · `th:slow`: Failure of chaos at time one for initial laws whose relative entropy grows slower than
-    any prescribed superlinear rate. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Theorem 1.8 (three selected statements) and four remaining variants of Proposition 6.5, for d≥2 and 0<s<d. There exist a smooth probability density f₀, its unique smooth Vlasov solution on [0,1], and a smooth test valued in [0,1], such that for every b_N→∞ there are symmetric smooth compactly supported N-particle initial densities with vanishing fixed-marginal relative entropy, convergent mean energy error and total relative entropy at most Nb_N eventually, but a tagged test expectation differs by at least a positive constant from the continuum expectation infinitely often. In the range s<5−√22 for d=2, s≤0.902 for d=3, s≤1.455 for d=4, s<(d−1)/2 for d≥5, or d≥3 and s≤min(d−2,max(2,3(d−1)/(d+2))), part 1 gives a compactly supported f₀, exact first marginal and compactly supported spatial test. In the complementary range part 2 proves a disjunction: a compact smooth f₀ with the actual product initial laws, or a strictly positive Schwartz f₀ with a compactly supported spatial test and correlated-law construction. The four Gibbs variants selected here are the slow part 2 with asymptotic entropy-per-particle equivalence uniformly over bounded nonnegative temperatures, and the three entropy-budget variants with both product and modulated Gibbs relative entropies at most Nb_N eventually, quantified for each B and b_N→∞ before choosing the laws. No individual branch of the complementary-range disjunction is asserted separately. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -65,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51696402856; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR04
   statements:
@@ -76,8 +71,7 @@ alignment:
     module: KRSolution04
     status: proved
     note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow_part2` to the independent copied
-      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
-      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
+      statement. This configuration compares four Proposition 6.5 variants: slow part 2 and all three entropy-budget statements. In the budget declarations the order is: for every
       B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
       the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
   - source: Proposition 6.5 · `pr:gibbs`
