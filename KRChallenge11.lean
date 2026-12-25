@@ -858,12 +858,13 @@ including `∂_t`, set to `0` on `{Q = 0}`), with `A, B ≥ 1` independent of `m
 of thm:main hold (both normalizations), and for eq:newton the time integral of any nonnegative
 Borel `G_N` along the particle path tends to zero in `Q_N`-probability whenever
 `∫_0^T 𝔼_t G_N dt → 0`. `m : ℕ` (E, P2); TV is `etvDist` (unhalved, l.682; R-1/R-F5 amended). -/
-theorem prop_criterion (hd : 2 ≤ d) (K : Pos d → Pos d) (s : ℝ) (hs0 : 0 ≤ s)
+@[expose] def CriterionStatement : Prop :=
+    ∀ {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (s : ℝ) (hs0 : 0 ≤ s)
     (hKreg : ContDiffOn ℝ 2 K {0}ᶜ) (CK : ℝ) (hK : KernelBounds s CK K) (hrange : EqRange d s)
     (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w) (hf₀ : IsLengthAdmissible w f₀)
     (T : ℝ) (hT0 : 0 < T) (hT : ENNReal.ofReal T < vlasovTStar K w f₀)
     (Q : (N : ℕ) → Measure (Config d N)) (hQ1 : ∀ N, IsProbabilityMeasure (Q N))
-    (hQ : ContiguousTo Q (prodLaw f₀)) :
+    (hQ : ContiguousTo Q (prodLaw f₀)) ,
     ∃ f : ℝ → Phase d → ℝ, ∃ Φ : ℝ → Phase d → Phase d,
       IsWeightedCharSol K w f₀ T f Φ ∧
       (∀ f' Φ', IsWeightedCharSol K w f₀ T f' Φ' →
@@ -900,7 +901,9 @@ theorem prop_criterion (hd : 2 ≤ d) (K : Pos d → Pos d) (s : ℝ) (hs0 : 0 �
         ∀ ε : ℝ≥0∞, 0 < ε → Tendsto (fun N => Q N {Z | ε ≤ ∫⁻ t in Icc (0 : ℝ) T,
             (if h : t ∈ Icc (0 : ℝ) T then
               ENNReal.ofReal (G N (t, particlePath (newtonField K) T Z ⟨t, h⟩))
-            else 0)}) atTop (𝓝 0))) :=
+            else 0)}) atTop (𝓝 0)))
+
+theorem prop_criterion : CriterionStatement :=
   by sorry
 end PalomarKR11
 end
@@ -913,12 +916,13 @@ open scoped ENNReal NNReal
 namespace PalomarKR11
 variable {d : ℕ}
 /-- v3 anchor 1: thm:main (l.233-266), R-6b (amended) form. -/
-theorem thm_main (hd : 2 ≤ d) (K : Pos d → Pos d) (s : ℝ) (hs0 : 0 ≤ s)
+@[expose] def MainStatement : Prop :=
+    ∀ {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (s : ℝ) (hs0 : 0 ≤ s)
     (hKreg : ContDiffOn ℝ 2 K {0}ᶜ) (CK : ℝ) (hK : KernelBounds s CK K) (hrange : EqRange d s)
     (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w) (hf₀ : IsLengthAdmissible w f₀)
     (T : ℝ) (hT0 : 0 < T) (hT : ENNReal.ofReal T < vlasovTStar K w f₀)
     (Q : (N : ℕ) → Measure (Config d N)) (hQ1 : ∀ N, IsProbabilityMeasure (Q N))
-    (hQ : ContiguousTo Q (prodLaw f₀)) :
+    (hQ : ContiguousTo Q (prodLaw f₀)) ,
     ∃ f : ℝ → Phase d → ℝ, ∃ Φ : ℝ → Phase d → Phase d,
       IsWeightedCharSol K w f₀ T f Φ ∧
       (∀ f' Φ', IsWeightedCharSol K w f₀ T f' Φ' →
@@ -937,7 +941,9 @@ theorem thm_main (hd : 2 ≤ d) (K : Pos d → Pos d) (s : ℝ) (hs0 : 0 ≤ s)
           Tendsto (fun N => (k N : ℝ) / N) atTop (𝓝 0) →
           ∀ ε : ℝ≥0∞, 0 < ε → ∀ᶠ N in atTop, ∀ hk : k N ≤ N, ∀ t : Icc (0 : ℝ) T,
             etvDist (margLE (k N) hk (lawAt (pairField (κ N) K) T (Q N) t))
-              (prodLaw (f t) (k N)) ≤ ε) :=
+              (prodLaw (f t) (k N)) ≤ ε)
+
+theorem thm_main : MainStatement :=
   by sorry
 end PalomarKR11
 end
@@ -977,8 +983,11 @@ open scoped ENNReal NNReal
 namespace PalomarKR11
 variable {d : ℕ}
 /-- v3 anchor 2: eq:easy ⇒ eq:length (proof l.856-899). -/
-theorem thm_main_easy_implies_length (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w)
-    (hf₀ : EasyHyp d w f₀) : IsLengthAdmissible w f₀ :=
+@[expose] def EasyImpliesLengthStatement : Prop :=
+    ∀ {d : ℕ} (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w)
+    (hf₀ : EasyHyp d w f₀) , IsLengthAdmissible w f₀
+
+theorem thm_main_easy_implies_length : EasyImpliesLengthStatement :=
   by sorry
 end PalomarKR11
 end
