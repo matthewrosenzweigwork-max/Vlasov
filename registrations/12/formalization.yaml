@@ -1,11 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Theorem 6.1, Corollary 1.3
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Theorem 6.1 · `th:round`:
-    Failure of chaos at even sizes with relative entropy of order N log N, together with rounding estimates at prescribed
-    scales. Corollary 1.3 · `cor:global`: For Riesz forces of either sign in the listed dimension and exponent ranges,
-    the limit solution is global and the main theorem''s conclusions hold on every time interval. The i.i.d. three-dimensional
-    Coulomb case is not resolved.'
+  description: >-
+    Theorem 6.1, its product-law patch, and Corollary 1.3. For d≥2 and 0<s<d there exist a compactly supported smooth probability density f₀, its unique smooth Vlasov solution on [0,1], and a compactly supported smooth spatial test in [0,1] with continuum expectation 1 at time one. For some a₀<1/d and each a₀<a<1/d, 1/d<b<(1−a)/(d−1), there are symmetric smooth N-particle probability densities with exact first marginal, fixed-marginal entropy and mean energy convergence, time-one tagged test expectation at most 1/2 in the limit along even N, total relative entropy O(N log N), and rounded position and velocity relative entropies o(N) in any specified coordinate subset at scales N^(−b) and N^(a−b), respectively. The separate product-law patch proves exact marginals, zero relative and transformed entropies for measurable maps, symmetry, density representation and smoothness when f₀ is smooth. Corollary 1.3 assumes s≥0 in the range d=2 s<5−√22, d=3 s≤0.902, d=4 s≤1.455, d≥5 s<(d−1)/2, nonzero real coupling c, an admissible weight and length-admissible datum, and either d=3 or 4, or d≥2 with s=0, or d≥5 with 0<s≤3(d−1)/(d+2) and s<2 if c<0. It establishes global weighted Vlasov lifespan and, on every positive finite horizon for laws contiguous to the initial product law, survival probability tending to one, mean path tracking in probability, propagated contiguity at arbitrary time sequences, and for symmetric laws uniform total variation convergence of k(N)-marginals when k(N)/N→0, for both 1/N and 1/(N−1) normalizations. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -65,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51713019302; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR12
   statements:
