@@ -1,11 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Lemma 6.3, Lemma 6.2, Lemma B.1
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Lemma 6.3 · `lem:gavg`:
-    Averaging estimates for the packet construction, in nested limits. Lemma 6.2 · `lem:packet`: Existence of a
-    smooth, compactly supported wave packet with dispersive decay and anisotropic velocity limits. Lemma B.1 · `lem:local`:
-    Local well-posedness of the smooth Vlasov-Riesz equation, with compact support, small coupling, convergence
-    to free transport and a continuation criterion. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Lemmas 6.2, 6.3 (three selected forms), and B.1. For d≥2, 0<s<d, Lemma 6.2 constructs a smooth compactly supported probability packet at time zero, a unique global smooth Vlasov solution and smooth characteristic flow, density decay bounded by C(1+|t|)^(-d), uniformly bounded velocities on the packet support, velocity limits uniformly there at ±∞ whose laws differ by swapping the first two coordinates, and a centered negative-time velocity law with unequal first and second coordinate variances. Lemma 6.3 uses packets with the specified properties (its conditional form omits the variance condition), radial probability densities c,p either smooth positive inside the unit ball and zero outside or proportional to exp(−√(1+|x|²)), and 1/d<D<1/s. For 0<η<1, sufficiently large A and L, packet scale ℓ=L^(−1/s), time h=Aℓ, separation L^(−D), the endpoint densities and swapped endpoints are supported in a common compact subset of the positive target and bounded by C_{η,A}L^(d/s−1) times it. For each fixed k and tolerance ε>0, take η small then A large then L large; the averaged density is at most (1+ε) times the target, the mixture of k-fold product laws has relative entropy at most ε, and the mean absolute Vlasov energy error is at most ε. The literal and joint-witness forms include the prescribed anisotropic packet. Lemma B.1, for 0<s<d or s=0,d≥2, a smooth compactly supported or Schwartz probability density and any real coupling, proves local existence and uniqueness in the smooth rapidly decreasing class, compact support propagation for compact data, small-coupling existence on any fixed interval containing zero, characteristic convergence uniformly and density derivative convergence on compacts to free transport. At a finite forward or backward lifespan of compact data, uniform support radius and uniform force derivatives through order six cannot both remain bounded.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -65,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51693847279; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR05
   statements:
