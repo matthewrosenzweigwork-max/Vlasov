@@ -653,14 +653,15 @@ noncomputable section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
 namespace PalomarKR14
-theorem cor_weak_conclusions {d : ℕ} (hd : 2 ≤ d) (s : ℝ) (hs0 : 0 ≤ s) (hs : EqRange d s)
+@[expose] def CorWeakConclusionsStatement : Prop :=
+    ∀ {d : ℕ} (hd : 2 ≤ d) (s : ℝ) (hs0 : 0 ≤ s) (hs : EqRange d s)
     (K : Pos d → Pos d) (hKreg : ContDiffOn ℝ 2 K {0}ᶜ) (CK : ℝ) (hK : KernelBounds s CK K)
     (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w) (hlen : IsLengthAdmissible w f₀)
     (T : ℝ≥0) (g : ℝ → ProbabilityMeasure (Phase d)) (G : ℝ → Pos d → Pos d)
     (hg : IsDistribSolution f₀ T g G) (hG : IsForceOf K T g G)
     (hρ : (3 ≤ d ∧ ∃ p : ℝ, (1 < p ∧ p ≤ 2 ∧ 2 * (d : ℝ) / (2 * d - s - 2) < p ∧
         ((d : ℝ) - 1) / (d - 1 - s) ≤ p) ∧ SpatialL2Lp T g p) ∨
-      (d = 2 ∧ ForceL1W1Inf T G)) :
+      (d = 2 ∧ ForceL1W1Inf T G)),
     0 < (T : ℝ) →
     ∀ (Q : (N : ℕ) → Measure (Config d N)), (∀ N, IsProbabilityMeasure (Q N)) →
       ContiguousTo Q (prodLaw f₀) →
@@ -684,7 +685,9 @@ theorem cor_weak_conclusions {d : ℕ} (hd : 2 ≤ d) (s : ℝ) (hs0 : 0 ≤ s) 
           Tendsto (fun N => (k N : ℝ) / N) atTop (𝓝 0) →
           ∀ ε : ℝ≥0∞, 0 < ε → ∀ᶠ N in atTop, ∀ hk : k N ≤ N, ∀ t : Icc (0 : ℝ) T,
             etvDist (margLE (k N) hk (lawAt (pairField (κ N) K) T (Q N) t))
-              (prodLaw (f t) (k N)) ≤ ε) :=
+              (prodLaw (f t) (k N)) ≤ ε)
+
+theorem cor_weak_conclusions : CorWeakConclusionsStatement :=
   by sorry
 end PalomarKR14
 end

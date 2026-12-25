@@ -1080,8 +1080,8 @@
       "KineticRiesz.cor_weak_L2",
       "KineticRiesz.cor_weak_conclusions"
     ],
-    "lines": 692,
-    "bytes": 27485,
+    "lines": 695,
+    "bytes": 27575,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -1127,7 +1127,7 @@
       "KineticRiesz/Frozen/LaneA/CorWeakL2.lean",
       "KineticRiesz/Frozen/LaneA/CorWeakConclusions.lean"
     ],
-    "challenge_sha256": "caac9092cf19e1d189cfebaa9e05bbb99fa2fb3eafee887f9d1b39d1fbc7a731",
+    "challenge_sha256": "582fbca98971556c47d96ca7514a903e12847d17ae3fa901e4f4a5c38f2af6ee",
     "original_theorem_names": [
       "KineticRiesz.cor_contig",
       "KineticRiesz.cor_weak",
