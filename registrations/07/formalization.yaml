@@ -1,12 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Proposition 4.5, Theorem 4.1, Lemma 4.2
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Proposition 4.5 · `pr:many`:
-    A procedure producing representatives of admissible initial laws by deforming orbits and permuting labels, close
-    in total variation to arbitrary admissible targets. Theorem 4.1 · `th:class`: For the deformed-array class of
-    initial data, path convergence under a likelihood condition or sub-logarithmic relative entropy, and total-variation
-    results when q = 0. Lemma 4.2 · `lem:powers`: Existence of exponents and grid families with prescribed total
-    cardinality and side lengths. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Theorem 4.1, Proposition 4.5 and Lemma 4.2. The class theorem assumes d≥2, 0≤s<d−1, 2q≤d, p=d−q≥2, a=max(s+1−(d+q)/2,0)<1/4, and when q>0 and p=d−q≥4, (1+a)/p<(1−2a/(p−2))/(p−2+2a). It constructs the grid exponents and families for q>0 (nG(N)=N if q=0) and, for an invariant normalized smooth bump datum supported away from zero angular momentum in the prescribed q planes, proves empirical path-measure convergence in probability before maximal Vlasov time for admissible arrays satisfying either the specified likelihood domination on a submeasure of mass tending to one or center-law relative entropy o(log nG(N)). For q=0 with independent centers or the likelihood condition, the indicated marginal total variation converges uniformly on the time interval for k(N)log(N)/N→0. Proposition 4.5 requires q>0 and a bump datum with a smooth characteristic solution on [0,T]; for any symmetric center law with relative entropy bounded by b_n=o(log n) and first marginal at most (1+η_n) times the datum, η_n→0, it produces smooth compact symmetric probability densities with exact first marginal, fixed-marginal entropy and energy convergence, empirical path convergence, and a deformed-array submeasure of mass tending to one whose normalized center law is close in total variation to the prescribed law. Lemma 4.2 gives positive integer rectangular-grid sides with total cardinality N eventually, common side m∼n^β except O(n^η) grids, of which O(1) special grids have O(√m) deviation and the rest O(n^λ). The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -66,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51700291984; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR07
   statements:
