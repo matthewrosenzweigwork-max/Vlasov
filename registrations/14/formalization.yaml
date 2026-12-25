@@ -1,11 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Corollary 2.8, Corollary 1.4
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Corollary 2.8 · `cor:contig`:
-    Modulated Gibbs initial laws are mutually contiguous with the product law, and chaos at any fixed time holds
-    under one if and only if it holds under the other. Corollary 1.4 · `cor:weak`: A weak-strong uniqueness statement:
-    a distributional probability solution with suitable spatial integrability coincides with the smooth solution,
-    and the main conclusions hold with it. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Corollaries 2.8 and 1.4 (the latter in three selected forms). For 0≤s<d/2, a probability density with essentially bounded spatial density and, when s=0, spatial support within a bounded ball almost everywhere, and any sequence 0≤β_N≤B, the initial modulated Gibbs and product laws are mutually contiguous. At every nonnegative fixed time the particle maps are almost everywhere measurable under both sequences and chaos with respect to any probability limit holds for one if and only if it holds for the other. For weak-strong uniqueness assume d≥2, s≥0 in the range d=2 s<5−√22, d=3 s≤0.902, d=4 s≤1.455, d≥5 s<(d−1)/2, the stated C²-off-zero kernel derivative bounds, admissible weight, length-admissible initial density, a narrowly continuous distributional probability solution on [0,T] with specified integrability and force a.e. equal to the convolution. If d≥3 suppose its spatial density belongs to L²(0,T;L^p) for 1<p≤2, p>2d/(2d−s−2) and p≥(d−1)/(d−1−s); if d=2 suppose the force is bounded and Lipschitz in space with an integrable time-dependent bound. Then T lies strictly before the maximal weighted characteristic lifespan, the unique weighted solution exists on [0,T], and the probability solution equals its density at every time. A separate L²-spatial version is compared. Under the same first hypotheses, T>0 and initial N-particle laws contiguous to the product law, the main theorem's survival, path-tracking, propagated contiguity and (for symmetric laws) uniform sublinear-marginal total variation conclusions hold for both normalizations with that solution. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -65,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51711816126; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR14
   statements:
