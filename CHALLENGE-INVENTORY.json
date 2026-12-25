@@ -193,8 +193,8 @@
       "KineticRiesz.LaneF.cor_equal",
       "KineticRiesz.LaneF.pr_continuum"
     ],
-    "lines": 915,
-    "bytes": 37992,
+    "lines": 916,
+    "bytes": 38831,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -255,7 +255,7 @@
       "KineticRiesz/Frozen/LaneF/CorEqual.lean",
       "KineticRiesz/Frozen/LaneF/PrContinuum.lean"
     ],
-    "challenge_sha256": "63acfd09bce71e6e986c17f0498f0095fe871772b3b13cfd2357e62c4f17d641",
+    "challenge_sha256": "572dfac66bc372831e1e82feb70ffcc9f5d32bf351ca7b17090d980af333c528",
     "original_theorem_names": [
       "KineticRiesz.LaneF.cor_equal",
       "KineticRiesz.LaneF.pr_continuum"
