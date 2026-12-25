@@ -1,12 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Proposition 6.5, Theorem 1.6
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Proposition 6.5 · `pr:gibbs`:
-    The failure constructions can be taken with modulated Gibbs reference laws. Selected declarations: KineticRiesz.LaneH.pr_gibbs_round,
-    KineticRiesz.LaneH.pr_gibbs_failure, KineticRiesz.LaneH.pr_gibbs_slow, KineticRiesz.LaneH.pr_gibbs_slow_part1.
-    Theorem 1.6 · `th:failure`: Correlated, compactly supported initial data satisfying the energy condition for
-    which chaos fails at time one, with the rate of the relative entropy and two-sided bounds in the logarithmic
-    case. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Theorem 1.6 and four selected variants of Proposition 6.5. For 0<s<d, or s=0 and d≥2, smooth compactly supported symmetric correlated probability densities have exact first marginal, vanishing fixed-marginal entropy and mean absolute energy error tending to zero, yet fail chaos at time one along multiples of m (m=2 for d≥2, otherwise 3): the limiting upper bound of a spatial test expectation is 1/2 while the unique smooth Vlasov solution has expectation 1. For s>0 the relative entropy divided by N log N tends to ((m−1)/m)(d/s−1); for s=0 it has two-sided order N². The Gibbs failure variant adds finite partition functions and asymptotically equal entropy per particle relative to product and modulated Gibbs references uniformly over β∈[0,B] for every B. The other three variants are for d≥2 and 0<s<d: rounded observations at position scale N^(−b) and velocity scale N^(a−b), with a₀<a<1/d and 1/d<b<(1−a)/(d−1), having o(N) entropy and a nonconvergent even-N spatial expectation, a nonconvergence construction with entropy at most Nb_N for every b_N→∞, and its compact-datum spatial-observable part when d=2 and s<5−√22, d=3 and s≤0.902, d=4 and s≤1.455, d≥5 and s<(d−1)/2, or d≥3 and s≤min(d−2,max(2,3(d−1)/(d+2))). Each has the same uniform Gibbs-reference equivalence; the rounded variant additionally controls rounded Gibbs entropy uniformly. Only these four of Proposition 6.5's supporting declarations are compared here. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -66,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51701576572; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR02
   statements:
@@ -77,37 +71,25 @@ alignment:
     module: KRSolution02
     status: proved
     note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_round` to the independent copied
-      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
-      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
-      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
-      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+      statement. This configuration compares exactly four Proposition 6.5 variants (round, failure, slow, and slow part 1); the other four are in other configurations.'
   - source: Proposition 6.5 · `pr:gibbs`
     lean: PalomarKR02.LaneH.pr_gibbs_failure
     module: KRSolution02
     status: proved
     note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_failure` to the independent copied
-      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
-      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
-      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
-      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+      statement. This configuration compares exactly four Proposition 6.5 variants (round, failure, slow, and slow part 1); the other four are in other configurations.'
   - source: Proposition 6.5 · `pr:gibbs`
     lean: PalomarKR02.LaneH.pr_gibbs_slow
     module: KRSolution02
     status: proved
     note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow` to the independent copied
-      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
-      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
-      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
-      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+      statement. This configuration compares exactly four Proposition 6.5 variants (round, failure, slow, and slow part 1); the other four are in other configurations.'
   - source: Proposition 6.5 · `pr:gibbs`
     lean: PalomarKR02.LaneH.pr_gibbs_slow_part1
     module: KRSolution02
     status: proved
     note: 'Transported from the unchanged original `KineticRiesz.LaneH.pr_gibbs_slow_part1` to the independent copied
-      statement. Eight declarations: one each for th:round and th:failure, three for th:slow (main statement and
-      its two parts) and three for the entropy-budget clause. In the budget declarations the order is: for every
-      B and every sequence b_N, there is Q_N. The Q-before-B form is not a separate declaration; it follows from
-      the slow declarations applied to b_N/2 by a one-line argument, as in the manuscript''s proof.'
+      statement. This configuration compares exactly four Proposition 6.5 variants (round, failure, slow, and slow part 1); the other four are in other configurations.'
   - source: Theorem 1.6 · `th:failure`
     lean: PalomarKR02.LaneG.th_failure
     module: KRSolution02
