@@ -32,6 +32,7 @@ public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Topology.MetricSpace.Polish
 /-! Statement surface reconstructed from the independently reviewed frozen declarations of the released kinetic Riesz development. Deliberate proof holes occur only at the explicitly compared theorem declarations. Definitions are taken verbatim from the release; Solution imports the unchanged proved declarations. -/
 section
 set_option autoImplicit false
@@ -366,11 +367,56 @@ section
 set_option autoImplicit false
 @[expose] public section
 noncomputable section
+open MeasureTheory Set
+open scoped ENNReal NNReal
+namespace PalomarKR11
+open Fluct
+def taggedProdProbability {d : ℕ} {f₀ : Phase d → ℝ} (hf : IsProbDensity f₀)
+    (N : ℕ) : IsProbabilityMeasure (prodLaw f₀ N) := by
+  have : IsProbabilityMeasure (densMeas f₀) := by
+    constructor
+    rw [densMeas, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ,
+      ← ofReal_integral_eq_lintegral_ofReal hf.2.1 (Filter.Eventually.of_forall hf.1), hf.2.2,
+      ENNReal.ofReal_one]
+  unfold prodLaw
+  infer_instance
+
+
+@[instance] def Fluct.taggedAux_standardBorel_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) :
+    StandardBorelSpace (TagSpace d T m) := by
+  haveI : Fact ((1 : ℝ≥0∞) ≠ ⊤) := ⟨ENNReal.one_ne_top⟩
+  haveI : BorelSpace (Lp (Pos d) 1 (volume.restrict (Icc (0 : ℝ) T))) := ⟨rfl⟩
+  have : MeasurableSpace.CountablyGenerated (Pos d) := inferInstance
+  exact @StandardBorelSpace.prod _ _ _ _ inferInstance inferInstance
+
+
+@[instance] def Fluct.taggedAux_borelSpace_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) : BorelSpace (TagSpace d T m) := by
+  haveI : Fact ((1 : ℝ≥0∞) ≠ ⊤) := ⟨ENNReal.one_ne_top⟩
+  haveI : BorelSpace (Lp (Pos d) 1 (volume.restrict (Icc (0 : ℝ) T))) := ⟨rfl⟩
+  have : MeasurableSpace.CountablyGenerated (Pos d) := inferInstance
+  exact Prod.borelSpace
+
+
+@[instance] def Fluct.taggedAux_secondCountable_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) :
+    SecondCountableTopology (TagSpace d T m) := by
+  haveI : Fact ((1 : ℝ≥0∞) ≠ ⊤) := ⟨ENNReal.one_ne_top⟩
+  have : MeasurableSpace.CountablyGenerated (Pos d) := inferInstance
+  infer_instance
+
+end PalomarKR11
+end
+end
+end
+
+section
+set_option autoImplicit false
+@[expose] public section
+noncomputable section
 open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotentialSpace Set
 open scoped ENNReal NNReal
 namespace PalomarKR11
 /-- `TagSpace` is standard Borel (thm:tagged's `condDistrib`). -/
-@[instance] theorem Fluct.standardBorel_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) :
+theorem Fluct.standardBorel_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) :
     StandardBorelSpace (TagSpace d T m) :=
   by sorry
 end PalomarKR11
@@ -385,7 +431,7 @@ open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotential
 open scoped ENNReal NNReal
 namespace PalomarKR11
 /-- `TagSpace` carries its Borel σ-algebra. -/
-@[instance] theorem Fluct.borelSpace_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) : BorelSpace (TagSpace d T m) :=
+theorem Fluct.borelSpace_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) : BorelSpace (TagSpace d T m) :=
   by sorry
 end PalomarKR11
 end
@@ -399,7 +445,7 @@ open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotential
 open scoped ENNReal NNReal
 namespace PalomarKR11
 /-- `TagSpace` is second countable (product laws in thm:tagged's T1). -/
-@[instance] theorem Fluct.secondCountable_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) :
+theorem Fluct.secondCountable_tagSpace (d : ℕ) (T : ℝ) (m : ℕ) :
     SecondCountableTopology (TagSpace d T m) :=
   by sorry
 end PalomarKR11
@@ -623,7 +669,7 @@ theorem thm_tagged {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (hK2 : ContDif
     (T : ℝ≥0) (hT0 : 0 < T) (hT : (T : ℝ≥0∞) < vlasovTStar K w f₀)
     (k m : ℕ) (tν : Fin m → ℝ) (htν : ∀ ν, tν ν ∈ Icc (0 : ℝ) T)
     (q : ℝ) (hq : (d : ℝ) < q) :
-    letI := fun N => prodLaw_isProbabilityMeasure hf.1 N
+    letI := fun N => taggedProdProbability hf.1 N
     ∃ (f : ℝ → Phase d → ℝ) (Φ : ℝ → Phase d → Phase d), IsWeightedCharSol K w f₀ T f Φ ∧
       (∀ f' Φ', IsWeightedCharSol K w f₀ T f' Φ' → ∀ t ∈ Icc (0 : ℝ) T, f' t = f t ∧ Φ' t = Φ t) ∧
     ∃ Zf : Icc (0 : ℝ) T → Icc (0 : ℝ) T → Phase d → Phase d,
