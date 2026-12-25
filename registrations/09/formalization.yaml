@@ -1,10 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Proposition 2.7, Lemma 2.6
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Proposition 2.7 · `prop:gradient`:
-    Bounds on gradient terms in the second and third distance ranges, with stability under deletion of labels. Lemma
-    2.6 · `lem:fieldder`: A bound on expected field-derivative interaction terms in the second and third distance
-    ranges. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Proposition 2.7 and Lemma 2.6 in their formally verified scope: 3≤d≤5, s≥0 with s≤0.902 for d=3, s≤1.455 for d=4, and s<2 for d=5. The kernel is C² off zero with derivative bounds C_K|x|^(−1−s−j) for j≤2 and 0<|x|≤1 and C_K outside the unit ball; the weight is positive C² with relative derivative bounds and integrable velocity second moment; the initial density is length-admissible with an explicit Lipschitz a₀∈[0,1] positive exactly on its positive set, the prescribed weighted density/derivative estimates and integrable f₀a₀^(−5/2). Assume the weighted characteristic solution and two-time flow on positive T before maximal lifespan, radial cutoff and score cutoff, and the specified ordered small-parameter and exponent selections in the tables. For sufficiently large N and dyadic r with N^(−c₂)≤r<N^(−c₀), Proposition 2.7 gives L² bounds for the two gradient expressions in the second and third distance ranges, both bounded by C N^(−γ) for some γ>0; the bounds allow deletion of at most two labels, bounded measurable scalar weights, contractions in the second range and fixed deleted-label coordinates in the third. Lemma 2.6 establishes almost everywhere existence of the velocity derivatives and the weighted expected field-derivative estimate C r^d (H² N^(−η*)+H²/N·(r+t−u)^(−α)+1/N), under the stated hit types, time restrictions and weights of orders at most two. No claim is made beyond the displayed dimensions for these selected declarations. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -64,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51692792440; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR09
   statements:
