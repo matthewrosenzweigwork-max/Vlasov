@@ -455,7 +455,7 @@ open scoped ENNReal NNReal ContDiff
 open PalomarKR05.LaneG (densLaw IsCcProbDensity timeOne expectFirstAtOne)
 /-- `S` interchanges the first two coordinates (l.7284) -/
 @[expose] def swapFirstTwo {d : ℕ} (hd : 2 ≤ d) (v : Pos d) : Pos d :=
-  WithLp.toLp 2 (fun j => v (Equiv.swap (⟨0, by omega⟩ : Fin d) ⟨1, by omega⟩ j))
+  WithLp.toLp 2 (fun j => v (Equiv.swap (⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd⟩ : Fin d) ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd⟩ j))
 end PalomarKR05.LaneH
 end
 end
@@ -672,10 +672,10 @@ theorem lem_gavg_literal_v3 (d : ℕ) (hd : 2 ≤ d) (s : ℝ) (hs : 0 < s) (hsd
       AEMeasurable Uplus (densMeas (G 0)) ∧ Integrable Uminus (densMeas (G 0)) ∧
       (densMeas (G 0)).map Uminus = (densMeas (G 0)).map (fun z => swapFirstTwo hd (Uplus z)) ∧
       ∫ z, Uminus z ∂(densMeas (G 0)) = 0 ∧
-      Integrable (fun z => (Uminus z ⟨0, by omega⟩) ^ 2) (densMeas (G 0)) ∧
-      Integrable (fun z => (Uminus z ⟨1, by omega⟩) ^ 2) (densMeas (G 0)) ∧
-      ∫ z, (Uminus z ⟨0, by omega⟩) ^ 2 ∂(densMeas (G 0)) ≠
-        ∫ z, (Uminus z ⟨1, by omega⟩) ^ 2 ∂(densMeas (G 0)) ∧
+      Integrable (fun z => (Uminus z ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd⟩) ^ 2) (densMeas (G 0)) ∧
+      Integrable (fun z => (Uminus z ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd⟩) ^ 2) (densMeas (G 0)) ∧
+      ∫ z, (Uminus z ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd⟩) ^ 2 ∂(densMeas (G 0)) ≠
+        ∫ z, (Uminus z ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd⟩) ^ 2 ∂(densMeas (G 0)) ∧
       ∀ positiveKind : Bool, ∀ c p : Pos d → ℝ,
       (∀ q ∈ ({c, p} : Set (Pos d → ℝ)), IsProbDens q ∧
         (∀ x y : Pos d, ‖x‖ = ‖y‖ → q x = q y) ∧
@@ -753,10 +753,10 @@ theorem lem_gavg_literal_of_forall_v3 (d : ℕ) (hd : 2 ≤ d) (s : ℝ) (hs : 0
       AEMeasurable Uplus (densMeas (G 0)) ∧ Integrable Uminus (densMeas (G 0)) ∧
       (densMeas (G 0)).map Uminus = (densMeas (G 0)).map (fun z => swapFirstTwo hd (Uplus z)) ∧
       ∫ z, Uminus z ∂(densMeas (G 0)) = 0 ∧
-      Integrable (fun z => (Uminus z ⟨0, by omega⟩) ^ 2) (densMeas (G 0)) ∧
-      Integrable (fun z => (Uminus z ⟨1, by omega⟩) ^ 2) (densMeas (G 0)) ∧
-      ∫ z, (Uminus z ⟨0, by omega⟩) ^ 2 ∂(densMeas (G 0)) ≠
-        ∫ z, (Uminus z ⟨1, by omega⟩) ^ 2 ∂(densMeas (G 0)) ∧
+      Integrable (fun z => (Uminus z ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd⟩) ^ 2) (densMeas (G 0)) ∧
+      Integrable (fun z => (Uminus z ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd⟩) ^ 2) (densMeas (G 0)) ∧
+      ∫ z, (Uminus z ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd⟩) ^ 2 ∂(densMeas (G 0)) ≠
+        ∫ z, (Uminus z ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd⟩) ^ 2 ∂(densMeas (G 0)) ∧
       ∀ positiveKind : Bool, ∀ c p : Pos d → ℝ,
       (∀ q ∈ ({c, p} : Set (Pos d → ℝ)), IsProbDens q ∧
         (∀ x y : Pos d, ‖x‖ = ‖y‖ → q x = q y) ∧
@@ -834,10 +834,10 @@ theorem lem_packet (d : ℕ) (hd : 2 ≤ d) (s : ℝ) (hs : 0 < s) (hsd : s < d)
       AEMeasurable Uplus (densMeas (G 0)) ∧ Integrable Uminus (densMeas (G 0)) ∧
       (densMeas (G 0)).map Uminus = (densMeas (G 0)).map (fun z => swapFirstTwo hd (Uplus z)) ∧
       ∫ z, Uminus z ∂(densMeas (G 0)) = 0 ∧
-      Integrable (fun z => (Uminus z ⟨0, by omega⟩) ^ 2) (densMeas (G 0)) ∧
-      Integrable (fun z => (Uminus z ⟨1, by omega⟩) ^ 2) (densMeas (G 0)) ∧
-      ∫ z, (Uminus z ⟨0, by omega⟩) ^ 2 ∂(densMeas (G 0)) ≠
-        ∫ z, (Uminus z ⟨1, by omega⟩) ^ 2 ∂(densMeas (G 0)) :=
+      Integrable (fun z => (Uminus z ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd⟩) ^ 2) (densMeas (G 0)) ∧
+      Integrable (fun z => (Uminus z ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd⟩) ^ 2) (densMeas (G 0)) ∧
+      ∫ z, (Uminus z ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd⟩) ^ 2 ∂(densMeas (G 0)) ≠
+        ∫ z, (Uminus z ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd⟩) ^ 2 ∂(densMeas (G 0)) :=
   by sorry
 end PalomarKR05.LaneH
 end

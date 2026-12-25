@@ -376,7 +376,7 @@
       "KineticRiesz.lem_local"
     ],
     "lines": 937,
-    "bytes": 45737,
+    "bytes": 46213,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -427,7 +427,7 @@
       "KineticRiesz/Frozen/Shared/smoothLifespanFwd.lean",
       "KineticRiesz/Frozen/LaneA/LemLocal.lean"
     ],
-    "challenge_sha256": "e34c2c86b84e54bf63599034fe2c1d5ab4f6cc67b9b03ee7b777cf972b77d36a",
+    "challenge_sha256": "96b3a5096eb1d77ab7f96315e76d254e4685986253049b6c6c109d6eea0634a2",
     "original_theorem_names": [
       "KineticRiesz.LaneH.lem_gavg_v3",
       "KineticRiesz.LaneH.lem_gavg_literal_v3",
