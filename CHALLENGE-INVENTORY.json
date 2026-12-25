@@ -531,8 +531,8 @@
       "KineticRiesz.LaneF.th_class",
       "KineticRiesz.LaneF.lem_powers"
     ],
-    "lines": 934,
-    "bytes": 38471,
+    "lines": 935,
+    "bytes": 39310,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -594,7 +594,7 @@
       "KineticRiesz/Frozen/LaneF/ThClass.lean",
       "KineticRiesz/Frozen/LaneF/LemPowers.lean"
     ],
-    "challenge_sha256": "c1e931552b073c95de5467623162f6327be2b3589cc482982872f69dc6582a79",
+    "challenge_sha256": "8b1ac817efb9db822f8f65ddf6a6976390d93da4fca3df3a6c8a4ca31f148a43",
     "original_theorem_names": [
       "KineticRiesz.LaneF.pr_many",
       "KineticRiesz.LaneF.th_class",
@@ -620,8 +620,8 @@
       "KineticRiesz.LaneF.extra_four_iff",
       "KineticRiesz.LaneF.lem_restore"
     ],
-    "lines": 885,
-    "bytes": 35006,
+    "lines": 886,
+    "bytes": 35363,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -682,7 +682,7 @@
       "KineticRiesz/Frozen/LaneF/VlasovEnergyTrunc.lean",
       "KineticRiesz/Frozen/LaneF/LemRestore.lean"
     ],
-    "challenge_sha256": "a19dd127ac461672233da7869101c03d3a7ea503f8a0326957b0982c87eb6134",
+    "challenge_sha256": "6db20954fd13c97d05a609d25670dafdd4c9d49d873528e35cab1378b7395a80",
     "original_theorem_names": [
       "KineticRiesz.LaneF.th_main",
       "KineticRiesz.LaneF.extra_iff_poly",

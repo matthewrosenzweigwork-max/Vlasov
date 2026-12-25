@@ -30,6 +30,7 @@ public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Data.Fintype.Perm
 /-! Statement surface reconstructed from the independently reviewed frozen declarations of the released kinetic Riesz development. Deliberate proof holes occur only at the explicitly compared theorem declarations. Definitions are taken verbatim from the release; Solution imports the unchanged proved declarations. -/
+
 section
 set_option autoImplicit false
 public section
@@ -321,8 +322,8 @@ namespace PalomarKR07.LaneF
 /-- eq:bump (l.3737-3741): `μ = c 1_{h>0} e^{-1/h}`, `h` smooth invariant, `{h>0}` nonempty with
 compact closure inside `⋂_j {ℓ_j ≠ 0}` (only compact closure for `q = 0`), unit mass. -/
 @[expose] def angMom {d : ℕ} (q : ℕ) (hq : 2 * q ≤ d) (j : Fin q) (z : Phase d) : ℝ :=
-  z.1.ofLp ⟨2 * j.val, by omega⟩ * z.2.ofLp ⟨2 * j.val + 1, by omega⟩
-    - z.1.ofLp ⟨2 * j.val + 1, by omega⟩ * z.2.ofLp ⟨2 * j.val, by omega⟩
+  z.1.ofLp ⟨2 * j.val, Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left j.isLt (Nat.zero_lt_succ 1)) hq⟩ * z.2.ofLp ⟨2 * j.val + 1, Nat.lt_of_lt_of_le (Nat.lt_succ_self (2*j.val+1)) (Eq.mp (congrArg (fun x => x ≤ d) (Nat.mul_succ 2 j.val)) (Nat.le_trans (Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt j.isLt)) hq))⟩
+    - z.1.ofLp ⟨2 * j.val + 1, Nat.lt_of_lt_of_le (Nat.lt_succ_self (2*j.val+1)) (Eq.mp (congrArg (fun x => x ≤ d) (Nat.mul_succ 2 j.val)) (Nat.le_trans (Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt j.isLt)) hq))⟩ * z.2.ofLp ⟨2 * j.val, Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left j.isLt (Nat.zero_lt_succ 1)) hq⟩
 end PalomarKR07.LaneF
 end
 end
@@ -340,9 +341,9 @@ open scoped ENNReal NNReal
     if h : i.val / 2 < q then
       if he : i.val % 2 = 0 then
         Real.cos (α ⟨i.val / 2, h⟩) * x.ofLp i -
-          Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val + 1, by omega⟩
+          Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val + 1, Eq.mp (congrArg (fun x => x+1<d) ((Nat.zero_add _).symm.trans ((congrArg (fun n => n+2*(i.val/2)) he.symm).trans (Nat.mod_add_div i.val 2)))) (Nat.lt_of_lt_of_le (Nat.lt_succ_self (2*(i.val/2)+1)) (Eq.mp (congrArg (fun x => x ≤ d) (Nat.mul_succ 2 (i.val/2))) (Nat.le_trans (Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt h)) hq)))⟩
       else
-        Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val - 1, by omega⟩ +
+        Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le i.val 1) i.isLt⟩ +
           Real.cos (α ⟨i.val / 2, h⟩) * x.ofLp i
     else x.ofLp i)
 end PalomarKR07

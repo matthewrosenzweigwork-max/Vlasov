@@ -169,3 +169,15 @@ roots = ["KRStatements03"]
 [[lean_lib]]
 name = "KRStatements14"
 roots = ["KRStatements14"]
+
+[[lean_lib]]
+name = "KRStatements01"
+roots = ["KRStatements01"]
+
+[[lean_lib]]
+name = "KRStatements07"
+roots = ["KRStatements07"]
+
+[[lean_lib]]
+name = "KRStatements08"
+roots = ["KRStatements08"]

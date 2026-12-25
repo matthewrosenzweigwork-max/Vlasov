@@ -30,6 +30,7 @@ public import Mathlib.Topology.Semicontinuity.Defs
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Data.Fintype.Perm
 /-! Statement surface reconstructed from the independently reviewed frozen declarations of the released kinetic Riesz development. Deliberate proof holes occur only at the explicitly compared theorem declarations. Definitions are taken verbatim from the release; Solution imports the unchanged proved declarations. -/
+
 section
 set_option autoImplicit false
 public section
@@ -325,9 +326,9 @@ open scoped ENNReal NNReal
     if h : i.val / 2 < q then
       if he : i.val % 2 = 0 then
         Real.cos (α ⟨i.val / 2, h⟩) * x.ofLp i -
-          Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val + 1, by omega⟩
+          Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val + 1, Eq.mp (congrArg (fun x => x+1<d) ((Nat.zero_add _).symm.trans ((congrArg (fun n => n+2*(i.val/2)) he.symm).trans (Nat.mod_add_div i.val 2)))) (Nat.lt_of_lt_of_le (Nat.lt_succ_self (2*(i.val/2)+1)) (Eq.mp (congrArg (fun x => x ≤ d) (Nat.mul_succ 2 (i.val/2))) (Nat.le_trans (Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt h)) hq)))⟩
       else
-        Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val - 1, by omega⟩ +
+        Real.sin (α ⟨i.val / 2, h⟩) * x.ofLp ⟨i.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le i.val 1) i.isLt⟩ +
           Real.cos (α ⟨i.val / 2, h⟩) * x.ofLp i
     else x.ofLp i)
 end PalomarKR08
