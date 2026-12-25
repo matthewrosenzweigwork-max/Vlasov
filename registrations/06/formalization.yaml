@@ -1,13 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Corollary 1.7, Theorem 1.1, Lemma 2.2
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Corollary 1.7 · `cor:cov`:
-    Extends the contrast theorem to further Riesz exponents, with two refinements: product initial data in the propagation
-    range, and convergence up to the maximal time in the orbit case. Theorem 1.1 · `th:contrast`: In dimensions
-    3 and 4 with Coulomb-type interaction, one smooth initial density admits two correlated symmetric initial laws,
-    one propagating chaos and one not, whose mixture keeps a nonzero covariance at time one. Lemma 2.2 · `lem:stats`:
-    L2, moment, tail and triple-sum bounds for degenerate U-statistics. The i.i.d. three-dimensional Coulomb case
-    is not resolved.'
+  description: >-
+    Theorem 1.1, Corollary 1.7 and Lemma 2.2. For d=3 or 4 and s=d−2, one smooth compactly supported probability density admits two sequences of smooth compactly supported symmetric initial densities sharing exact first marginal, vanishing fixed-marginal entropy and mean absolute energy error. The positive sequence has fixed-label path-law convergence on every finite positive horizon; a spatial test has continuum and positive-sequence expectation 1 at time one in the limit, but negative-sequence upper limit at most 1/2 along even N. Their equal mixture satisfies the same initial and energy conditions and its first-two-label spatial-test covariance has lower limit at least 1/16 along even N. The corollary extends the time-one contrast to d≥2 and s≥0 satisfying either the propagation range (d=2 s<5−√22; d=3 s≤0.902; d=4 s≤1.455; d≥5 s<(d−1)/2) or an integer 1≤q≤d/2, p=d−q≥2, a=max(s+1−(d+q)/2,0)<1/4, and for p≥4, (1+a)/p<(1−2a/(p−2))/(p−2+2a). In the propagation range the positive law can be the product; in the orbit case it converges on each positive horizon before maximal lifespan, with separately chosen witnesses. Lemma 2.2 bounds the normalized doubly centered U-statistic in L² by twice the kernel L² norm and in even orders by its L² norm plus the conditional L² and sup norms weighted by N^(−1/2), N^(−1); it gives an asymptotic exponential excess-tail estimate for L²-convergent centered kernels, and L^p bounds of order N^(3/p−2) for integrable separately centered triple kernels, 1≤p≤2. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -67,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51704168004; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR06
   statements:
