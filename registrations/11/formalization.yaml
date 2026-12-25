@@ -1,16 +1,8 @@
 version: v0.4
 project:
-  name: On the propagation of chaos for kinetic Riesz systems — Theorem 3.1, Theorem 3.3, Proposition 2.3, Theorem
-    1.2
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Theorem 3.1 · `thm:fluct`:
-    Convergence of the fluctuation field in a negative Sobolev space to the linearized evolution of the initial
-    fluctuation, Gaussian for i.i.d. data, with a duality extension. Selected declarations: KineticRiesz.prodLaw_isProbabilityMeasure.
-    Theorem 3.3 · `thm:tagged`: Joint central limit theorem for tagged-particle deviations and the fluctuation field
-    for i.i.d. data, with a conditionally Gaussian structure. Proposition 2.3 · `prop:criterion`: A criterion: approximants
-    with controlled logarithmic gradients imply collision-free dynamics with high probability, path convergence,
-    contiguity and total-variation convergence of marginals. Theorem 1.2 · `thm:main`: Propagation of chaos for
-    kinetic systems with Riesz-type singular forces and weighted admissible data, before the existence time of the
-    limit, for initial laws contiguous to the product law. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  name: On the propagation of chaos for kinetic Riesz systems — Theorem 3.3, Proposition 2.3, Theorem 1.2
+  description: >-
+    Nine declarations are selected, including Theorem 3.3 (tagged-particle limit), Proposition 2.3 (criterion), Theorem 1.2 (propagation of chaos), and supporting lemmas. Theorem 3.1's fluctuation limit is selected separately by configuration 01; here only the product-law probability lemma supports it. The main results assume d≥2, a kernel C² off zero with derivative bounds |∇ʲK(y)|≤C|y|^(−1−s−j) for 0<|y|≤1 and ≤C for |y|≥1 (j=0,1,2), s≥0 in the ranges s<5−√22 for d=2, s≤0.902 for d=3, s≤1.455 for d=4, and s<(d−1)/2 for d≥5, a weighted length-admissible probability density, and 0<T<T* (Vlasov existence horizon). Theorem 1.2 assumes initial laws contiguous to the product law, and proves a unique weighted characteristic solution and high-probability collision-free particle dynamics for both 1/N and 1/(N−1) normalizations, convergence in probability of average uniform path error, time-dependent contiguity, and uniform total-variation convergence of sublinear marginals for symmetric initial laws. Proposition 2.3 gives the same conclusions conditional on the pointwise product-density comparisons and integrated logarithmic derivative bound specified there, and transfers vanishing time-integrated nonnegative observables to convergence in particle-law probability for the Newtonian normalization. Theorem 3.3 uses i.i.d. data, Sobolev index q>d, finitely many tags and observation times: the initial tags, fluctuation field and rescaled tagged deviations converge jointly in distribution; the limiting field is independent of initial tags, and the limiting tagged deviations are centered Gaussian conditional on those tags. Integral identities and successive cutoff/truncation limits are included. The separate smooth-truncation existence lemma supplies a nonvacuity witness. This comparison does not assert Gaussianity of the joint limit or field itself. The i.i.d. three-dimensional Coulomb case remains open.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -29,8 +21,7 @@ sources:
   id: https://hexagonmath.org/2612.02022v1
   type: paper
   relationship: formalizes
-  location: Theorem 3.1 · `thm:fluct`; Theorem 3.3 · `thm:tagged`; Proposition 2.3 · `prop:criterion`; Theorem 1.2
-    · `thm:main`
+  location: Theorem 3.3 · `thm:tagged`; Proposition 2.3 · `prop:criterion`; Theorem 1.2 · `thm:main`; supporting product-law probability lemma (full Theorem 3.1 in configuration 01).
   note: This entry compares independently copied statements to a Solution which imports and transports the unchanged
     released proofs.
 related_formalizations:
@@ -77,42 +68,26 @@ review:
 alignment:
   namespace: PalomarKR11
   statements:
-  - source: Theorem 3.1 · `thm:fluct`
+  - source: Supporting product-law probability lemma (full Theorem 3.1 belongs to configuration 01)
     lean: PalomarKR11.prodLaw_isProbabilityMeasure
     module: KRSolution11
     status: proved
-    note: Transported from the unchanged original `KineticRiesz.prodLaw_isProbabilityMeasure` to the independent
-      copied statement. Uses the 1/(N-1) normalization of the numbered statement; the remark on the 1/N normalization
-      lies outside it and is not formalized. The duality clause uses definitions transcribed from two cited preprints.
-      The six supporting declarations are existence, integrability and well-definedness facts used by this row and
-      the next.
-  - source: Theorem 3.3 · `thm:tagged`
+    note: This declaration proves that the finite product law of a probability density is a probability measure. It is a supporting lemma, not a formalization of the fluctuation limit or Gaussianity assertion of Theorem 3.1.
+  - source: Supporting type-class fact for Theorem 3.3 · `thm:tagged`
     lean: PalomarKR11.Fluct.standardBorel_tagSpace
     module: KRSolution11
     status: proved
-    note: Transported from the unchanged original `KineticRiesz.Fluct.standardBorel_tagSpace` to the independent
-      copied statement. The admissible truncation class is broader than 'by convolution', which is a strengthening.
-      The scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent
-      to the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
-      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below.
-  - source: Theorem 3.3 · `thm:tagged`
+    note: The tagged deviation space is a standard Borel space. Transported from the original released declaration.
+  - source: Supporting type-class fact for Theorem 3.3 · `thm:tagged`
     lean: PalomarKR11.Fluct.borelSpace_tagSpace
     module: KRSolution11
     status: proved
-    note: Transported from the unchanged original `KineticRiesz.Fluct.borelSpace_tagSpace` to the independent copied
-      statement. The admissible truncation class is broader than 'by convolution', which is a strengthening. The
-      scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to
-      the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
-      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below.
-  - source: Theorem 3.3 · `thm:tagged`
+    note: The tagged deviation space carries its Borel measurable structure. Transported from the original released declaration.
+  - source: Supporting type-class fact for Theorem 3.3 · `thm:tagged`
     lean: PalomarKR11.Fluct.secondCountable_tagSpace
     module: KRSolution11
     status: proved
-    note: Transported from the unchanged original `KineticRiesz.Fluct.secondCountable_tagSpace` to the independent
-      copied statement. The admissible truncation class is broader than 'by convolution', which is a strengthening.
-      The scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent
-      to the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
-      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below.
+    note: The tagged deviation space is second countable. Transported from the original released declaration.
   - source: Theorem 3.3 · `thm:tagged`
     lean: PalomarKR11.thm_tagged
     module: KRSolution11
@@ -122,16 +97,11 @@ alignment:
       is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to the source's dyadic
       scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm. Three type-class facts
       about the tag space are separate declarations. See the note on non-vacuity below.
-  - source: Theorem 3.3 · `thm:tagged`
+  - source: Supplementary smooth truncation existence lemma for Theorem 3.3
     lean: PalomarKR11.exists_isSmoothTruncation
     module: KRSolution11
     status: proved
-    note: Transported from the unchanged original `KineticRiesz.exists_isSmoothTruncation` to the independent copied
-      statement. The admissible truncation class is broader than 'by convolution', which is a strengthening. The
-      scale parameter is 2^(-n) for natural n; only the limit of small scales matters, so this is equivalent to
-      the source's dyadic scales below the cutoff radius. Fixed radii of the phase cutoff use the Euclidean norm.
-      Three type-class facts about the tag space are separate declarations. See the note on non-vacuity below. Additional
-      witness to the nonvacuity of the tagged theorem; not a numbered claim.
+    note: Given the kernel regularity and derivative bounds and an admissible radial cutoff, a smooth truncation family exists. This is a nonvacuity witness, not a separately numbered claim in the manuscript.
   - source: Proposition 2.3 · `prop:criterion`
     lean: PalomarKR11.prop_criterion
     module: KRSolution11
@@ -148,14 +118,10 @@ alignment:
       together they cover the in-particular clause. Uniqueness of the solution and flow on the time interval, and
       a measurability conjunct, are added as conclusions. Total variation is the unhalved distance, which does not
       affect limits equal to zero.
-  - source: Theorem 1.2 · `thm:main`
+  - source: Supporting sufficient-admissibility lemma for Theorem 1.2 · `thm:main`
     lean: PalomarKR11.thm_main_easy_implies_length
     module: KRSolution11
     status: proved
-    note: Transported from the unchanged original `KineticRiesz.thm_main_easy_implies_length` to the independent
-      copied statement. Split into the main theorem and a helper showing that the simpler sufficient condition implies
-      the length condition; together they cover the in-particular clause. Uniqueness of the solution and flow on
-      the time interval, and a measurability conjunct, are added as conclusions. Total variation is the unhalved
-      distance, which does not affect limits equal to zero.
+    note: Under admissibility of the weight w, the simpler sufficient hypothesis f₀=w g with nonnegative bounded C²,½ profile g and integral one implies the length-admissibility condition. This helper supplies the in-particular clause of Theorem 1.2.
 acknowledgements: See the original published release and docs/CREDITS.md. Uses Lean and Mathlib; third-party source
   notices remain in THIRD-PARTY.md.
