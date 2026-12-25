@@ -1,10 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Lemma 4.3, Lemma 2.1
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Lemma 4.3 · `lem:est`:
-    Averaging, sup-norm and same-pair estimates for interaction kernels along the grid construction. Lemma 2.1 ·
-    `lem:mom`: Moment and tail bounds for U-statistics of independent, not necessarily identically distributed variables
-    with centered kernels. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Lemma 4.3 (with two cutoff existence declarations) and Lemma 2.1. The grid estimates assume d≥2, 0≤s<d−1, 2q≤d, p=d−q≥2, a=max(s+1−(d+q)/2,0)<1/4, and when q>0 and p=d−q≥4, (1+a)/p<(1−2a/(p−2))/(p−2+2a); the prescribed grid and power conditions for q>0 and nG(N)=N for q=0; an invariant normalized smooth bump datum whose support avoids zero angular momentum; and T before maximal lifespan. There exists a later pre-maximal horizon with component cutoff, and the bounds hold for such cutoffs, smooth steps, a dyadic partition, sufficiently large parameter H and sufficiently small positive base scale b and sufficiently large N. The component flows exist, the integrals and score derivatives are well-defined, and for each distinct pair and dyadic scale r=b/2^k the averaging and gradient L² estimates have factors r^(1/4−a) and r^(3/4−a), the pointwise estimates have factors r^(1/2−p/2−a) and r^(−p/2−a) times a polylogarithmic grid factor, the same-pair estimate has factor r^(1/2−2a), and one-argument-fixed L² bounds include that polylogarithmic factor. Smooth step and dyadic partition existence are separately proved. Lemma 2.1 for independent not necessarily identically distributed variables with pairwise doubly centered kernels gives even-order j≥2 moment bound Cj(B²+2jL²/n+j²M²/n²)^(1/2), for maximal kernel L², conditional L² and L∞ norms B,L,M. If B≤B₀>0, L≤C_L(1+log n)^C_L, M≤n^(1−c₀), c₀>0, the exponential tail is C exp(−cu/B₀) for 1≤u≤log² n, and the exponential moment with rate c/(2B₀) restricted to that magnitude window is uniformly bounded. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -64,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51701576572; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR10
   statements:
