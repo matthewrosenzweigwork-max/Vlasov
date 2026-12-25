@@ -1,9 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Lemma 5.1
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Lemma 5.1 · `lem:perturb`:
-    Perturbative motion and Lipschitz estimates for isolated orbits of pairs and triples. The i.i.d. three-dimensional
-    Coulomb case is not resolved.'
+  description: >-
+    Lemma 5.1 applies for 0<s<d or s=0 with d≥2, with pairs in d≥2 and triples in d=1. For coupling λ>0, take scales B=N^(−D), h=N^(−H), 1/d<D<H<1/s when s>0, and D=3,H=1000 for s=0. Centers and boosts are in fixed bounded balls with distinct centers separated by more than 8B; positive exponents require the stated local occupancy bound C₀(NR^d+log N) for B≤R≤R₀ and the logarithmic case requires the four-ball lower-count condition. On every compact restriction of the pair parameter domain (positive speed, 0<η<1 for positive exponent or b>0 for logarithmic, orthonormal axes) isolated global collision-free orbits exist; in dimension one there is a neighborhood of the resting triple (−1,0,1), chosen before λ and the scales, and each compact mean-zero restriction admits isolated triple orbits. For all sufficiently large N=2n or 3n and allowed centers and isolated motions, the full interacting collision-free solution exists uniquely on [−h,h] starting at the isolated central configuration. Its position and velocity errors relative to the translated isolated motions are at most C t² A_N and C|t| A_N. For two center/boost arrays with the same internal motions, the scaled error difference in the norm max(position/h,velocity) is bounded by C h² L_N times the corresponding scaled center/boost difference, with A_N=(1+log N)²(1+B^(d−s−1)+N^(−1)B^(−s−1)), L_N=A_N/B for s>0, and A_N=L_N=N²⁰ for s=0. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -64,9 +63,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51684633360; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR15
   statements:
