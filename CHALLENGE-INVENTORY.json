@@ -856,8 +856,8 @@
       "KineticRiesz.thm_main",
       "KineticRiesz.thm_main_easy_implies_length"
     ],
-    "lines": 982,
-    "bytes": 40990,
+    "lines": 985,
+    "bytes": 41056,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -914,7 +914,7 @@
       "KineticRiesz/Frozen/LaneC/EasyHyp.lean",
       "KineticRiesz/Frozen/LaneC/ThmMainEasyImpliesLength.lean"
     ],
-    "challenge_sha256": "a21f64e5e7cd27cdc660b45d405b4dac83740ea249eabcc8a7de9bedb2707783",
+    "challenge_sha256": "c62a39910211b6044329e1aa015b95075672ef13694aa610c0bcb87222a0f378",
     "original_theorem_names": [
       "KineticRiesz.prodLaw_isProbabilityMeasure",
       "KineticRiesz.Fluct.standardBorel_tagSpace",

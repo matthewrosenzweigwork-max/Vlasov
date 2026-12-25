@@ -663,12 +663,13 @@ open MeasureTheory ProbabilityTheory Filter Topology SchwartzMap BesselPotential
 open scoped ENNReal NNReal
 namespace PalomarKR11
 open Fluct
-theorem thm_tagged {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (hK2 : ContDiffOn ℝ 2 K {0}ᶜ)
+@[expose] def TaggedStatement : Prop :=
+    ∀ {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (hK2 : ContDiffOn ℝ 2 K {0}ᶜ)
     (s CK : ℝ) (hs : 0 ≤ s) (hKb : KernelBounds s CK K) (hr : EqRange d s)
     (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w) (hf : IsLengthAdmissible w f₀)
     (T : ℝ≥0) (hT0 : 0 < T) (hT : (T : ℝ≥0∞) < vlasovTStar K w f₀)
     (k m : ℕ) (tν : Fin m → ℝ) (htν : ∀ ν, tν ν ∈ Icc (0 : ℝ) T)
-    (q : ℝ) (hq : (d : ℝ) < q) :
+    (q : ℝ) (hq : (d : ℝ) < q),
     letI := fun N => taggedProdProbability hf.1 N
     ∃ (f : ℝ → Phase d → ℝ) (Φ : ℝ → Phase d → Phase d), IsWeightedCharSol K w f₀ T f Φ ∧
       (∀ f' Φ', IsWeightedCharSol K w f₀ T f' Φ' → ∀ t ∈ Icc (0 : ℝ) T, f' t = f t ∧ Φ' t = Φ t) ∧
@@ -729,7 +730,9 @@ theorem thm_tagged {d : ℕ} (hd : 2 ≤ d) (K : Pos d → Pos d) (hK2 : ContDif
                 fderiv ℝ (vlasovForce K (f (clampT T u)))
                   (Zf (clampT T u) ⟨0, le_rfl, T.2⟩ (Z0 ω i)).1
                   ((ab ω i).1 (clampT T u)))
-              ((ab ω i).2 - Y n ω)}) atTop (𝓝 0) :=
+              ((ab ω i).2 - Y n ω)}) atTop (𝓝 0)
+
+theorem thm_tagged : TaggedStatement :=
   by sorry
 end PalomarKR11
 end
