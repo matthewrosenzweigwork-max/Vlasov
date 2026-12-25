@@ -109,7 +109,7 @@
       "KineticRiesz.LaneG.th_failure"
     ],
     "lines": 957,
-    "bytes": 40999,
+    "bytes": 41271,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -171,7 +171,7 @@
       "KineticRiesz/Frozen/LaneH/PrGibbsSlowPart1.lean",
       "KineticRiesz/Frozen/LaneG/ThFailure.lean"
     ],
-    "challenge_sha256": "e097565a75711032993814de5e38565dd8b878006ecfa247e6016b982074f4ff",
+    "challenge_sha256": "83e3f7b6c22a32850d8e9c1babc27979688a039b2032cd8d4ff09539935647e1",
     "original_theorem_names": [
       "KineticRiesz.LaneH.pr_gibbs_round",
       "KineticRiesz.LaneH.pr_gibbs_failure",
@@ -772,8 +772,8 @@
       "KineticRiesz.LaneF.exists_dyadicPartition",
       "KineticRiesz.lem_mom"
     ],
-    "lines": 819,
-    "bytes": 37225,
+    "lines": 820,
+    "bytes": 38393,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -821,7 +821,7 @@
       "KineticRiesz/Frozen/LemMom/KernelL.lean",
       "KineticRiesz/Frozen/LemMom/LemMom.lean"
     ],
-    "challenge_sha256": "6b6db5de4515b02531be9df4e0a11f85f16d0532a8e0f97336e3adde789a063f",
+    "challenge_sha256": "aad36ffb8843a009022e8eb6ed67cb709d7117d34634ceba629c38b50f2dae19",
     "original_theorem_names": [
       "KineticRiesz.LaneF.lem_est",
       "KineticRiesz.LaneF.exists_smooth_step",

@@ -784,8 +784,8 @@ theorem pr_gibbs_failure (d : ℕ) (s : ℝ) (hs : (0 < s ∧ s < d) ∨ (s = 0 
       (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
         expectFirstAtOne s φ (densLaw (Q (m * (n + 1) - 1 + 1))) ≤ 1 / 2 + ε) ∧
       (∀ hd : 2 ≤ d, ∀ A : Pos d ≃ₗᵢ[ℝ] Pos d,
-        A (EuclideanSpace.single (⟨d - 1, by omega⟩ : Fin d) 1) =
-            EuclideanSpace.single (⟨d - 1, by omega⟩ : Fin d) 1 →
+        A (EuclideanSpace.single (⟨d - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd) (Nat.zero_lt_succ 0)⟩ : Fin d) 1) =
+            EuclideanSpace.single (⟨d - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd) (Nat.zero_lt_succ 0)⟩ : Fin d) 1 →
           ∀ x v, f₀ (A x, A v) = f₀ (x, v)) ∧
       (0 < s → Tendsto (fun n : ℕ =>
           InformationTheory.klDiv (densLaw (Q (m * n))) (prodLaw f₀ (m * n)) /
@@ -938,8 +938,8 @@ theorem th_failure (d : ℕ) (s : ℝ) (hs : (0 < s ∧ s < d) ∨ (s = 0 ∧ 2 
       (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
         expectFirstAtOne s φ (densLaw (Q (m * (n + 1) - 1 + 1))) ≤ 1 / 2 + ε) ∧
       (∀ hd : 2 ≤ d, ∀ A : Pos d ≃ₗᵢ[ℝ] Pos d,
-        A (EuclideanSpace.single (⟨d - 1, by omega⟩ : Fin d) 1) =
-            EuclideanSpace.single (⟨d - 1, by omega⟩ : Fin d) 1 →
+        A (EuclideanSpace.single (⟨d - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd) (Nat.zero_lt_succ 0)⟩ : Fin d) 1) =
+            EuclideanSpace.single (⟨d - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd) (Nat.zero_lt_succ 0)⟩ : Fin d) 1 →
           ∀ x v, f₀ (A x, A v) = f₀ (x, v)) ∧
       (0 < s → Tendsto (fun n : ℕ =>
           InformationTheory.klDiv (densLaw (Q (m * n))) (prodLaw f₀ (m * n)) /
