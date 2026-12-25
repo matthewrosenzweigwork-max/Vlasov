@@ -1,10 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Corollary 4.8, Proposition 4.6
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Corollary 4.8 · `cor:equal`:
-    The conclusions of th:main and th:class along a specific sequence of particle numbers. Proposition 4.6 · `pr:continuum`:
-    Approximation of rotation-admissible initial data by bump data, with flows and convergence of densities up to
-    the maximal time. The i.i.d. three-dimensional Coulomb case is not resolved.'
+  description: >-
+    Corollary 4.8 and Proposition 4.6, for d≥2, 0≤s<d−1, 2q≤d, d−q≥2. The corollary additionally assumes q≥1, β>2/(d−q−1), β max(s−q,0)<1 and orbit excess <1/4, and proves the rotation-admissible and bump-data constructions on N=n⌈n^β⌉^q, including the stated initial/conditional energy, fixed-label, path-law, tracking and transferred regularity clauses. Proposition 4.6 establishes positive maximal time and existence and uniqueness of the characteristic flow before it, global lifespan if s≤min(d−2,max(2,3(d−1)/(d+2))), and, under orbit excess <1/4, approximation by normalized smooth nonnegative compactly supported invariant bump data from below almost everywhere with masses tending to one, convergence of path laws and uniform total variation on every pre-maximal interval. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -64,9 +62,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51699037341; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR03
   statements:
