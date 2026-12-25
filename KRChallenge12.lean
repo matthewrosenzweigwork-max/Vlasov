@@ -918,11 +918,12 @@ noncomputable section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
 namespace PalomarKR12
-theorem cor_global {d : ℕ} (s : ℝ) (hs0 : 0 ≤ s) (c : ℝ) (hc : c ≠ 0)
+@[expose] def CorGlobalStatement : Prop :=
+    ∀ {d : ℕ} (s : ℝ) (hs0 : 0 ≤ s) (c : ℝ) (hc : c ≠ 0)
     (hs : EqRange d s)
     (hcase : (d = 3 ∨ d = 4) ∨ (2 ≤ d ∧ s = 0) ∨
       (5 ≤ d ∧ 0 < s ∧ s ≤ 3 * ((d : ℝ) - 1) / ((d : ℝ) + 2) ∧ (c < 0 → s < 2)))
-    (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w) (hlen : IsLengthAdmissible w f₀) :
+    (w f₀ : Phase d → ℝ) (hw : IsAdmissibleWeight w) (hlen : IsLengthAdmissible w f₀),
     let K : Pos d → Pos d := fun x => c • rieszForce s x
     vlasovTStar K w f₀ = ⊤ ∧
     ∀ (T : ℝ), 0 < T →
@@ -946,7 +947,9 @@ theorem cor_global {d : ℕ} (s : ℝ) (hs0 : 0 ≤ s) (c : ℝ) (hc : c ≠ 0)
           Tendsto (fun N => (k N : ℝ) / N) atTop (𝓝 0) →
           ∀ ε : ℝ≥0∞, 0 < ε → ∀ᶠ N in atTop, ∀ hk : k N ≤ N, ∀ t : Icc (0 : ℝ) T,
             etvDist (margLE (k N) hk (lawAt (pairField (κ N) K) T (Q N) t))
-              (prodLaw (f t) (k N)) ≤ ε) :=
+              (prodLaw (f t) (k N)) ≤ ε)
+
+theorem cor_global : CorGlobalStatement :=
   by sorry
 end PalomarKR12
 end

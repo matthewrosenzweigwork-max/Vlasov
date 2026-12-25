@@ -942,8 +942,8 @@
       "KineticRiesz.LaneH.th_round_oddN_patch",
       "KineticRiesz.cor_global"
     ],
-    "lines": 954,
-    "bytes": 38208,
+    "lines": 957,
+    "bytes": 38280,
     "source_modules": [
       "KineticRiesz/Frozen/Shared/Pos.lean",
       "KineticRiesz/Frozen/Shared/Phase.lean",
@@ -1008,7 +1008,7 @@
       "KineticRiesz/Frozen/Shared/SpatialL2Lp.lean",
       "KineticRiesz/Frozen/LaneA/CorGlobal.lean"
     ],
-    "challenge_sha256": "23d72e58b59843ebe443c440993a2d0c9f6fc2ff0e10283f7e80e63e10b8645b",
+    "challenge_sha256": "3ad7fc5380a2d3c625042a663b5a6368fa0c9d7bc49da7939a51576ed31dd53e",
     "original_theorem_names": [
       "KineticRiesz.LaneH.th_round",
       "KineticRiesz.LaneH.th_round_oddN_patch",
