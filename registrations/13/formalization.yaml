@@ -1,9 +1,8 @@
 version: v0.4
 project:
   name: On the propagation of chaos for kinetic Riesz systems — Lemma 2.5
-  description: 'Selected results of a Lean formalization of the kinetic Riesz manuscript. Lemma 2.5 · `lem:pair`:
-    Estimates for the two-particle process with cutoffs, in several distance ranges. The i.i.d. three-dimensional
-    Coulomb case is not resolved.'
+  description: >-
+    Lemma 2.5 assumes d≥2 and s≥0 in the range d=2 s<5−√22, d=3 s≤0.902, d=4 s≤1.455, d≥5 s<(d−1)/2, a kernel C² away from zero with derivative bounds C_K|x|^(−1−s−j) for j≤2 and 0<|x|≤1 and C_K outside the unit ball, an admissible positive C² weight with relative derivative bounds and integrable velocity second moment, length-admissible initial density and explicit Lipschitz length a₀∈[0,1] with the prescribed density/derivative bounds and integrable f₀a₀^(−5/2) on its positive set. Assume the weighted characteristic solution and two-time flow on positive T before maximal lifespan, radial and score cutoffs, and the ordered parameter selections of the exponent table. For sufficiently large N and sufficiently small dyadic radius r≥N^(−c₁), at each t∈[0,T], the cutoff two-particle process with cutoff r^0.46 and lower endpoint max(t−h,0), h=h₀r^a, exists uniquely. The L² bound for B plus h times A is C r^{x*}√h, with row/column bounds including the inverse length cutoff; the first-range pointwise bound is C r^(1−α)/λ. Endpoint velocity derivatives exist almost everywhere; for 1<p<2 their L^p bound is C_p r^((d−1)/p+1−α) h^(1/p) [h/r+b^(−max(2−5/(2p),0))], with the h/r term absent for the score-only derivative in the second range r<N^(−c₀). Here α,x*,b,λ are the specified scale parameters. The i.i.d. three-dimensional Coulomb case is not resolved.
   authors:
   - Matthew Rosenzweig
   license: Apache-2.0
@@ -64,9 +63,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: Independent AI statement reviewers compared all 30 numbered statements in the earlier release. The public
-    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. This packaging is
-    a separately staged candidate and requires fresh comparison; prior private Comparator receipts are not claimed
-    as new Palomar receipts.
+    proof tree passed a clean Lean 4.35.0 build and stock kernel replay on December 21, 2026. The exact proof-bearing configuration passed official preflight run 51683734357; this description-only pin still requires official intake verification. Prior private Comparator receipts are not new Palomar receipts.
 alignment:
   namespace: PalomarKR13
   statements:
